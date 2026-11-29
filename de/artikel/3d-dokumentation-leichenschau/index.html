@@ -92,7 +92,7 @@
       "description": "Wie aus Fotos und LiDAR ein messbares 3D-Modell eines Körpers oder Fundorts entsteht, wie der Maßstab überprüft wird, was eine Unsicherheit von ± U (k = 2) bedeutet, Dokumentationsklassen A bis D und Integrität mit SHA-256.",
       "inLanguage": "de",
       "datePublished": "2026-11-03",
-      "dateModified": "2026-11-25",
+      "dateModified": "2026-11-29",
       "image": "https://forensika.eu/img/og/aprehliadky.png",
       "author": {
         "@type": "Person",
@@ -109,7 +109,7 @@
       "citation": [
         "JCGM 100:2008. Evaluation of measurement data: Guide to the expression of uncertainty in measurement (GUM). Joint Committee for Guides in Metrology; 2008.",
         "Buck U, Naether S, Räss B, Jackowski C, Thali MJ. Accident or homicide: virtual crime scene reconstruction using 3D methods. Forensic Sci Int. 2013;225(1–3):75–84. doi:10.1016/j.forsciint.2012.05.015",
-        "Metodika certifikácie 3D dokumentácie aPrehliadky, verzia 6 (2026). https://dzanino.github.io/aPrehliadky/"
+        "Metodika certifikácie 3D dokumentácie aPrehliadky, verzia 7 (2026). https://dzanino.github.io/aPrehliadky/"
       ]
     },
     {
@@ -180,21 +180,21 @@
 <section class="hero">
 <div class="kicker">Leichenschau · forensische Photogrammetrie</div>
 <h1>3D-Dokumentation der Leichenschau mit dem iPhone: Maßstab, Unsicherheit und Integrität</h1>
-<p class="meta">MUDr. Ján Šikuta, PhD, Rechtsmediziner · Veröffentlicht am 3. November 2026 · Aktualisiert am 25. November 2026</p>
+<p class="meta">MUDr. Ján Šikuta, PhD, Rechtsmediziner · Veröffentlicht am 3. November 2026 · Aktualisiert am 29. November 2026</p>
 <p class="lede">Fotos halten fest, wie ein Befund aussieht, aber nicht die räumlichen Beziehungen: den Abstand zwischen Verletzungen, den Winkel einer Wunde zur Körperachse oder die Lage des Körpers im Raum. Ein 3D-Modell bewahrt sie, vorausgesetzt, sein Maßstab ist überprüft und seine Dateien sind unverändert.</p>
 </section>
 <div class="body">
 <h2>Photogrammetrie und LiDAR</h2>
-<p>Die Photogrammetrie setzt ein 3D-Modell aus einer Serie sich überlappender Aufnahmen zusammen. Für sich allein weiß sie jedoch nicht, wie groß das Objekt ist: Maßstäblich ist das Modell nur, wenn etwas den Maßstab liefert. Auf iPhones mit LiDAR hat jede Aufnahme eine Tiefe und die Richtung der Schwerkraft, und der Maßstab wird aus der Tiefe im Vergleich mit dem Modell abgeleitet. Ohne LiDAR liefert ihn ein Kalibrierziel im Bild oder, mit größerer Unsicherheit, die ARKit-Kamerabahn. Für forensische Zwecke ist wichtig, dass das Modell ausschließlich aus den aufgenommenen Daten entsteht, ohne von künstlicher Intelligenz ergänzte Geometrie.</p>
+<p>Die Photogrammetrie setzt ein 3D-Modell aus einer Serie sich überlappender Aufnahmen zusammen. Für sich allein weiß sie jedoch nicht, wie groß das Objekt ist: Maßstäblich ist das Modell nur, wenn etwas den Maßstab liefert. Auf iPhones mit LiDAR hat jede Aufnahme eine Tiefe und die Richtung der Schwerkraft, und der Maßstab wird aus der Tiefe im Vergleich mit dem Modell abgeleitet. Ohne LiDAR liefert ihn ein Kalibrierziel im Bild (höchstens Klasse B) oder, mit einer Unsicherheit von mindestens 4 %, die ARKit-Kamerabahn (ohne übereinstimmende Referenz höchstens Klasse C). Für forensische Zwecke ist wichtig, dass das Modell ausschließlich aus den aufgenommenen Daten entsteht, ohne von künstlicher Intelligenz ergänzte Geometrie.</p>
 
 <h2>Der Maßstab muss überprüft werden</h2>
-<p>Ein Maßstab aus einer einzigen Quelle kann falsch sein. Deshalb werden verglichen: die LiDAR-Tiefe, das im Modell gefundene Kalibrierziel und eine Referenzstrecke bekannter Länge, die im Modell gemessen wird. Widersprechen sie sich, entscheidet das Kalibrierziel mit geprüfter Brennweite, sonst die LiDAR-Tiefe, und die Unsicherheit wächst. Bei aussagekräftiger LiDAR-Tiefe dient die Kamerabahn nur zur Kontrolle. Eine Referenz kürzer als 290 mm kann einen Fehler von 1 % nicht auflösen; für die Körperlänge braucht es daher eine Referenz von 500 bis 1000 mm, etwa ein Maßband.</p>
+<p>Ein Maßstab aus einer einzigen Quelle kann falsch sein. Deshalb werden verglichen: die LiDAR-Tiefe, das im Modell gefundene Kalibrierziel und eine Referenzstrecke bekannter Länge, die im Modell gemessen wird. Widersprechen sie sich, entscheidet das Kalibrierziel mit geprüfter Brennweite, sonst die LiDAR-Tiefe, und die Unsicherheit wächst. Bei aussagekräftiger LiDAR-Tiefe oder einem Kalibrierziel mit geprüfter Brennweite dient die Kamerabahn nur zur Kontrolle. Eine Referenz kürzer als 290 mm kann einen Fehler von 1 % nicht auflösen; für die Körperlänge braucht es daher eine Referenz von 500 bis 1000 mm, etwa ein Maßband.</p>
 
 <h2>Unsicherheit ± U (k = 2)</h2>
 <p>Jede Messung im Modell trägt eine erweiterte Unsicherheit U mit dem Erweiterungsfaktor k = 2, was nach dem metrologischen Standard GUM etwa einem Vertrauensniveau von 95 % entspricht. Sie setzt sich aus der Unsicherheit des Maßstabs, der Genauigkeit, mit der Punkte auf der Oberfläche gesetzt werden, und der Auflösung des Modells zusammen. Eine Messung ohne angegebene Unsicherheit ist keine Messung, sondern eine Schätzung.</p>
 
 <h2>Dokumentationsklassen A bis D</h2>
-<p>Das Zertifikat der 3D-Dokumentation gibt an, auf wie vielen unabhängigen Wegen der Maßstab belegt ist und mit welchem Ergebnis. Klasse A ist metrologisch überprüft (Tiefe aus LiDAR, metrischer Maßstab und eine physische Überprüfung, die 1 % auflösen kann). Klasse B ist metrisch, aber ohne ausreichende unabhängige Prüfung. Klasse C hat nur einen näherungsweisen Maßstab, in Klasse D ist der Maßstab nicht belegt oder widerlegt. Es entscheidet die schlechteste der verfügbaren Prüfungen.</p>
+<p>Das Zertifikat der 3D-Dokumentation gibt an, auf wie vielen unabhängigen Wegen der Maßstab belegt ist und mit welchem Ergebnis. Klasse A ist metrologisch überprüft (Tiefe aus LiDAR, metrischer Maßstab und eine physische Überprüfung, die 1 % auflösen kann; ohne aussagekräftige LiDAR-Tiefe nur durch eine Referenz ab 290 mm). Klasse B ist metrisch, aber ohne ausreichende unabhängige Prüfung; ein Maßstab aus der Kamerabahn erreicht sie nur mit übereinstimmender Referenz, und ohne LiDAR ist sie die höchste Klasse. Klasse C hat nur einen näherungsweisen Maßstab, zum Beispiel nur aus der Kamerabahn ohne übereinstimmende Referenz, in Klasse D ist der Maßstab nicht belegt oder widerlegt. Es entscheidet die schlechteste der verfügbaren Prüfungen.</p>
 
 <h2>Integrität: SHA-256 und Signatur</h2>
 <p>Eine Dokumentation ist nur nützlich, wenn sich zeigen lässt, dass sie nicht verändert wurde. Das Paket .f3d enthält für jede Datei einen SHA-256-Hash, sodass der Empfänger beim Import sieht, ob etwas fehlt oder verändert wurde. Die Berechnung auf dem Mac ergänzt ein Rekonstruktionsprotokoll (Werkzeug, Version, Phasen, Dauer) und kann das Ausgabepaket mit dem Schlüssel des Rechners signieren.</p>
@@ -211,7 +211,7 @@
 </div>
 <div class="note" style="margin-top:22px">App zum Thema: <a href="/de/aprehliadky/">aPrehliadky</a>. Der Artikel ist eine Fachübersicht für qualifizierte Fachleute; er ersetzt weder ein Lehrbuch noch Leitlinien oder ein Gutachten.</div>
 <h2>Literatur</h2>
-<ol class="refs"><li>JCGM 100:2008. Evaluation of measurement data: Guide to the expression of uncertainty in measurement (GUM). Joint Committee for Guides in Metrology; 2008.</li><li>Buck U, Naether S, Räss B, Jackowski C, Thali MJ. Accident or homicide: virtual crime scene reconstruction using 3D methods. Forensic Sci Int. 2013;225(1–3):75–84. doi:10.1016/j.forsciint.2012.05.015</li><li>Metodika certifikácie 3D dokumentácie aPrehliadky, verzia 6 (2026). https://dzanino.github.io/aPrehliadky/</li></ol>
+<ol class="refs"><li>JCGM 100:2008. Evaluation of measurement data: Guide to the expression of uncertainty in measurement (GUM). Joint Committee for Guides in Metrology; 2008.</li><li>Buck U, Naether S, Räss B, Jackowski C, Thali MJ. Accident or homicide: virtual crime scene reconstruction using 3D methods. Forensic Sci Int. 2013;225(1–3):75–84. doi:10.1016/j.forsciint.2012.05.015</li><li>Metodika certifikácie 3D dokumentácie aPrehliadky, verzia 7 (2026). https://dzanino.github.io/aPrehliadky/</li></ol>
 </article>
 </div>
 </main>

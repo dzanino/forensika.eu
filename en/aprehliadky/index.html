@@ -96,7 +96,7 @@
   "url": "https://forensika.eu/en/aprehliadky/",
   "applicationCategory": "MedicalApplication",
   "operatingSystem": "iOS 18+, iPadOS 18+",
-  "softwareVersion": "3.4.0",
+  "softwareVersion": "3.5.0",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -143,7 +143,7 @@
       "name": "Do I need a LiDAR-equipped iPhone for aPrehliadky?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "LiDAR is not a strict requirement but is recommended: it gives every frame the depth from which the app determines the model's scale, and it is a condition of class A. Without LiDAR the scale comes from the calibration target or, with a larger uncertainty, from the ARKit camera path, and the model should be recomputed on a Mac with the Fotograme3ka 3D companion app."
+        "text": "LiDAR is not a strict requirement but is recommended: it gives every frame the depth from which the app determines the model's scale, and it is a condition of class A. Without LiDAR the scale comes from a T3 calibration target with a verified focal length (class B at most), otherwise only from the ARKit camera path with an uncertainty of at least 4 % (class C at most without an agreeing reference); the model should be recomputed on a Mac with the Fotograme3ka 3D companion app."
       }
     },
     {
@@ -260,7 +260,7 @@
 <div class="steps">
 <div class="step"><div class="n"></div><div><h3>On-scene capture</h3><p>Two profiles (deceased / living person) and two ranges (whole body / regional detail). The app auto-triggers frames based on camera movement and rotation, and a coverage radar shows what is still missing.</p></div></div>
 <div class="step"><div class="n"></div><div><h3>On-device reconstruction</h3><p>RealityKit Object Capture turns the frame sequence into a textured 3D model: entirely offline, with not a single pixel transmitted.</p></div></div>
-<div class="step"><div class="n"></div><div><h3>Scale verification</h3><p>The T3 target and, when it cannot be laid next to the body, a known dimension in the scene (photo scale, rule, A4 sheet, ISO card) measured in the model as a reference. Without them LiDAR depth provides the scale (class B, scale uncertainty usually 2 to 3 %). Only a physical verification can confirm class A.</p></div></div>
+<div class="step"><div class="n"></div><div><h3>Scale verification</h3><p>The T3 target and, when it cannot be laid next to the body, a known dimension in the scene (photo scale, rule, A4 sheet, ISO card) measured in the model as a reference. Without them conclusive LiDAR depth provides the scale (class B, scale uncertainty usually 2 to 3 %); when the depth is not conclusive or there is no LiDAR, only the camera path (class C, uncertainty at least 4 %). Only a physical verification can confirm class A.</p></div></div>
 <div class="step"><div class="n"></div><div><h3>Review, measurement, findings</h3><p>Orbit, zoom, a 1:1 AR view, two-tap measurement, and numbered findings pinned directly to the model surface.</p></div></div>
 <div class="step"><div class="n"></div><div><h3>Export .f3d and PDF report</h3><p>A package with a SHA-256 hash of every file for the case record, plus a PDF report carrying the class A–D 3D documentation certificate.</p></div></div>
 </div>
@@ -270,13 +270,13 @@
 <section>
 <div class="wrap">
 <h2>The class A–D certificate and the T3 target</h2>
-<p>A photogrammetric model is not, by itself, in metres: something else has to supply the scale. aPrehliadky therefore does not award a certificate for any model indiscriminately; it rates <strong>what substantiates the scale and how it was verified</strong>. A metric scale comes from LiDAR depth compared with the model or from a conclusive T3 target. When conclusive depth is missing, the app uses the camera path. The independent physical verification is the T3 target or a reference of known length. In the scans we checked, the ARKit camera path was 2 to 5 % off, so since version 3.4 it does not enter the scale when the LiDAR depth is conclusive. The app reports it as a check.</p>
+<p>A photogrammetric model is not, by itself, in metres: something else has to supply the scale. aPrehliadky therefore does not award a certificate for any model indiscriminately; it rates <strong>what substantiates the scale and how it was verified</strong>. A metric scale comes from LiDAR depth compared with the model or from a conclusive T3 target. When conclusive depth is missing, a T3 target with a verified focal length gives the scale (class B at most without LiDAR), and only when there is none, the camera path: class C at most without an agreeing reference, with a scale uncertainty of at least 4 %. The independent physical verification is the T3 target or a reference of known length. In the scans we checked, the ARKit camera path was 2 to 5 % off, so since version 3.4 it does not enter the scale when the LiDAR depth is conclusive, and since version 3.5 not with a T3 target with a verified focal length either. The app then reports it as a check.</p>
 <p>The T3 target is a printed pattern on landscape A4 with five circular fiducials (four corner ones, A to D, and the orientation mark E) and a QR code. The distance between the centres of fiducials A and B (along the long side) is exactly <strong>247.00 mm</strong>: the app locates the fiducials in the model, triangulates their measured distance, and compares it against this reference value. A deviation beyond the allowed tolerance lowers the certificate class or prompts the app to request a fresh printout. The app also uses the target to verify the camera's focal length. When that fails (target in fewer than 10 frames or seen from one side only), the target cannot confirm class A and the record says so.</p>
 <table class="specs">
-<tr><td>Class A · metrologically verified</td><td>LiDAR depth on ≥ 90 % of frames, a metric scale (conclusive LiDAR depth compared with the model, or a conclusive T3 target; when conclusive depth is missing, also the camera path) and a physical verification able to resolve 1 %: a reference from 290 mm (the T3 target's A–C diagonal, 294 mm, is enough) or a target with verified focal length, error ≤ 1 %. No verification above 2 %, no contradicting targets</td></tr>
-<tr><td>Class B · metric</td><td>a metric scale as in class A, usually from LiDAR depth compared with the model (scale uncertainty usually 2 to 3 %), when conclusive depth is missing also from the camera path, or LiDAR scale confirmed by a reference or target; physical verification missing or ≤ 2 %</td></tr>
-<tr><td>Class C · approximate scale</td><td>scale known only approximately, verification ≤ 5 %, or a reference that disagrees with the scale</td></tr>
-<tr><td>Class D · unverified scale</td><td>scale not substantiated, or verification above 5 %: illustrative documentation only</td></tr>
+<tr><td>Class A · metrologically verified</td><td>LiDAR depth on ≥ 90 % of frames, a metric scale (conclusive LiDAR depth compared with the model, a conclusive T3 target, or the camera path confirmed by a reference) and a physical verification able to resolve 1 %: a reference from 290 mm (the T3 target's A–C diagonal, 294 mm, is enough), with conclusive LiDAR depth also a target with verified focal length, error ≤ 1 %. Without conclusive LiDAR depth only a reference from 290 mm confirms class A. No verification above 2 %, no contradicting targets</td></tr>
+<tr><td>Class B · metric</td><td>a metric scale from conclusive LiDAR depth compared with the model (scale uncertainty usually 2 to 3 %) or from a conclusive T3 target; a scale from the camera path or from uncorrected LiDAR only with an agreeing reference; physical verification missing or ≤ 2 % (the camera path as a check of a target with verified focal length ≤ 5 %). Without LiDAR, B is the highest class</td></tr>
+<tr><td>Class C · approximate scale</td><td>scale known only approximately (for example from the camera path alone without an agreeing reference, from uncorrected LiDAR or from a target with an unverified focal length), verification ≤ 5 %, or a reference that disagrees with the scale (a ceiling of C, not a guarantee of C: another check above 5 % gives D)</td></tr>
+<tr><td>Class D · unverified scale</td><td>scale unknown (no LiDAR, no trustworthy camera path and no target; a reference alone does not determine it), or verification above 5 %: illustrative documentation only</td></tr>
 <tr><td>T3 target</td><td>circular fiducials A–B: 247.00 mm · B–C: 160.00 mm · A–C: 294 mm; triangulated in the model, 10 known distances 33–294 mm (A4 print)</td></tr>
 </table>
 <h3 style="margin-top:28px">First checks in practice</h3>
@@ -313,7 +313,7 @@
 <div class="wrap">
 <h2>Frequently asked questions</h2>
 <details><summary>Is aPrehliadky free? What does the Pro licence add?</summary><p>Yes. Capture, model computation, measurement, findings, the class A–D certificate and the PDF report are and will remain free, with no limits. The optional Pro licence (a one-time in-app purchase, not a subscription, €149.99) adds only what the free version never had: a cryptographic signature of packages and reports with the device key, the institution name on the report and priority support. Earlier voluntary contributions count towards Pro automatically: from €145 Pro is free, smaller donors get a discounted top-up. Income from Pro and from contributions funds development and research that the author so far finances himself.</p></details>
-<details><summary>Do I need a LiDAR-equipped iPhone for aPrehliadky?</summary><p>LiDAR is not a strict requirement but is recommended: it gives every frame the depth from which the app determines the model's scale, and it is a condition of class A. Without LiDAR the scale comes from the calibration target or, with a larger uncertainty, from the ARKit camera path, and the model should be recomputed on a Mac with the Fotograme3ka 3D companion app.</p></details>
+<details><summary>Do I need a LiDAR-equipped iPhone for aPrehliadky?</summary><p>LiDAR is not a strict requirement but is recommended: it gives every frame the depth from which the app determines the model's scale, and it is a condition of class A. Without LiDAR the scale comes from a T3 calibration target with a verified focal length (class B at most), otherwise only from the ARKit camera path with an uncertainty of at least 4 % (class C at most without an agreeing reference); the model should be recomputed on a Mac with the Fotograme3ka 3D companion app.</p></details>
 <details><summary>Does aPrehliadky send any data to a server or the cloud?</summary><p>No. Capture, reconstruction and model review all run entirely on-device through Apple's RealityKit Object Capture. The app has no networking layer: data never leaves the iPhone unless you explicitly export it as an .f3d package.</p></details>
 <details><summary>What is the class A–D 3D documentation certificate?</summary><p>It is part of the PDF report and rates what substantiates the model's scale (LiDAR depth compared with the model, the T3 target) and how it was physically verified (the T3 target or a reference of known length). Class A denotes the highest degree of metrological verification, class D the lowest, each stated together with its measurement uncertainty.</p></details>
 <details><summary>Is aPrehliadky a certified measuring instrument?</summary><p>No. Accuracy depends on capture conditions and must be verified with a reference of known length or the T3 target. The app always states this in the report together with the estimated measurement uncertainty.</p></details>
@@ -321,8 +321,8 @@
 <!-- ako-citovat -->
 <details id="cite" style="overflow-wrap:anywhere"><summary>How to cite aPrehliadky</summary>
 <p>If you mention aPrehliadky in a paper, thesis or talk, you can cite it like this. State the version you used, it is shown in the app.</p>
-<p><b>APA:</b> Šikuta, J. (2026). <i>aPrehliadky</i> (Version 3.4.0) [Mobile app]. https://forensika.eu/en/aprehliadky/</p>
-<p><b>Vancouver:</b> Šikuta J. aPrehliadky [Mobile app]. Version 3.4.0. Bratislava: Ján Šikuta; 2026 [cited YYYY Mon DD]. Available from: https://forensika.eu/en/aprehliadky/</p>
+<p><b>APA:</b> Šikuta, J. (2026). <i>aPrehliadky</i> (Version 3.5.0) [Mobile app]. https://forensika.eu/en/aprehliadky/</p>
+<p><b>Vancouver:</b> Šikuta J. aPrehliadky [Mobile app]. Version 3.5.0. Bratislava: Ján Šikuta; 2026 [cited YYYY Mon DD]. Available from: https://forensika.eu/en/aprehliadky/</p>
 <p>Review of the topic, peer-reviewed, in Slovak with an English abstract: Šikuta J, Szórádová A, Neszméry M, Mikulášová D, Mikuláš Ľ, Kuruc R. Mobilné 3D skenovanie založené na LiDAR-e a fotogrametrii v súdnolekárskej dokumentácii: prehľad možností a obmedzení. Fol Soc Med Leg Slov. 2026;16(1):27–32.</p>
 <p>Author: Ján Šikuta, MD, PhD · ORCID <a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank">0000-0002-4690-0317</a></p>
 </details>

@@ -96,7 +96,7 @@
   "url": "https://forensika.eu/aprehliadky/",
   "applicationCategory": "MedicalApplication",
   "operatingSystem": "iOS 18+, iPadOS 18+",
-  "softwareVersion": "3.4.0",
+  "softwareVersion": "3.5.0",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
   "author": { "@type": "Person", "name": "Ján Šikuta" },
   "publisher": { "@type": "Person", "name": "Ján Šikuta" },
@@ -133,7 +133,7 @@
       "name": "Potrebujem na aPrehliadky iPhone s LiDARom?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "LiDAR nie je nutná podmienka, ale je odporúčaný: dáva každému snímku hĺbku, z ktorej aplikácia určí mierku modelu, a je podmienkou triedy A. Bez LiDARu mierku dodá kalibračný terč alebo dráha kamery z ARKitu s väčšou neistotou a model treba prepočítať cez doplnok Fotograme3ka 3D na Macu."
+        "text": "LiDAR nie je nutná podmienka, ale je odporúčaný: dáva každému snímku hĺbku, z ktorej aplikácia určí mierku modelu, a je podmienkou triedy A. Bez LiDARu mierku dodá kalibračný terč T3 s overeným ohniskom (najviac trieda B), inak len dráha kamery z ARKitu s neistotou najmenej 4 % (bez súhlasného etalónu najviac trieda C); model treba prepočítať cez doplnok Fotograme3ka 3D na Macu."
       }
     },
     {
@@ -250,7 +250,7 @@
 <div class="steps">
 <div class="step"><div class="n"></div><div><h3>Snímanie na mieste</h3><p>Dva profily (zomrelý / živá osoba) a dva rozsahy (celé telo / detail regiónu). Aplikácia sama spúšťa snímky podľa posunu a pootočenia kamery, radar pokrytia ukazuje, čo ešte chýba.</p></div></div>
 <div class="step"><div class="n"></div><div><h3>Rekonštrukcia v zariadení</h3><p>RealityKit Object Capture spracuje sériu snímkov na 3D model s textúrou: celé offline, bez odoslania jediného pixelu.</p></div></div>
-<div class="step"><div class="n"></div><div><h3>Overenie mierky</h3><p>Terč T3, a keď ho pri tele nejde položiť, známy rozmer v scéne (fotomierka, meter, list A4, karta ISO) zmeraný v modeli ako etalón. Bez nich dá mierku LiDAR hĺbka (trieda B, neistota mierky zvyčajne 2 až 3 %). Triedu A potvrdí len fyzické overenie.</p></div></div>
+<div class="step"><div class="n"></div><div><h3>Overenie mierky</h3><p>Terč T3, a keď ho pri tele nejde položiť, známy rozmer v scéne (fotomierka, meter, list A4, karta ISO) zmeraný v modeli ako etalón. Bez nich dá mierku presvedčivá LiDAR hĺbka (trieda B, neistota mierky zvyčajne 2 až 3 %); keď hĺbka nie je presvedčivá alebo LiDAR chýba, len dráha kamery (trieda C, neistota najmenej 4 %). Triedu A potvrdí len fyzické overenie.</p></div></div>
 <div class="step"><div class="n"></div><div><h3>Prehliadka, merania, nálezy</h3><p>Orbit, priblíženie, AR zobrazenie 1 : 1, meranie dvoma ťuknutiami, číslované nálezy priamo na povrchu modelu.</p></div></div>
 <div class="step"><div class="n"></div><div><h3>Export .f3d a PDF protokol</h3><p>Balík so SHA-256 každého súboru pre spis, plus PDF protokol s certifikátom 3D dokumentácie triedy A–D.</p></div></div>
 </div>
@@ -260,13 +260,13 @@
 <section>
 <div class="wrap">
 <h2>Certifikát 3D dokumentácie triedy A–D a terč T3</h2>
-<p>Fotogrametrický model sám osebe nie je v metroch: mierku mu musí dodať niečo iné. aPrehliadky preto certifikát nedávajú automaticky za akýkoľvek model, ale hodnotia, <strong>čím je mierka doložená a ako bola overená</strong>. Metrickú mierku dáva LiDAR hĺbka porovnaná s modelom alebo presvedčivý terč T3. Ak presvedčivá hĺbka chýba, aplikácia použije dráhu kamery. Nezávislým fyzickým overením je terč T3 alebo etalón známej dĺžky. Dráha kamery z ARKitu bola na skenoch, ktoré sme overili, 2 až 5 % mimo, preto od verzie 3.4 pri presvedčivej LiDAR hĺbke do mierky nevstupuje. Aplikácia ju uvádza ako kontrolu.</p>
+<p>Fotogrametrický model sám osebe nie je v metroch: mierku mu musí dodať niečo iné. aPrehliadky preto certifikát nedávajú automaticky za akýkoľvek model, ale hodnotia, <strong>čím je mierka doložená a ako bola overená</strong>. Metrickú mierku dáva LiDAR hĺbka porovnaná s modelom alebo presvedčivý terč T3. Ak presvedčivá hĺbka chýba, mierku dá terč T3 s overeným ohniskom (bez LiDARu najviac trieda B) a až keď ani ten nie je, dráha kamery: bez súhlasného etalónu najviac trieda C, neistota mierky najmenej 4 %. Nezávislým fyzickým overením je terč T3 alebo etalón známej dĺžky. Dráha kamery z ARKitu bola na skenoch, ktoré sme overili, 2 až 5 % mimo, preto od verzie 3.4 pri presvedčivej LiDAR hĺbke do mierky nevstupuje a od verzie 3.5 ani pri terči T3 s overeným ohniskom. Aplikácia ju vtedy uvádza ako kontrolu.</p>
 <p>Terč T3 je tlačený vzor na A4 na šírku s piatimi kruhovými fiduciálmi (štyri rohové A až D a orientačný E) a QR kódom. Vzdialenosť medzi stredmi kruhov A a B (dlhšia strana) je presne <strong>247,00 mm</strong>: appka fiduciály nájde v modeli, triangulačne premeria ich reálnu vzdialenosť a porovná ju s touto referenčnou hodnotou. Odchýlka nad povolenú toleranciu zníži triedu certifikátu alebo appka upozorní na potrebu nového výtlačku. Z terča aplikácia overí aj ohnisko kamery. Keď sa to nepodarí (terč na menej než 10 snímkoch alebo len z jednej strany), terč triedu A nepotvrdí a v zázname je to uvedené.</p>
 <table class="specs">
-<tr><td>Trieda A · metrologicky overená</td><td>LiDAR hĺbka pri ≥ 90 % snímkov, metrická mierka (presvedčivá LiDAR hĺbka porovnaná s modelom alebo presvedčivý terč T3; ak presvedčivá hĺbka chýba, aj dráha kamery) a fyzické overenie schopné rozlíšiť 1 %: etalón od 290 mm (stačí uhlopriečka terča T3 A–C, 294 mm) alebo terč s overeným ohniskom, chyba ≤ 1 %. Žiadne overenie nad 2 %, terče si neodporujú</td></tr>
-<tr><td>Trieda B · metrická</td><td>metrická mierka ako pri triede A, zvyčajne z LiDAR hĺbky porovnanej s modelom (neistota mierky zvyčajne 2 až 3 %), ak presvedčivá hĺbka chýba, aj z dráhy kamery, alebo LiDAR mierka potvrdená etalónom či terčom; fyzické overenie chýba alebo je ≤ 2 %</td></tr>
-<tr><td>Trieda C · orientačná mierka</td><td>mierka známa len približne, overenie ≤ 5 %, alebo etalón, ktorý s mierkou nesúhlasí</td></tr>
-<tr><td>Trieda D · neoverená mierka</td><td>mierka nie je doložená alebo overenie presahuje 5 %: len názorná dokumentácia</td></tr>
+<tr><td>Trieda A · metrologicky overená</td><td>LiDAR hĺbka pri ≥ 90 % snímkov, metrická mierka (presvedčivá LiDAR hĺbka porovnaná s modelom, presvedčivý terč T3, alebo dráha kamery potvrdená etalónom) a fyzické overenie schopné rozlíšiť 1 %: etalón od 290 mm (stačí uhlopriečka terča T3 A–C, 294 mm), pri presvedčivej LiDAR hĺbke aj terč s overeným ohniskom, chyba ≤ 1 %. Bez presvedčivej LiDAR hĺbky potvrdí triedu A len etalón od 290 mm. Žiadne overenie nad 2 %, terče si neodporujú</td></tr>
+<tr><td>Trieda B · metrická</td><td>metrická mierka z presvedčivej LiDAR hĺbky porovnanej s modelom (neistota mierky zvyčajne 2 až 3 %) alebo z presvedčivého terča T3; mierka z dráhy kamery alebo z LiDARu bez opravy len so súhlasným etalónom; fyzické overenie chýba alebo je ≤ 2 % (dráha kamery ako kontrola terča s overeným ohniskom ≤ 5 %). Bez LiDARu je B najvyššia trieda</td></tr>
+<tr><td>Trieda C · orientačná mierka</td><td>mierka známa len približne (napríklad len z dráhy kamery bez súhlasného etalónu, z LiDARu bez opravy alebo z terča s neovereným ohniskom), overenie ≤ 5 %, alebo etalón, ktorý s mierkou nesúhlasí (to je strop C, nie záruka C: iné overenie nad 5 % dáva D)</td></tr>
+<tr><td>Trieda D · neoverená mierka</td><td>mierka nie je známa (bez LiDARu, bez dôveryhodnej dráhy kamery a bez terča; etalón ju sám neurčí) alebo overenie presahuje 5 %: len názorná dokumentácia</td></tr>
 <tr><td>Terč T3</td><td>kruhové fiduciály A–B: 247,00 mm · B–C: 160,00 mm · A–C: 294 mm; v modeli sa triangulujú, 10 známych vzdialeností 33–294 mm (tlač A4)</td></tr>
 </table>
 <h3 style="margin-top:28px">Prvé overenie v praxi</h3>
@@ -303,7 +303,7 @@
 <div class="wrap">
 <h2>Časté otázky</h2>
 <details><summary>Sú aPrehliadky zadarmo? Čo pridáva licencia Pro?</summary><p>Áno. Snímanie, výpočet modelu, meranie, nálezy, certifikát triedy A až D aj PDF protokol sú a zostanú zadarmo, bez obmedzení. Voliteľná licencia Pro (jednorazový nákup v aplikácii, nie predplatné, 149,99 €) pridáva len to, čo bezplatná verzia nikdy nemala: kryptografický podpis balíkov a protokolov kľúčom zariadenia, názov pracoviska na protokole a prioritnú podporu. Doterajšie dobrovoľné príspevky sa do Pro započítavajú automaticky: od 145 € je Pro zadarmo, menší darcovia majú zľavnený doplatok. Výnos z Pro aj z príspevkov ide na vývoj a výskum, ktorý autor zatiaľ financuje sám.</p></details>
-<details><summary>Potrebujem na aPrehliadky iPhone s LiDARom?</summary><p>LiDAR nie je nutná podmienka, ale je odporúčaný: dáva každému snímku hĺbku, z ktorej aplikácia určí mierku modelu, a je podmienkou triedy A. Bez LiDARu mierku dodá kalibračný terč alebo dráha kamery z ARKitu s väčšou neistotou a model treba prepočítať cez doplnok Fotograme3ka 3D na Macu.</p></details>
+<details><summary>Potrebujem na aPrehliadky iPhone s LiDARom?</summary><p>LiDAR nie je nutná podmienka, ale je odporúčaný: dáva každému snímku hĺbku, z ktorej aplikácia určí mierku modelu, a je podmienkou triedy A. Bez LiDARu mierku dodá kalibračný terč T3 s overeným ohniskom (najviac trieda B), inak len dráha kamery z ARKitu s neistotou najmenej 4 % (bez súhlasného etalónu najviac trieda C); model treba prepočítať cez doplnok Fotograme3ka 3D na Macu.</p></details>
 <details><summary>Odchádzajú dáta z aPrehliadok niekam na server alebo do cloudu?</summary><p>Nie. Celé snímanie, rekonštrukcia aj prehliadka modelu bežia výhradne v zariadení cez RealityKit Object Capture. Aplikácia nemá sieťovú vrstvu, dáta neopustia iPhone, kým ich sami neexportujete ako balík .f3d.</p></details>
 <details><summary>Čo je certifikát 3D dokumentácie triedy A–D?</summary><p>Je to súčasť PDF protokolu, ktorá hodnotí, čím je doložená mierka modelu (LiDAR hĺbka porovnaná s modelom, terč T3) a ako bola fyzicky overená (terč T3 alebo etalón známej dĺžky). Trieda A znamená najvyššiu mieru metrologického overenia, D najnižšiu: vždy s uvedenou neistotou merania.</p></details>
 <details><summary>Sú aPrehliadky certifikované meradlo?</summary><p>Nie. Presnosť závisí od podmienok snímania a treba ju overiť etalónom známej dĺžky alebo terčom T3. Aplikácia to v protokole vždy uvádza spolu s odhadovanou neistotou merania.</p></details>
@@ -311,8 +311,8 @@
 <!-- ako-citovat -->
 <details id="cite" style="overflow-wrap:anywhere"><summary>Ako citovať aPrehliadky</summary>
 <p>Ak aPrehliadky uvádzate v článku, práci alebo prednáške, môžete citovať takto. Uveďte verziu, ktorú ste použili, nájdete ju v aplikácii.</p>
-<p><b>APA:</b> Šikuta, J. (2026). <i>aPrehliadky</i> (verzia 3.4.0) [mobilná aplikácia]. https://forensika.eu/aprehliadky/</p>
-<p><b>Vancouver:</b> Šikuta J. aPrehliadky [mobilná aplikácia]. Verzia 3.4.0. Bratislava: Ján Šikuta; 2026 [citované DD. MM. RRRR]. Dostupné na: https://forensika.eu/aprehliadky/</p>
+<p><b>APA:</b> Šikuta, J. (2026). <i>aPrehliadky</i> (verzia 3.5.0) [mobilná aplikácia]. https://forensika.eu/aprehliadky/</p>
+<p><b>Vancouver:</b> Šikuta J. aPrehliadky [mobilná aplikácia]. Verzia 3.5.0. Bratislava: Ján Šikuta; 2026 [citované DD. MM. RRRR]. Dostupné na: https://forensika.eu/aprehliadky/</p>
 <p>Prehľad témy, recenzovaná práca: Šikuta J, Szórádová A, Neszméry M, Mikulášová D, Mikuláš Ľ, Kuruc R. Mobilné 3D skenovanie založené na LiDAR-e a fotogrametrii v súdnolekárskej dokumentácii: prehľad možností a obmedzení. Fol Soc Med Leg Slov. 2026;16(1):27–32.</p>
 <p>Autor: MUDr. Ján Šikuta, PhD. · ORCID <a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank">0000-0002-4690-0317</a></p>
 </details>
