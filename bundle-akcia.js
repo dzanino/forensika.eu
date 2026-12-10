@@ -2,6 +2,7 @@
   var BF_ZAPNUTE = true;
   var BF = ['2026-11-23T09:00:00+01:00', '2026-12-01T00:00:00+01:00'];
   var HW = ['2026-10-29T00:00:00+01:00', '2026-11-03T00:00:00+01:00'];
+  var C27 = '2027-01-01T00:00:00+01:00';
   var ODKAZ = 'https://apps.apple.com/app-bundle/id6824160695';
   var PAS = {
     sk: 'Black Friday v App Store do 30. 11.: 4n6 Tools Pro 89,99 € (bežne 104,99 €) · Colorime3ka 14,99 € (bežne 17,99 €) · Fotograme3ka 3D 29,99 € (bežne 34,99 €) · všetky tri v bundli 119,99 €',
@@ -14,15 +15,17 @@
 
   function v(r) { var t = Date.now(); return t >= Date.parse(r[0]) && t < Date.parse(r[1]); }
   var q = location.search;
-  var bf = BF_ZAPNUTE && v(BF), hw = v(HW);
+  var bf = BF_ZAPNUTE && v(BF), hw = v(HW), c27 = Date.now() >= Date.parse(C27);
   if (/[?&]bf=1/.test(q)) { bf = true; hw = false; }
   if (/[?&]hw=1/.test(q)) { hw = true; bf = false; }
   if (/[?&]bf=0/.test(q)) bf = false;
+  if (/[?&]c27=1/.test(q)) c27 = true;
+  if (/[?&]c27=0/.test(q)) c27 = false;
 
-  var el = document.querySelectorAll('[data-bf],[data-hw]');
+  var el = document.querySelectorAll('[data-bf],[data-hw],[data-c27]');
   for (var i = 0; i < el.length; i++) {
-    var b = el[i].getAttribute('data-bf'), h = el[i].getAttribute('data-hw');
-    var skry = (b !== null && (b === 'on') !== bf) || (h !== null && (h === 'on') !== hw);
+    var b = el[i].getAttribute('data-bf'), h = el[i].getAttribute('data-hw'), c = el[i].getAttribute('data-c27');
+    var skry = (b !== null && (b === 'on') !== bf) || (h !== null && (h === 'on') !== hw) || (c !== null && (c === 'on') !== c27);
     el[i].hidden = skry; el[i].style.display = skry ? 'none' : '';
   }
 
