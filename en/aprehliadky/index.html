@@ -96,7 +96,7 @@
   "url": "https://forensika.eu/en/aprehliadky/",
   "applicationCategory": "MedicalApplication",
   "operatingSystem": "iOS 18+, iPadOS 18+",
-  "softwareVersion": "3.5.0",
+  "softwareVersion": "3.6.0",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -135,7 +135,7 @@
       "name": "Is aPrehliadky free? What does the Pro licence add?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Capture, model computation, measurement, findings, the class A–D certificate and the PDF report are and will remain free, with no limits. The optional Pro licence (a one-time in-app purchase, not a subscription, €149.99) adds only what the free version never had: a cryptographic signature of packages and reports with the device key, the institution name on the report and priority support. Earlier voluntary contributions count towards Pro automatically: from €145 Pro is free, smaller donors get a discounted top-up. From 1 January 2027 the Pro licence is also included for everyone who owns Fotograme3ka 3D for Mac. Income from Pro and from contributions funds development and research that the author so far finances himself."
+        "text": "Yes. Capture, model computation, measurement, findings, the class A–D certificate and the PDF report are and will remain free, with no limits. The optional Pro licence (a one-time in-app purchase, not a subscription, €149.99) adds only what the free version never had: a cryptographic signature of packages and reports with the device key, the institution name on the report and priority support. Earlier voluntary contributions count towards Pro automatically: from €145 Pro is free, smaller donors get a discounted top-up. The Pro licence is also included for everyone who owns Fotograme3ka 3D for Mac (from aPrehliadky 3.6 and Fotograme3ka 3D 2.5). Income from Pro and from contributions funds development and research that the author so far finances himself."
       }
     },
     {
@@ -312,7 +312,7 @@
 <section class="alt">
 <div class="wrap">
 <h2>Frequently asked questions</h2>
-<details><summary>Is aPrehliadky free? What does the Pro licence add?</summary><p>Yes. Capture, model computation, measurement, findings, the class A–D certificate and the PDF report are and will remain free, with no limits. The optional Pro licence (a one-time in-app purchase, not a subscription, €149.99) adds only what the free version never had: a cryptographic signature of packages and reports with the device key, the institution name on the report and priority support. Earlier voluntary contributions count towards Pro automatically: from €145 Pro is free, smaller donors get a discounted top-up. From 1 January 2027 the Pro licence is also included for everyone who owns Fotograme3ka 3D for Mac. Income from Pro and from contributions funds development and research that the author so far finances himself.</p></details>
+<details><summary>Is aPrehliadky free? What does the Pro licence add?</summary><p>Yes. Capture, model computation, measurement, findings, the class A–D certificate and the PDF report are and will remain free, with no limits. The optional Pro licence (a one-time in-app purchase, not a subscription, €149.99) adds only what the free version never had: a cryptographic signature of packages and reports with the device key, the institution name on the report and priority support. Earlier voluntary contributions count towards Pro automatically: from €145 Pro is free, smaller donors get a discounted top-up. The Pro licence is also included for everyone who owns Fotograme3ka 3D for Mac (from aPrehliadky 3.6 and Fotograme3ka 3D 2.5). Income from Pro and from contributions funds development and research that the author so far finances himself.</p></details>
 <details><summary>Do I need a LiDAR-equipped iPhone for aPrehliadky?</summary><p>LiDAR is not a strict requirement but is recommended: it gives every frame the depth from which the app determines the model's scale, and it is a condition of class A. Without LiDAR the scale comes from a T3 calibration target with a verified focal length (class B at most), otherwise only from the ARKit camera path with an uncertainty of at least 4 % (class C at most without an agreeing reference); the model should be recomputed on a Mac with the Fotograme3ka 3D companion app.</p></details>
 <details><summary>Does aPrehliadky send any data to a server or the cloud?</summary><p>No. Capture, reconstruction and model review all run entirely on-device through Apple's RealityKit Object Capture. The app has no networking layer: data never leaves the iPhone unless you explicitly export it as an .f3d package.</p></details>
 <details><summary>What is the class A–D 3D documentation certificate?</summary><p>It is part of the PDF report and rates what substantiates the model's scale (LiDAR depth compared with the model, the T3 target) and how it was physically verified (the T3 target or a reference of known length). Class A denotes the highest degree of metrological verification, class D the lowest, each stated together with its measurement uncertainty.</p></details>
