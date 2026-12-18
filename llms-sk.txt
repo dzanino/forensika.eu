@@ -37,6 +37,7 @@ Web je po slovensky, anglicky a nemecky. Podrobná verzia pre asistentov (v angl
 - [Widmarkov výpočet v praxi: spätný prepočet, bilancia a dych](https://forensika.eu/clanky/widmarkov-vypocet/)
 - [Model povedal „srdce, 100 %“. Boli to normálne pľúca.](https://forensika.eu/clanky/model-povedal-srdce/)
 - [Draslík v sklovci a čas smrti: lineárne vzorce, vplyv veku a teploty, hypoxantín](https://forensika.eu/clanky/draslik-v-sklovci/)
+- [Fotograme3ka 3D: merateľný 3D model z iPhonu, vypočítaný na Macu](https://forensika.eu/clanky/fotograme3ka-3d/)
 
 ## O autorovi
 

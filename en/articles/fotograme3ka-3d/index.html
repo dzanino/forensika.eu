@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://forensika.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Fotograme3ka 3D: forensic 3D model on the Mac · Forensika</title>
+<meta name="description" content="What Fotograme3ka 3D is for, what it can do, a measuring example on a test object with a target, the price from 1 January 2027 compared with other solutions, and the state of the validation study.">
+<link rel="canonical" href="https://forensika.eu/en/articles/fotograme3ka-3d/">
+<link rel="alternate" hreflang="sk" href="https://forensika.eu/clanky/fotograme3ka-3d/">
+<link rel="alternate" hreflang="en" href="https://forensika.eu/en/articles/fotograme3ka-3d/">
+<link rel="alternate" hreflang="de" href="https://forensika.eu/de/artikel/fotograme3ka-3d/">
+<link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/articles/fotograme3ka-3d/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fotograme3ka 3D: forensic 3D model on the Mac · Forensika">
+<meta property="og:description" content="What Fotograme3ka 3D is for, what it can do, a measuring example on a test object with a target, the price from 1 January 2027 compared with other solutions, and the state of the validation study.">
+<meta property="og:url" content="https://forensika.eu/en/articles/fotograme3ka-3d/">
+<meta property="og:image" content="https://forensika.eu/img/og/fotograme3ka.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Forensika">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://forensika.eu/img/og/fotograme3ka.png">
+<style>
+  :root{--ink:#274863;--ink-2:#22415C;--ink-3:#132A3D;--muted:#6b7f93;--paper:#f5f8fc;--paper-2:#eaf1f8;--card:#ffffff;--line:#e2eaf2;--teal:#4FCBBB;--blue:#66B0E8;--violet:#8E86EC;--lila:#C79BE2;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.6;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+  header{position:sticky;top:0;z-index:50;background:rgba(245,248,252,.88);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:.3px;}
+  .brand b{font-weight:600;color:var(--ink);}
+  .brand .accent{background:linear-gradient(90deg,var(--teal),var(--blue) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .navwrap{display:flex;gap:10px;align-items:center;}
+  .nav a.cta{font-size:14px;font-weight:600;color:var(--ink);border:1px solid var(--line);padding:9px 16px;border-radius:999px;background:#fff;transition:.2s;}
+  .nav a.cta:hover{border-color:var(--blue);color:var(--blue);}
+  .crumbs{font-size:13px;color:var(--muted);padding:14px 0 0;}
+  .crumbs a{color:var(--blue);}
+  .hero{padding:26px 0 30px;}
+  .kicker{font-size:12px;letter-spacing:2.5px;font-weight:700;color:var(--blue);text-transform:uppercase;margin-bottom:10px;}
+  h1{font-size:clamp(28px,4.6vw,42px);font-weight:700;line-height:1.15;margin-bottom:16px;color:var(--ink);}
+  h1 .accent{background:linear-gradient(90deg,var(--teal),var(--blue) 55%,var(--lila));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .lede{font-size:18px;color:var(--muted);max-width:66ch;margin-bottom:22px;}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
+  .btn-primary{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--teal),var(--blue));padding:13px 24px;border-radius:999px;box-shadow:0 10px 26px rgba(79,203,187,.32);}
+  .btn-ghost{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:#fff;padding:12px 22px;border-radius:999px;}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+  .pill{font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line);padding:6px 12px;border-radius:999px;}
+  section{padding:38px 0;}
+  section.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  h2{font-size:clamp(23px,3.4vw,30px);font-weight:700;color:var(--ink);margin-bottom:16px;}
+  h3{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+  p{color:var(--muted);font-size:15.5px;margin-bottom:14px;max-width:74ch;}
+  ul.check{list-style:none;margin:14px 0;}
+  ul.check li{position:relative;padding-left:26px;margin-bottom:10px;color:var(--muted);font-size:15.5px;}
+  ul.check li::before{content:"✓";position:absolute;left:0;top:0;color:var(--teal);font-weight:700;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:8px;}
+  .d{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;}
+  .d h3{margin-bottom:7px;}
+  .d p{margin:0;font-size:14.5px;}
+  .steps{counter-reset:s;margin-top:8px;}
+  .step{display:flex;gap:16px;margin-bottom:18px;}
+  .step .n{counter-increment:s;flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;}
+  .step .n::before{content:counter(s);}
+  table.specs{width:100%;border-collapse:collapse;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  table.specs td{padding:10px 14px;font-size:14.5px;border-bottom:1px solid var(--line);color:var(--ink);}
+  table.specs td:first-child{color:var(--muted);width:42%;}
+  table.specs tr:last-child td{border-bottom:none;}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;}
+  details summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:15.5px;}
+  details p{margin:10px 0 0;}
+  .note{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:14px;color:var(--ink-2);}
+  footer{margin-top:20px;padding:34px 0 40px;background:#fff;border-top:1px solid var(--line);text-align:center;}
+  footer .site{font-size:15px;font-weight:700;}
+  footer .copy{margin-top:8px;font-size:13.5px;color:var(--muted);}
+  footer .copy a{color:var(--blue);font-weight:600;}
+</style>
+<style>article h1,article h2{hyphens:manual;-webkit-hyphens:manual} article .body h2{margin-top:30px} article .body p{max-width:72ch} .meta{color:var(--muted);font-size:14px;margin:6px 0 18px} ol.refs li{font-size:14px;color:var(--muted);margin-bottom:8px;overflow-wrap:anywhere}</style>
+<link rel="stylesheet" href="/glam.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://forensika.eu/en/articles/fotograme3ka-3d/#clanok",
+      "headline": "Fotograme3ka 3D: a measurable 3D model from an iPhone, computed on a Mac",
+      "description": "What Fotograme3ka 3D is for, what it can do, a measuring example on a test object with a target, the price from 1 January 2027 compared with other solutions, and the state of the validation study.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "image": "https://forensika.eu/img/og/fotograme3ka.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://forensika.eu/#autor",
+        "name": "Ján Šikuta"
+      },
+      "publisher": {
+        "@id": "https://forensika.eu/#forensika"
+      },
+      "mainEntityOfPage": "https://forensika.eu/en/articles/fotograme3ka-3d/",
+      "about": {
+        "@id": "https://forensika.eu/#app-fotograme3ka"
+      },
+      "citation": [
+        "JCGM 100:2008. Evaluation of measurement data: Guide to the expression of uncertainty in measurement (GUM). Joint Committee for Guides in Metrology; 2008.",
+        "Kottner J, Audigé L, Brorson S, Donner A, Gajewski BJ, Hróbjartsson A, Roberts C, Shoukri M, Streiner DL. Guidelines for Reporting Reliability and Agreement Studies (GRRAS) were proposed. J Clin Epidemiol. 2011;64(1):96–106. doi:10.1016/j.jclinepi.2010.03.002",
+        "Buck U, Naether S, Räss B, Jackowski C, Thali MJ. Accident or homicide: virtual crime scene reconstruction using 3D methods. Forensic Sci Int. 2013;225(1–3):75–84. doi:10.1016/j.forsciint.2012.05.015",
+        "Agisoft Metashape: Online Store. https://www.agisoft.com/buy/online-store/ (accessed 18 December 2026).",
+        "aPrehliadky 3D documentation certification methodology, version 7 (2026). https://dzanino.github.io/aPrehliadky/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forensika",
+          "item": "https://forensika.eu/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://forensika.eu/en/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fotograme3ka 3D: a measurable 3D model from an iPhone, computed on a Mac",
+          "item": "https://forensika.eu/en/articles/fotograme3ka-3d/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#2A4E70"/><stop offset="1" stop-color="#132A3D"/></linearGradient>
+<radialGradient id="glassI" cx="36%" cy="26%" r="85%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.52" stop-color="#EDF2F8"/><stop offset="1" stop-color="#C9D7E5"/></radialGradient>
+<linearGradient id="pc" gradientUnits="userSpaceOnUse" x1="-80" y1="0" x2="6" y2="0"><stop offset="0" stop-color="#3FB4AC"/><stop offset="1" stop-color="#4C8CCF"/></linearGradient>
+<filter id="blurC" x="-40%" y="-70%" width="180%" height="240%"><feGaussianBlur stdDeviation="3.4"/></filter>
+<clipPath id="lensI"><circle cx="0" cy="0" r="92"/></clipPath>
+<symbol id="forensika-icon" viewBox="0 0 512 512">
+<rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bg)"/>
+<g transform="translate(256,248)">
+<circle cx="0" cy="6" r="118" fill="#0C1E2E" opacity="0.28"/>
+<circle cx="0" cy="0" r="92" fill="url(#glassI)"/>
+<circle cx="0" cy="0" r="90" fill="none" stroke="#16324A" stroke-width="2.5" opacity="0.10"/>
+<g clip-path="url(#lensI)">
+<ellipse cx="-40" cy="-46" rx="44" ry="25" fill="#FFFFFF" opacity="0.5" transform="rotate(-28 -40 -46)"/>
+<path d="M -84 18 L -68 18 L -61 5 L -54 18 L -42 18 L -35 31 L -26 -56 L -17 41 L -9 18 L 2 18" fill="none" stroke="url(#pc)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#blurC)"/>
+<path d="M 8 18 H 86" fill="none" stroke="#5C7EA3" stroke-width="11" stroke-linecap="round" stroke-dasharray="0.5 20"/>
+</g>
+<circle cx="0" cy="0" r="118" fill="none" stroke="#F4F8FC" stroke-width="15"/>
+<rect x="80" y="80" width="64" height="21" rx="10.5" transform="rotate(45 80 80)" fill="#F4F8FC"/>
+</g>
+</symbol>
+</defs>
+</svg>
+<header>
+<div class="wrap nav">
+<a class="brand" href="/en/"><svg width="34" height="34"><use href="#forensika-icon"/></svg><span><b>Forens</b><span class="accent">ika</span></span></a>
+<div class="navwrap">
+<a class="cta" href="/en/articles/">Articles</a>
+<span class="langs"><a href="/clanky/fotograme3ka-3d/" hreflang="sk">SK</a><a class="on" href="/en/articles/fotograme3ka-3d/" hreflang="en">EN</a><a href="/de/artikel/fotograme3ka-3d/" hreflang="de">DE</a></span>
+</div>
+</div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/en/">Forensika</a> › <a href="/en/articles/">Articles</a></p>
+<article>
+<section class="hero">
+<div class="kicker">Forensic 3D documentation · Mac</div>
+<h1>Fotograme3ka 3D: a measurable 3D model from an iPhone, computed on a Mac</h1>
+<p class="meta">Ján Šikuta, MD, PhD, specialist in forensic medicine · Published 18 December 2026</p>
+<p class="lede">An iPhone with the aPrehliadky app captures a body, an object or a scene. From the same frames Fotograme3ka 3D computes a finer model on a Mac, in which you can measure with a stated uncertainty, mark findings and issue a report for the case file. This article is a short preview of a validation study whose manuscript we are finishing.</p>
+</section>
+<div class="body">
+<h2>Why a measurable 3D model</h2>
+<p>A photograph captures how a finding looks, not the space around it. The distance between injuries, the length of a wound along a curved surface, the area of a bruise or the position of objects relative to each other can only be estimated from it, and it is often impossible to return to the body or the scene. A model with a verified scale lets you measure what nobody thought of during the examination and show the finding to a colleague, a court or students as it really looked. Scale, uncertainty and documentation classes are covered in more detail in the article <a href="/en/articles/3d-documentation-of-examination/">3D documentation of an examination with an iPhone</a>.</p>
+
+<h2>What Fotograme3ka 3D can do</h2>
+<ul class="check">
+<li><b>A finer model.</b> An iPhone computes the model at low detail only. A Mac with Apple silicon computes medium, full or custom detail from the same package, from up to 1,500 frames and with textures up to 16,384 px. An older iPhone that cannot compute a model itself can still serve as the capture device.</li>
+<li><b>Scale with uncertainty.</b> The scale is built from LiDAR depth, the T3 calibration target and the camera path; the sources are compared with each other and every measurement is reported with an expanded uncertainty ± U (k = 2).</li>
+<li><b>Measuring.</b> Distance, polyline, path along the surface and area. Points can be kept in a point bank (P1, P2…), joined later and, from version 2.6.0, dragged along the surface.</li>
+<li><b>Findings and colour.</b> Findings are marked directly on the model surface. The colour of a spot is determined with the same method as in the Colorime3ka app; if the target is in view, the colour is calibrated against it, and every value states where it comes from.</li>
+<li><b>Finding transfer.</b> After a new computation, findings and measurements are transferred from the old model to the new one, and the model returns to the iPhone as an .f3d package.</li>
+<li><b>Report and chain of evidence.</b> A PDF/A-2b report, a class A to D certificate, a SHA-256 hash of every file and a signature of the output package with the Mac's key.</li>
+<li><b>No cloud.</b> The app has no network layer and sends nothing anywhere. The model is built only from captured data, with no invented geometry.</li>
+</ul>
+
+<h2>Example: a reindeer figurine with a target</h2>
+<p>The test object is a Christmas reindeer figurine on a board with the T3 calibration target, captured with an iPhone 17 Pro and computed in Fotograme3ka 3D. It is one object from one capture, so it is an illustration, not a result of the study.</p>
+<figure style="margin:22px 0"><img src="/img/clanky/fotograme3ka-sob-meranie-terca.webp" alt="Model of a reindeer figurine with the T3 target in Fotograme3ka 3D, measuring between target markers A and B" width="1600" height="946" loading="lazy" style="width:100%;max-width:1600px;height:auto;border-radius:12px;display:block"><figcaption style="color:var(--muted);font-size:14px;margin-top:8px;max-width:72ch">Fig. 1. Distance between the centres of markers A and B of the T3 target in the model: 248.3 mm ± 11.6 mm (k = 2), true value 247.0 mm; along the board surface 251.6 mm. Points P1 to P4 are on the figurine's nose.</figcaption></figure>
+<p>Agreement with the target is only a consistency check. The target itself helped to set the model scale, so agreement is expected and is not an independent verification. The independent check is a comparison with a dimension measured with callipers: the figurine's nose is 28 mm wide and 18 mm high. In the Mac model the width came out at 28.4 mm ± 1.9 mm and the height at 17.1 mm ± 1.6 mm (mean of three readings from different views), so in both cases the true value lies within the uncertainty. The height of a small rounded nose is at the limit of the mesh resolution, which is why the deviation is larger there (about 5 %). The model computed directly on the iPhone gave a height of only 15.3 mm: the finer mesh from the Mac is closer to reality.</p>
+<figure style="margin:22px 0"><img src="/img/clanky/fotograme3ka-sob-body-nos.webp" alt="Points P1 to P4 on the nose of the reindeer figurine in the 3D model" width="860" height="784" loading="lazy" style="width:100%;max-width:560px;height:auto;border-radius:12px;display:block"><figcaption style="color:var(--muted);font-size:14px;margin-top:8px;max-width:72ch">Fig. 2. Points P1 to P4 on the figurine's nose in the point bank. From version 2.6.0 every point can be grabbed and dragged along the surface.</figcaption></figure>
+<h2>Where it fits in practice</h2>
+<ul class="check">
+<li>Injuries on the body: relative position, length along the surface, area of a bruise, abrasion or burn.</li>
+<li>Patterned injuries and objects that may have caused them: comparison of shape and dimensions.</li>
+<li>Objects secured at the scene: dimensions, traces, position relative to the body.</li>
+<li>Remote consultation: an .f3d package with verifiable integrity instead of a series of photographs.</li>
+<li>Teaching on models with a documented scale.</li>
+</ul>
+<p>The limits are those of any photogrammetry: shiny and very dark surfaces, movement, poor light and insufficient frame coverage degrade the model. It is not a certified measuring instrument; the model complements photographs and a written description, it does not replace them.</p>
+
+<h2>The price from 1 January 2027, and why</h2>
+<p>Until 31 December 2026 Fotograme3ka 3D costs €34.99. From 1 January 2027 it will cost €299.99 (in the euro area; elsewhere according to the App Store price list; US$249.99), one-time, with no subscription. The price includes the aPrehliadky Pro licence for iPhone and iPad, which costs €149.99 on its own, and this also applies to existing buyers. aPrehliadky for iPhone and iPad remains free.</p>
+<p>For comparison, indicative prices of other routes to a measurable 3D model:</p>
+<div style="overflow-x:auto;margin:14px 0"><table class="specs" style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:8px 7px;font-size:13px">Solution</th><th style="text-align:left;padding:8px 7px;font-size:13px">Price</th><th style="text-align:left;padding:8px 7px;font-size:13px">What you get</th></tr></thead><tbody><tr><td>General-purpose photogrammetry software, professional edition (e.g. Agisoft Metashape Professional)</td><td>US$3,499 per computer, one-time (vendor price list)</td><td>model computation; scale with uncertainty, findings and a report have to be handled elsewhere</td></tr><tr><td>Terrestrial laser scanner (e.g. FARO Focus)</td><td>tens of thousands of euros (dealer offers)</td><td>highest accuracy for large scenes; expensive device, training, service and processing software</td></tr><tr><td><b>Fotograme3ka 3D from 1 January 2027</b></td><td><b>€299.99 one-time, with aPrehliadky Pro</b></td><td>computation on the Mac, measuring with uncertainty, findings, colour, report, certificate and chain of evidence; the iPhone is the capture device</td></tr></tbody></table></div>
+<p>A laser scanner and photogrammetry are not the same thing, and for a large scene the scanner clearly wins. For a body, an injury or an object, however, what matters is that every measurement states its uncertainty and that it can be shown the data have not changed, and Fotograme3ka 3D does that for a fraction of the price. The price pays for development and maintenance (Apple's photogrammetry changes with every macOS release and bugs have to be fixed quickly), the validation study and support. No ads, no subscription and no data collection. Prices of other solutions are taken from public price lists and dealer offers as of 18 December 2026, without guarantee.</p>
+
+<h2>The validation study: what is coming</h2>
+<p>Accuracy has to be measured, not claimed. Together with colleagues from forensic practice we have therefore captured objects of known dimensions (the calibration target and objects measured with callipers) with two phones, an iPhone 17 Pro and an iPhone 17 Pro Max. We compare the model computed on the iPhone with the model from the Mac, and dimensions in the model with dimensions measured with callipers; the dimensions in the models are read by two raters independently of each other. The study is reported according to the GRRAS guidelines for reliability and agreement studies. The manuscript is nearly finished and we aim to submit it to a peer-reviewed journal by the end of 2026. Numbers from the study will be published together with it; the example above is only an illustration on a single object. Every further capture with a known dimension will be added to the set on which the app is validated.</p>
+
+<h2>Where to get it</h2>
+<p>Fotograme3ka 3D needs a Mac with Apple silicon (M1 or later) and macOS 15 or later. The package with frames is prepared by the aPrehliadky app for iPhone and iPad, which is free.</p>
+<p style="margin-top:22px"><a class="btn-primary" href="https://apps.apple.com/app/id6809335678" target="_blank" rel="noopener">Fotograme3ka 3D on the Mac App Store ›</a></p></div>
+<div class="note" style="margin-top:22px">Related app: <a href="/en/fotograme3ka/">Fotograme3ka 3D</a>. This article is a professional overview for qualified experts; it does not replace a textbook, guidelines or an expert opinion.</div>
+<h2>References</h2>
+<ol class="refs"><li>JCGM 100:2008. Evaluation of measurement data: Guide to the expression of uncertainty in measurement (GUM). Joint Committee for Guides in Metrology; 2008.</li><li>Kottner J, Audigé L, Brorson S, Donner A, Gajewski BJ, Hróbjartsson A, Roberts C, Shoukri M, Streiner DL. Guidelines for Reporting Reliability and Agreement Studies (GRRAS) were proposed. J Clin Epidemiol. 2011;64(1):96–106. doi:10.1016/j.jclinepi.2010.03.002</li><li>Buck U, Naether S, Räss B, Jackowski C, Thali MJ. Accident or homicide: virtual crime scene reconstruction using 3D methods. Forensic Sci Int. 2013;225(1–3):75–84. doi:10.1016/j.forsciint.2012.05.015</li><li>Agisoft Metashape: Online Store. https://www.agisoft.com/buy/online-store/ (accessed 18 December 2026).</li><li>aPrehliadky 3D documentation certification methodology, version 7 (2026). https://dzanino.github.io/aPrehliadky/</li></ol>
+</article>
+</div>
+</main>
+<footer>
+<div class="wrap">
+<div class="site"><a href="/en/"><b>Forens</b><span class="accent" style="background:linear-gradient(90deg,#4FCBBB,#66B0E8 55%,#8E86EC);-webkit-background-clip:text;background-clip:text;color:transparent;">ika</span></a></div>
+<div class="copy"><span data-fz>©</span> 2026 Ján Šikuta, MD, PhD. · <a href="mailto:admin@forensika.eu">admin@forensika.eu</a> · <a href="/en/">forensika.eu</a></div>
+</div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

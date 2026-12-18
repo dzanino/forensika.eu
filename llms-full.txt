@@ -86,3 +86,4 @@ Peer-reviewed review on mobile 3D scanning by the author and colleagues: Šikuta
 - [3D documentation of an examination with an iPhone: scale, uncertainty and integrity](https://forensika.eu/en/articles/3d-documentation-of-examination/)
 - [The Widmark calculation in practice: back-calculation, balance and breath](https://forensika.eu/en/articles/widmark-calculation/)
 - [The model said “heart, 100 %”. It was a normal lung.](https://forensika.eu/en/articles/model-said-heart/)
+- [Fotograme3ka 3D: a measurable 3D model from an iPhone, computed on a Mac](https://forensika.eu/en/articles/fotograme3ka-3d/)
