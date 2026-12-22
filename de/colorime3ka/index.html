@@ -264,6 +264,7 @@
 <div class="grid">
 <div class="d"><h3>Kalibrierung</h3><p>Eine Graukarte gleicht den Farbstich der Beleuchtung aus, eine Farbtafel mit 24 Feldern liefert eine Korrekturmatrix für vergleichbare Serien. Die gedruckte Kalibriertafel T2/T3 aus dem Projekt aPrehliadky wird im Foto von selbst gefunden.</p></div>
 <div class="d"><h3>Maßstab in Millimetern</h3><p>Zwei Tipps auf ein Lineal, die Millimetermarken der Kalibriertafel oder auf dem iPhone Pro direkt LiDAR · ohne Lineal. Bei Zoom liefert LiDAR keinen Maßstab: Ein stillschweigend falscher Maßstab ist schlechter als keiner.</p></div>
+<div class="d"><h3>Ist der Messung zu trauen?</h3><p>Die App prüft, ob die Umgebung der Messfläche Haut sein kann, und wiederholt die Messung viermal mit kleiner Verschiebung. So sehen Sie, wie stark das Ergebnis von der genauen Stelle abhängt. Dazu kommen der ITA° der umgebenden Haut und die Frage nach einer Beschichtung: Jod, Salbe oder Farbstoff.</p></div>
 <div class="d"><h3>Atlas mit 68 Befunden</h3><p>Auf Deutsch, Englisch und Slowakisch, mit eigenen schematischen Zeichnungen von Oberfläche und Querschnitt: mechanische, thermische und elektrische Verletzungen, Wundheilung, Pigmentläsionen, Effloreszenzen, postmortale Veränderungen und Befunde, die regelmäßig mit Misshandlung verwechselt werden.</p></div>
 <div class="d"><h3>Postoperative Wunde</h3><p>Bei Kontext „Operation“ und Operationsdatum rät die App nicht, was der Befund ist, sondern beschreibt die Wundheilung nach dem Southampton-Score und der Infektionsdefinition von CDC/NHSN. Aus der Farbe nie mehr als Grad II: Eiter und Wunddehiszenz werden aus einem Foto nicht behauptet.</p></div>
 <div class="d"><h3>Referenz-Messprofile</h3><p>Die Schwellenwerte sind an geprüften, offen lizenzierten klinischen Fotografien gemessen. Der Expertenmodus speichert eine Messung als weiteres Referenz-Messprofil: zwölf Zahlen und eine Notiz, nie ein Foto; weitergegeben wird es als .ch3lab-Datei, und empfangene Profile werden erst nach Ihrer Prüfung verwendet.</p></div>
@@ -290,7 +291,7 @@
 <p>Colorime3ka stellt keine Diagnose und ist kein Medizinprodukt. <strong>Das Alter eines Hämatoms bestimmt sie aus der Farbe nicht</strong> und sagt das offen: Farbtabellen, die eine Anzahl von Tagen zuordnen, haben sich in neueren Arbeiten nicht bestätigt, und belegt ist nur die Gelbkomponente, die bei Hämatomen jünger als etwa 18 Stunden nicht beobachtet wird. Die ABCDE-Kriterien sind als publizierte Lehrkriterien für Ärztinnen und Ärzte angegeben, die App trifft nie eine Aussage darüber, ob eine Läsion bösartig ist. Kein neuronales Netz, kein trainiertes Modell: Alle Ergebnisse stammen aus veröffentlichten Farbformeln und festen, von Hand geschriebenen Schwellenwerttabellen.</p>
 <table class="specs">
 <tr><td>Plattform</td><td>iPhone, iPad (iOS/iPadOS 17+); Maßstab per LiDAR auf dem iPhone Pro</td></tr>
-<tr><td>Messung</td><td>CIELAB, ΔE (CIEDE2000), Farbtonanteile, Textur, Umriss</td></tr>
+<tr><td>Messung</td><td>CIELAB, ΔE (CIEDE2000), Farbtonanteile, Textur, Umriss, Stabilität der Messung, ITA° der umgebenden Haut</td></tr>
 <tr><td>Atlas</td><td>68 Befunde mit eigenen Schemazeichnungen, DE/EN/SK</td></tr>
 <tr><td>Sprachen</td><td>Deutsch (ab Version 3.3), Englisch, Slowakisch</td></tr>
 <tr><td>Export</td><td>CSV (alle Größen), .ch3lab (Referenz-Messprofile)</td></tr>
