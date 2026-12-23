@@ -90,7 +90,7 @@
   "url": "https://forensika.eu/colorime3ka/",
   "applicationCategory": "MedicalApplication",
   "operatingSystem": "iOS 17+, iPadOS 17+",
-  "softwareVersion": "3.3.3",
+  "softwareVersion": "3.3.4",
   "offers": {
     "@type": "Offer",
     "price": "17.99",
@@ -161,6 +161,38 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Na iPhone Pro áno: LiDAR zmeria vzdialenosť k meranému bodu a z nej vznikne milimetrová mierka. Inak stačia dve ťuknutia na pravítko alebo milimetrové fiduciály terča; dĺžku a šírku možno zadať aj ručne."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Aký veľký má byť štvorec zameriavača?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Predpísanú veľkosť nemá. Plný štvorec je meraná plocha, prerušovaný kruh je okolitá koža, voči ktorej sa nález porovnáva. Posuvníkom nastavte veľkosť tak, aby štvorec ležal celý v náleze a prerušovaný kruh na zdravej koži. Pri veľmi malom alebo úzkom náleze sa oboje splniť nedá: nález vtedy umiestnite do štvorca a plochu zmenšite, aby v nej bolo čo najmenej okolitej kože."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Čo znamená údaj „plocha … mm“?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Je to skutočná veľkosť štvorca na koži pri danej vzdialenosti a mierke, nie rozmer nálezu. Ukáže sa, len keď je známa mierka (pravítko, terč alebo LiDAR). Mení sa pri posunutí posuvníka, pri zmene vzdialenosti aj pri priblížení, lebo štvorec potom pokrýva inú časť kože. Odhad priemeru samotného nálezu je pri okrúhlom náleze uvedený osobitne ako „nález ⌀“."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Prečo staršia verzia ukázala iný priemer nálezu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Odhad priemeru („nález ⌀“) vychádzal vo verziách do 3.3.3 približne 2,5-krát menší, napríklad nález s priemerom 4 mm ako 1,6 mm. Verzia 3.3.4 to opravuje. Priemery zo starších záznamov preto neporovnávajte s novými a dôležité odhady zopakujte. Ručne zadaných rozmerov sa chyba netýkala."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kedy sa mierka z LiDARu neukáže?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mierku z LiDARu má iPhone Pro (12 Pro a novšie) a do záložky Fotografia sa prenesie len pri snímke odfotenej tlačidlom v Kamere, nie pri fotografii vybranej z knižnice. Neposkytne sa pri digitálnom priblížení, v režime Makro, pri vzdialenosti pod 5 cm a nad 2 m a vtedy, keď LiDAR v meranom bode nedá spoľahlivú vzdialenosť (odraz, okraj). Chybná mierka by bola horšia než žiadna. Mierku vtedy zadajte dvoma bodmi na pravítku; pri dôkazne dôležitom rozmere je pravítko v zábere referenciou vždy."
       }
     },
     {
@@ -245,7 +277,7 @@
 <div class="wrap">
 <h2>Rozhoduje chromofór, nie farba</h2>
 <p>Nie farba sama, ale to, ktorá látka ju spôsobuje. <strong>Melanín</strong> stmavuje celú plochu a drží žltohnedý tón. <strong>Hemoglobín</strong> farbu pridáva, ale kožu takmer nestmavuje, lebo krv je pod neporušenou pokožkou. <strong>Zaschnutá krv</strong> má veľmi tmavé červenohnedé jadro. <strong>Jazva</strong> sa pozná podľa toho, čo jej chýba: nemá tmavú zložku ani kresbu kože.</p>
-<p>Colorime3ka zmeria robustnú farbu plochy (medián kanálov), prevedie ju do CIELAB a pomenuje podľa ΔE (CIEDE2000). K tomu pridá rovnorodosť, ostrosť ohraničenia, drsnosť povrchu, obrys a gradient odtieňa od stredu k okraju. Zameriavač zarámuje aj okolitú kožu, s ktorou sa nález porovnáva.</p>
+<p>Colorime3ka zmeria robustnú farbu plochy (medián kanálov), prevedie ju do CIELAB a pomenuje podľa ΔE (CIEDE2000). K tomu pridá rovnorodosť, ostrosť ohraničenia, drsnosť povrchu, obrys a gradient odtieňa od stredu k okraju. Plný štvorec zameriavača je presne meraná plocha, prerušovaný kruh okolo neho je okolitá koža, s ktorou sa nález porovnáva.</p>
 <div class="grid">
 <div class="d"><h3>Kalibrácia</h3><p>Sivá karta vyrovná farebný nádych osvetlenia, farebný terč s 24 políčkami dá korekčnú maticu pre porovnateľné série. Tlačený terč T2/T3 z projektu aPrehliadky sa na fotografii nájde sám.</p></div>
 <div class="d"><h3>Mierka v milimetroch</h3><p>Dve ťuknutia na pravítko, milimetrové fiduciály terča, alebo na iPhone Pro priamo LiDAR · bez pravítka. Pri priblížení sa mierka z LiDARu neposkytuje: potichu chybná mierka je horšia než žiadna.</p></div>
@@ -261,7 +293,7 @@
 <div class="wrap">
 <h2>Od fotografie po záznam</h2>
 <div class="steps">
-<div class="step"><div class="n"></div><div><h3>Fotografia alebo živá kamera</h3><p>Nález odfotíte alebo meriate priamo v kamere; nastaviteľná meraná plocha so zameriavačom.</p></div></div>
+<div class="step"><div class="n"></div><div><h3>Fotografia alebo živá kamera</h3><p>Nález odfotíte alebo meriate priamo v kamere. Posuvníkom nastavíte veľkosť štvorca, z ktorého sa meria; prerušovaný kruh má ležať na zdravej koži.</p></div></div>
 <div class="step"><div class="n"></div><div><h3>Kalibrácia a mierka</h3><p>Sivá karta, 24-políčkový terč alebo T2/T3; mierka z pravítka, terča či LiDARu. Dĺžku a šírku nálezu možno zadať aj ručne, v mm, cm alebo palcoch.</p></div></div>
 <div class="step"><div class="n"></div><div><h3>Klinický kontext</h3><p>Fotografia nenesie to, čo rozhoduje najčastejšie. Appka sa preto pýta: stav osoby, úraz či operácia v anamnéze, trvanie, časť tela, porušenie kože, blednutie pri tlaku. Vecne nemožné kombinácie vylúči a vypíše dôvod.</p></div></div>
 <div class="step"><div class="n"></div><div><h3>Hodnotenie v dvoch režimoch</h3><p>Forenzný (podliatina, odrenina, rany, chrasty a jazvy, erytém, vitalita) a dermatologický (pigmentové lézie a ABCDE, eflorescencie, zápalové a cievne zmeny). Percentá vyjadrujú zhodu so znakmi, strop je 85 %.</p></div></div>
@@ -273,7 +305,7 @@
 <section>
 <div class="wrap">
 <h2>Čo aplikácia nerobí</h2>
-<p>Colorime3ka neposkytuje diagnózu a nie je zdravotníckou pomôckou. <strong>Vek podliatiny z farby neurčuje</strong> a hovorí to otvorene: farebné tabuľky priraďujúce počet dní sa v novších prácach nepotvrdili a oporu v literatúre má len žltá zložka, ktorá sa na podliatine mladšej než približne 18 hodín nepozoruje. Kritériá ABCDE sú uvedené ako publikované vzdelávacie kritériá pre lekára: appka nikdy netvrdí, či je lézia zhubná. K aplikácii patrí odborná príručka vo formáte PDF (17 strán) v slovenčine, angličtine a nemčine; od verzie 3.3 je celá aplikácia aj po nemecky.</p>
+<p>Colorime3ka neposkytuje diagnózu a nie je zdravotníckou pomôckou. <strong>Vek podliatiny z farby neurčuje</strong> a hovorí to otvorene: farebné tabuľky priraďujúce počet dní sa v novších prácach nepotvrdili a oporu v literatúre má len žltá zložka, ktorá sa na podliatine mladšej než približne 18 hodín nepozoruje. Kritériá ABCDE sú uvedené ako publikované vzdelávacie kritériá pre lekára: appka nikdy netvrdí, či je lézia zhubná. K aplikácii patrí odborná príručka vo formáte PDF (17 strán, verzia 3.3.4) v slovenčine, angličtine a nemčine; od verzie 3.3 je celá aplikácia aj po nemecky.</p>
 <table class="specs">
 <tr><td>Platforma</td><td>iPhone, iPad (iOS/iPadOS 17+); mierka z LiDARu na iPhone Pro</td></tr>
 <tr><td>Meranie</td><td>CIELAB, ΔE (CIEDE2000), tónové zložky, textúra, obrys, stabilita merania, ITA° okolitej kože</td></tr>
@@ -303,13 +335,17 @@
 <details><summary>Určí Colorime3ka vek podliatiny?</summary><p>Nie. Farebné tabuľky priraďujúce počet dní sa v novších prácach nepotvrdili; oporu v literatúre má len žltá zložka, ktorá sa na podliatine mladšej než približne 18 hodín nepozoruje. Aplikácia to hovorí otvorene, namiesto aby vek odhadovala.</p></details>
 <details><summary>Potrebujem na meranie kalibračnú kartu?</summary><p>Nie je povinná, ale výrazne pomáha. Sivá karta vyrovná farebný nádych osvetlenia, 24-políčkový farebný terč dá korekčnú maticu pre porovnateľné série a tlačený terč T2/T3 sa na fotografii nájde automaticky.</p></details>
 <details><summary>Dá sa zmerať veľkosť nálezu bez pravítka?</summary><p>Na iPhone Pro áno: LiDAR zmeria vzdialenosť k meranému bodu a z nej vznikne milimetrová mierka. Inak stačia dve ťuknutia na pravítko alebo milimetrové fiduciály terča; dĺžku a šírku možno zadať aj ručne.</p></details>
+<details><summary>Aký veľký má byť štvorec zameriavača?</summary><p>Predpísanú veľkosť nemá. Plný štvorec je meraná plocha, prerušovaný kruh je okolitá koža, voči ktorej sa nález porovnáva. Posuvníkom nastavte veľkosť tak, aby štvorec ležal celý v náleze a prerušovaný kruh na zdravej koži. Pri veľmi malom alebo úzkom náleze sa oboje splniť nedá: nález vtedy umiestnite do štvorca a plochu zmenšite, aby v nej bolo čo najmenej okolitej kože.</p></details>
+<details><summary>Čo znamená údaj „plocha … mm“?</summary><p>Je to skutočná veľkosť štvorca na koži pri danej vzdialenosti a mierke, nie rozmer nálezu. Ukáže sa, len keď je známa mierka (pravítko, terč alebo LiDAR). Mení sa pri posunutí posuvníka, pri zmene vzdialenosti aj pri priblížení, lebo štvorec potom pokrýva inú časť kože. Odhad priemeru samotného nálezu je pri okrúhlom náleze uvedený osobitne ako „nález ⌀“.</p></details>
+<details><summary>Prečo staršia verzia ukázala iný priemer nálezu?</summary><p>Odhad priemeru („nález ⌀“) vychádzal vo verziách do 3.3.3 približne 2,5-krát menší, napríklad nález s priemerom 4 mm ako 1,6 mm. Verzia 3.3.4 to opravuje. Priemery zo starších záznamov preto neporovnávajte s novými a dôležité odhady zopakujte. Ručne zadaných rozmerov sa chyba netýkala.</p></details>
+<details><summary>Kedy sa mierka z LiDARu neukáže?</summary><p>Mierku z LiDARu má iPhone Pro (12 Pro a novšie) a do záložky Fotografia sa prenesie len pri snímke odfotenej tlačidlom v Kamere, nie pri fotografii vybranej z knižnice. Neposkytne sa pri digitálnom priblížení, v režime Makro, pri vzdialenosti pod 5 cm a nad 2 m a vtedy, keď LiDAR v meranom bode nedá spoľahlivú vzdialenosť (odraz, okraj). Chybná mierka by bola horšia než žiadna. Mierku vtedy zadajte dvoma bodmi na pravítku; pri dôkazne dôležitom rozmere je pravítko v zábere referenciou vždy.</p></details>
 <details><summary>Odchádzajú fotografie niekam na server?</summary><p>Nie. Aplikácia nemá sieťovú vrstvu, nezbiera žiadne údaje a fotografie aj merania zostávajú v zariadení, kým ich sami neexportujete.</p></details>
 <details><summary>Je Colorime3ka zdravotnícka pomôcka alebo diagnostika melanómu?</summary><p>Nie. Percentá vyjadrujú zhodu nameraných znakov s referenčnými kritériami, nie diagnostickú istotu, a strop je 85 %. Kritériá ABCDE sú uvedené ako vzdelávacie; rozhodnutie vždy patrí lekárovi.</p></details>
 <!-- ako-citovat -->
 <details id="cite" style="overflow-wrap:anywhere"><summary>Ako citovať Colorime3ku</summary>
 <p>Ak Colorime3ku uvádzate v článku, práci alebo prednáške, môžete citovať takto. Uveďte verziu, ktorú ste použili, nájdete ju v aplikácii.</p>
-<p><b>APA:</b> Šikuta, J. (2026). <i>Colorime3ka</i> (verzia 3.3.3) [mobilná aplikácia]. https://forensika.eu/colorime3ka/</p>
-<p><b>Vancouver:</b> Šikuta J. Colorime3ka [mobilná aplikácia]. Verzia 3.3.3. Bratislava: Ján Šikuta; 2026 [citované DD. MM. RRRR]. Dostupné na: https://forensika.eu/colorime3ka/</p>
+<p><b>APA:</b> Šikuta, J. (2026). <i>Colorime3ka</i> (verzia 3.3.4) [mobilná aplikácia]. https://forensika.eu/colorime3ka/</p>
+<p><b>Vancouver:</b> Šikuta J. Colorime3ka [mobilná aplikácia]. Verzia 3.3.4. Bratislava: Ján Šikuta; 2026 [citované DD. MM. RRRR]. Dostupné na: https://forensika.eu/colorime3ka/</p>
 <p>Autor: MUDr. Ján Šikuta, PhD. · ORCID <a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank">0000-0002-4690-0317</a></p>
 </details>
 <!-- /ako-citovat -->

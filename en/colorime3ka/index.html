@@ -90,7 +90,7 @@
   "url": "https://forensika.eu/en/colorime3ka/",
   "applicationCategory": "MedicalApplication",
   "operatingSystem": "iOS 17+, iPadOS 17+",
-  "softwareVersion": "3.3.3",
+  "softwareVersion": "3.3.4",
   "offers": {
     "@type": "Offer",
     "price": "17.99",
@@ -161,6 +161,38 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "On iPhone Pro, yes: LiDAR measures the distance to the measured point and turns it into a millimetre scale. Otherwise two taps on a ruler or the target's millimetre fiducials are enough; length and width can also be entered by hand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How large should the reticle square be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no prescribed size. The solid square is the measured area; the dashed circle is the surrounding skin the finding is compared with. Use the slider to set the size so that the square lies entirely within the finding and the dashed circle on healthy skin. With a very small or narrow finding both cannot be met: place the finding in the square and reduce the area so that it contains as little surrounding skin as possible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does “area … mm” mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the actual size of the square on the skin at the given distance and scale, not the size of the finding. It is shown only when the scale is known (ruler, target or LiDAR). It changes when you move the slider, change the distance or zoom, because the square then covers a different part of the skin. For a round finding, the estimated diameter of the finding itself is given separately as “lesion ⌀”."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did an earlier version show a different diameter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In versions up to 3.3.3 the estimated diameter (“lesion ⌀”) came out about 2.5 times too small, for example a finding 4 mm across as 1.6 mm. Version 3.3.4 corrects this. Do not compare diameters from older records with new ones, and repeat important estimates. Dimensions entered by hand were not affected."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is the LiDAR scale not shown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The LiDAR scale is available on iPhone Pro (12 Pro and later) and reaches the Photo tab only with a picture taken with the button in the Camera tab, not with a photo picked from the library. It is not provided with digital zoom, in Macro mode, at a distance below 5 cm or above 2 m, or when LiDAR gives no reliable distance at the measured point (a reflection, an edge). A wrong scale would be worse than none. In that case set the scale from two points on a ruler; for an evidentially important dimension a ruler in the frame is always the reference."
       }
     },
     {
@@ -245,7 +277,7 @@
 <div class="wrap">
 <h2>What decides is the chromophore, not the colour</h2>
 <p>Not the colour itself, but which substance causes it. <strong>Melanin</strong> darkens the whole area and keeps a yellow-brown hue. <strong>Haemoglobin</strong> adds colour but barely darkens the skin, because the blood lies beneath an intact epidermis. <strong>Dried blood</strong> has a very dark red-brown core. A <strong>scar</strong> is recognised by what it lacks: no dark component, no skin markings.</p>
-<p>Colorime3ka measures the robust colour of the area (median of channels), converts it to CIELAB and names it by ΔE (CIEDE2000). It adds uniformity, sharpness of the margin, surface roughness, outline and the hue gradient from centre to edge. The reticle also frames the surrounding skin the finding is compared with.</p>
+<p>Colorime3ka measures the robust colour of the area (median of channels), converts it to CIELAB and names it by ΔE (CIEDE2000). It adds uniformity, sharpness of the margin, surface roughness, outline and the hue gradient from centre to edge. The solid square of the reticle is exactly the measured area; the dashed circle around it is the surrounding skin the finding is compared with.</p>
 <div class="grid">
 <div class="d"><h3>Calibration</h3><p>A grey card removes the colour cast of the lighting; a 24-patch colour chart gives a correction matrix for comparable series. The printed T2/T3 target from the aPrehliadky project is found in the photo automatically.</p></div>
 <div class="d"><h3>Millimetre scale</h3><p>Two taps on a ruler, the target's millimetre fiducials, or on iPhone Pro straight from LiDAR · no ruler needed. The LiDAR scale is not provided when zoomed in: a silently wrong scale is worse than none.</p></div>
@@ -261,7 +293,7 @@
 <div class="wrap">
 <h2>From photo to record</h2>
 <div class="steps">
-<div class="step"><div class="n"></div><div><h3>Photo or live camera</h3><p>Photograph the finding or measure it directly in the camera; an adjustable measurement area with a reticle.</p></div></div>
+<div class="step"><div class="n"></div><div><h3>Photo or live camera</h3><p>Photograph the finding or measure it directly in the camera. The slider sets the size of the square that is measured; the dashed circle should lie on healthy skin.</p></div></div>
 <div class="step"><div class="n"></div><div><h3>Calibration and scale</h3><p>Grey card, 24-patch chart or T2/T3 target; scale from a ruler, the target or LiDAR. Length and width can also be entered by hand, in mm, cm or inches.</p></div></div>
 <div class="step"><div class="n"></div><div><h3>Clinical context</h3><p>A photo does not carry what most often decides. The app asks: state of the subject, trauma or surgery in the history, duration, body region, broken skin, blanching under pressure. Impossible combinations are excluded, with the reason stated.</p></div></div>
 <div class="step"><div class="n"></div><div><h3>Assessment in two modes</h3><p>Forensic (bruise, abrasion, wounds, crusts and scars, erythema, vitality) and dermatological (pigmented lesions and ABCDE, efflorescences, inflammatory and vascular changes). Percentages express agreement with features; the ceiling is 85 %.</p></div></div>
@@ -273,7 +305,7 @@
 <section>
 <div class="wrap">
 <h2>What the app does not do</h2>
-<p>Colorime3ka gives no diagnosis and is not a medical device. <strong>It does not date a bruise from its colour</strong>, and says so openly: colour charts assigning a number of days have not held up in newer studies, and only the yellow component has support in the literature: it is not seen in bruises younger than about 18 hours. The ABCDE criteria appear as published educational criteria for a clinician; the app never states whether a lesion is malignant. A professional manual in Slovak, English and German (PDF, 18 pages in English) comes with the app; since version 3.3 the whole app is also available in German.</p>
+<p>Colorime3ka gives no diagnosis and is not a medical device. <strong>It does not date a bruise from its colour</strong>, and says so openly: colour charts assigning a number of days have not held up in newer studies, and only the yellow component has support in the literature: it is not seen in bruises younger than about 18 hours. The ABCDE criteria appear as published educational criteria for a clinician; the app never states whether a lesion is malignant. A professional manual in Slovak, English and German (PDF, 18 pages in English, version 3.3.4) comes with the app; since version 3.3 the whole app is also available in German.</p>
 <table class="specs">
 <tr><td>Platform</td><td>iPhone, iPad (iOS/iPadOS 17+); LiDAR scale on iPhone Pro</td></tr>
 <tr><td>Measurement</td><td>CIELAB, ΔE (CIEDE2000), tonal components, texture, outline, measurement stability, ITA° of the surrounding skin</td></tr>
@@ -303,13 +335,17 @@
 <details><summary>Can Colorime3ka tell the age of a bruise?</summary><p>No. Colour charts assigning a number of days have not held up in newer studies; only the yellow component has support in the literature, and it is not seen in bruises younger than about 18 hours. The app says so openly instead of estimating an age.</p></details>
 <details><summary>Do I need a calibration card?</summary><p>It is not required, but it helps a lot. A grey card removes the colour cast of the lighting, a 24-patch chart gives a correction matrix for comparable series, and the printed T2/T3 target is found in the photo automatically.</p></details>
 <details><summary>Can I measure the size of a finding without a ruler?</summary><p>On iPhone Pro, yes: LiDAR measures the distance to the measured point and turns it into a millimetre scale. Otherwise two taps on a ruler or the target&#x27;s millimetre fiducials are enough; length and width can also be entered by hand.</p></details>
+<details><summary>How large should the reticle square be?</summary><p>There is no prescribed size. The solid square is the measured area; the dashed circle is the surrounding skin the finding is compared with. Use the slider to set the size so that the square lies entirely within the finding and the dashed circle on healthy skin. With a very small or narrow finding both cannot be met: place the finding in the square and reduce the area so that it contains as little surrounding skin as possible.</p></details>
+<details><summary>What does “area … mm” mean?</summary><p>It is the actual size of the square on the skin at the given distance and scale, not the size of the finding. It is shown only when the scale is known (ruler, target or LiDAR). It changes when you move the slider, change the distance or zoom, because the square then covers a different part of the skin. For a round finding, the estimated diameter of the finding itself is given separately as “lesion ⌀”.</p></details>
+<details><summary>Why did an earlier version show a different diameter?</summary><p>In versions up to 3.3.3 the estimated diameter (“lesion ⌀”) came out about 2.5 times too small, for example a finding 4 mm across as 1.6 mm. Version 3.3.4 corrects this. Do not compare diameters from older records with new ones, and repeat important estimates. Dimensions entered by hand were not affected.</p></details>
+<details><summary>When is the LiDAR scale not shown?</summary><p>The LiDAR scale is available on iPhone Pro (12 Pro and later) and reaches the Photo tab only with a picture taken with the button in the Camera tab, not with a photo picked from the library. It is not provided with digital zoom, in Macro mode, at a distance below 5 cm or above 2 m, or when LiDAR gives no reliable distance at the measured point (a reflection, an edge). A wrong scale would be worse than none. In that case set the scale from two points on a ruler; for an evidentially important dimension a ruler in the frame is always the reference.</p></details>
 <details><summary>Are photos sent to a server?</summary><p>No. The app has no networking layer, collects no data, and photos and measurements stay on the device unless you export them yourself.</p></details>
 <details><summary>Is Colorime3ka a medical device or a melanoma detector?</summary><p>No. Percentages express the agreement of measured features with reference criteria, not diagnostic certainty, and the ceiling is 85 %. The ABCDE criteria are shown as educational criteria; the decision always belongs to the physician.</p></details>
 <!-- ako-citovat -->
 <details id="cite" style="overflow-wrap:anywhere"><summary>How to cite Colorime3ka</summary>
 <p>If you mention Colorime3ka in a paper, thesis or talk, you can cite it like this. State the version you used, it is shown in the app.</p>
-<p><b>APA:</b> Šikuta, J. (2026). <i>Colorime3ka</i> (Version 3.3.3) [Mobile app]. https://forensika.eu/en/colorime3ka/</p>
-<p><b>Vancouver:</b> Šikuta J. Colorime3ka [Mobile app]. Version 3.3.3. Bratislava: Ján Šikuta; 2026 [cited YYYY Mon DD]. Available from: https://forensika.eu/en/colorime3ka/</p>
+<p><b>APA:</b> Šikuta, J. (2026). <i>Colorime3ka</i> (Version 3.3.4) [Mobile app]. https://forensika.eu/en/colorime3ka/</p>
+<p><b>Vancouver:</b> Šikuta J. Colorime3ka [Mobile app]. Version 3.3.4. Bratislava: Ján Šikuta; 2026 [cited YYYY Mon DD]. Available from: https://forensika.eu/en/colorime3ka/</p>
 <p>Author: Ján Šikuta, MD, PhD · ORCID <a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank">0000-0002-4690-0317</a></p>
 </details>
 <!-- /ako-citovat -->

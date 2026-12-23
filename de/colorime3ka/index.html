@@ -91,7 +91,7 @@
   "url": "https://forensika.eu/de/colorime3ka/",
   "applicationCategory": "MedicalApplication",
   "operatingSystem": "iOS 17+, iPadOS 17+",
-  "softwareVersion": "3.3.3",
+  "softwareVersion": "3.3.4",
   "inLanguage": [
     "de",
     "en",
@@ -167,6 +167,38 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Auf dem iPhone Pro ja: LiDAR misst den Abstand zum Messpunkt, daraus entsteht ein Millimetermaßstab. Sonst genügen zwei Tipps auf ein Lineal oder die Millimetermarken der Kalibriertafel; Länge und Breite lassen sich auch von Hand eingeben."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie groß soll das Quadrat des Fadenkreuzes sein?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Eine vorgeschriebene Größe gibt es nicht. Das durchgezogene Quadrat ist die Messfläche, der gestrichelte Kreis die umgebende Haut, mit der der Befund verglichen wird. Stellen Sie die Größe mit dem Schieberegler so ein, dass das Quadrat ganz im Befund und der gestrichelte Kreis auf gesunder Haut liegt. Bei einem sehr kleinen oder schmalen Befund lässt sich beides nicht erfüllen: Legen Sie den Befund dann in das Quadrat und verkleinern Sie die Fläche, damit sie möglichst wenig umgebende Haut enthält."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was bedeutet die Angabe „Fläche … mm“?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es ist die tatsächliche Größe des Quadrats auf der Haut bei der gegebenen Entfernung und dem gegebenen Maßstab, nicht das Maß des Befunds. Sie erscheint nur, wenn der Maßstab bekannt ist (Lineal, Kalibriertafel oder LiDAR). Sie ändert sich, wenn Sie den Schieberegler bewegen, die Entfernung ändern oder zoomen, weil das Quadrat dann einen anderen Teil der Haut abdeckt. Der geschätzte Durchmesser des Befunds selbst steht bei einem runden Befund gesondert als „Befund ⌀“."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum zeigte eine frühere Version einen anderen Durchmesser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In den Versionen bis 3.3.3 fiel der geschätzte Durchmesser („Befund ⌀“) etwa 2,5-mal zu klein aus, zum Beispiel ein Befund von 4 mm als 1,6 mm. Version 3.3.4 korrigiert das. Vergleichen Sie Durchmesser aus älteren Protokollen daher nicht mit neuen und wiederholen Sie wichtige Schätzungen. Von Hand eingegebene Maße waren nicht betroffen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wann erscheint kein Maßstab aus LiDAR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Den Maßstab aus LiDAR gibt es auf dem iPhone Pro (ab 12 Pro), und in den Reiter Foto gelangt er nur mit einer Aufnahme, die Sie mit der Taste in der Kamera machen, nicht mit einem Foto aus der Mediathek. Er wird nicht bereitgestellt bei Digitalzoom, im Makromodus, bei einer Entfernung unter 5 cm oder über 2 m und wenn LiDAR am Messpunkt keine zuverlässige Entfernung liefert (Reflexion, Kante). Ein falscher Maßstab wäre schlechter als keiner. Setzen Sie den Maßstab dann mit zwei Punkten auf einem Lineal; für ein beweiserhebliches Maß ist ein Lineal im Bild immer die Referenz."
       }
     },
     {
@@ -260,7 +292,7 @@
 <div class="wrap">
 <h2>Entscheidend ist der Farbstoff, nicht die Farbe</h2>
 <p>Nicht die Farbe selbst zählt, sondern der Stoff, der sie verursacht. <strong>Melanin</strong> dunkelt die ganze Fläche ab und behält einen gelbbraunen Farbton. <strong>Hämoglobin</strong> fügt Farbe hinzu, dunkelt die Haut aber kaum ab, weil das Blut unter einer intakten Epidermis liegt. <strong>Eingetrocknetes Blut</strong> hat einen sehr dunklen rotbraunen Kern. Eine <strong>Narbe</strong> erkennt man an dem, was ihr fehlt: kein dunkler Anteil, keine Hautfelderung.</p>
-<p>Colorime3ka misst die robuste Farbe der Fläche (Median der Kanäle), rechnet sie in CIELAB um und benennt sie nach ΔE (CIEDE2000). Dazu kommen Gleichmäßigkeit, Schärfe der Begrenzung, Oberflächenrauigkeit, Umriss und Farbtonverlauf von der Mitte zum Rand. Das Fadenkreuz erfasst auch die umgebende Haut, mit der der Befund verglichen wird.</p>
+<p>Colorime3ka misst die robuste Farbe der Fläche (Median der Kanäle), rechnet sie in CIELAB um und benennt sie nach ΔE (CIEDE2000). Dazu kommen Gleichmäßigkeit, Schärfe der Begrenzung, Oberflächenrauigkeit, Umriss und Farbtonverlauf von der Mitte zum Rand. Das durchgezogene Quadrat des Fadenkreuzes ist genau die Messfläche, der gestrichelte Kreis darum die umgebende Haut, mit der der Befund verglichen wird.</p>
 <div class="grid">
 <div class="d"><h3>Kalibrierung</h3><p>Eine Graukarte gleicht den Farbstich der Beleuchtung aus, eine Farbtafel mit 24 Feldern liefert eine Korrekturmatrix für vergleichbare Serien. Die gedruckte Kalibriertafel T2/T3 aus dem Projekt aPrehliadky wird im Foto von selbst gefunden.</p></div>
 <div class="d"><h3>Maßstab in Millimetern</h3><p>Zwei Tipps auf ein Lineal, die Millimetermarken der Kalibriertafel oder auf dem iPhone Pro direkt LiDAR · ohne Lineal. Bei Zoom liefert LiDAR keinen Maßstab: Ein stillschweigend falscher Maßstab ist schlechter als keiner.</p></div>
@@ -276,7 +308,7 @@
 <div class="wrap">
 <h2>Vom Foto zum Protokoll</h2>
 <div class="steps">
-<div class="step"><div class="n"></div><div><h3>Foto oder Live-Kamera</h3><p>Sie fotografieren den Befund oder messen direkt im Kamerabild; die Messfläche mit Fadenkreuz ist einstellbar.</p></div></div>
+<div class="step"><div class="n"></div><div><h3>Foto oder Live-Kamera</h3><p>Sie fotografieren den Befund oder messen direkt im Kamerabild. Mit dem Schieberegler stellen Sie die Größe des Quadrats ein, in dem gemessen wird; der gestrichelte Kreis soll auf gesunder Haut liegen.</p></div></div>
 <div class="step"><div class="n"></div><div><h3>Kalibrierung und Maßstab</h3><p>Graukarte, 24-Feld-Farbtafel oder T2/T3; Maßstab aus Lineal, Kalibriertafel oder LiDAR. Länge und Breite des Befunds lassen sich auch von Hand eingeben, in mm, cm oder Zoll.</p></div></div>
 <div class="step"><div class="n"></div><div><h3>Klinischer Kontext</h3><p>Was am häufigsten entscheidet, zeigt das Foto nicht. Deshalb fragt die App: Zustand der Person, Trauma oder Operation in der Anamnese, Dauer, Körperregion, ob die Haut verletzt ist, ob der Befund unter Druck abblasst (Glasspatelprobe). Sachlich unmögliche Kombinationen schließt sie aus und nennt den Grund.</p></div></div>
 <div class="step"><div class="n"></div><div><h3>Beurteilung in zwei Modi</h3><p>Rechtsmedizinisch (Hämatom, Schürfung, Wunden, Krusten und Narben, Erythem, Vitalität) und dermatologisch (Pigmentläsionen und ABCDE, Effloreszenzen, entzündliche und vaskuläre Veränderungen). Die Prozentwerte zeigen die Übereinstimmung mit den Merkmalen, die Obergrenze liegt bei 85 %.</p></div></div>
@@ -295,7 +327,7 @@
 <tr><td>Atlas</td><td>68 Befunde mit eigenen Schemazeichnungen, DE/EN/SK</td></tr>
 <tr><td>Sprachen</td><td>Deutsch (ab Version 3.3), Englisch, Slowakisch</td></tr>
 <tr><td>Export</td><td>CSV (alle Größen), .ch3lab (Referenz-Messprofile)</td></tr>
-<tr><td>Handbuch</td><td><a href="https://dzanino.github.io/colorime3ka/Colorime3ka-Handbuch-DE.pdf" target="_blank" rel="noopener">Fachhandbuch als PDF auf Deutsch</a>, auch auf Englisch und Slowakisch</td></tr>
+<tr><td>Handbuch</td><td><a href="https://dzanino.github.io/colorime3ka/Colorime3ka-Handbuch-DE.pdf" target="_blank" rel="noopener">Fachhandbuch als PDF auf Deutsch</a> (19 Seiten, Version 3.3.4), auch auf Englisch und Slowakisch</td></tr>
 <tr><td>Preis</td><td>Einmalkauf im App Store, ohne Abo</td></tr>
 </table>
 </div>
@@ -320,14 +352,18 @@
 <details><summary>Bestimmt Colorime3ka das Alter eines Hämatoms?</summary><p>Nein. Farbtabellen, die eine Anzahl von Tagen zuordnen, haben sich in neueren Arbeiten nicht bestätigt; belegt ist nur die Gelbkomponente, die bei Hämatomen jünger als etwa 18 Stunden nicht beobachtet wird. Die App sagt das offen, statt das Alter zu schätzen.</p></details>
 <details><summary>Brauche ich für die Messung eine Kalibrierkarte?</summary><p>Sie ist nicht Pflicht, hilft aber deutlich. Eine Graukarte gleicht den Farbstich der Beleuchtung aus, eine Farbtafel mit 24 Feldern liefert eine Korrekturmatrix für vergleichbare Serien, und die gedruckte Kalibriertafel T2/T3 wird im Foto automatisch gefunden.</p></details>
 <details><summary>Lässt sich die Größe eines Befunds ohne Lineal messen?</summary><p>Auf dem iPhone Pro ja: LiDAR misst den Abstand zum Messpunkt, daraus entsteht ein Millimetermaßstab. Sonst genügen zwei Tipps auf ein Lineal oder die Millimetermarken der Kalibriertafel; Länge und Breite lassen sich auch von Hand eingeben.</p></details>
+<details><summary>Wie groß soll das Quadrat des Fadenkreuzes sein?</summary><p>Eine vorgeschriebene Größe gibt es nicht. Das durchgezogene Quadrat ist die Messfläche, der gestrichelte Kreis die umgebende Haut, mit der der Befund verglichen wird. Stellen Sie die Größe mit dem Schieberegler so ein, dass das Quadrat ganz im Befund und der gestrichelte Kreis auf gesunder Haut liegt. Bei einem sehr kleinen oder schmalen Befund lässt sich beides nicht erfüllen: Legen Sie den Befund dann in das Quadrat und verkleinern Sie die Fläche, damit sie möglichst wenig umgebende Haut enthält.</p></details>
+<details><summary>Was bedeutet die Angabe „Fläche … mm“?</summary><p>Es ist die tatsächliche Größe des Quadrats auf der Haut bei der gegebenen Entfernung und dem gegebenen Maßstab, nicht das Maß des Befunds. Sie erscheint nur, wenn der Maßstab bekannt ist (Lineal, Kalibriertafel oder LiDAR). Sie ändert sich, wenn Sie den Schieberegler bewegen, die Entfernung ändern oder zoomen, weil das Quadrat dann einen anderen Teil der Haut abdeckt. Der geschätzte Durchmesser des Befunds selbst steht bei einem runden Befund gesondert als „Befund ⌀“.</p></details>
+<details><summary>Warum zeigte eine frühere Version einen anderen Durchmesser?</summary><p>In den Versionen bis 3.3.3 fiel der geschätzte Durchmesser („Befund ⌀“) etwa 2,5-mal zu klein aus, zum Beispiel ein Befund von 4 mm als 1,6 mm. Version 3.3.4 korrigiert das. Vergleichen Sie Durchmesser aus älteren Protokollen daher nicht mit neuen und wiederholen Sie wichtige Schätzungen. Von Hand eingegebene Maße waren nicht betroffen.</p></details>
+<details><summary>Wann erscheint kein Maßstab aus LiDAR?</summary><p>Den Maßstab aus LiDAR gibt es auf dem iPhone Pro (ab 12 Pro), und in den Reiter Foto gelangt er nur mit einer Aufnahme, die Sie mit der Taste in der Kamera machen, nicht mit einem Foto aus der Mediathek. Er wird nicht bereitgestellt bei Digitalzoom, im Makromodus, bei einer Entfernung unter 5 cm oder über 2 m und wenn LiDAR am Messpunkt keine zuverlässige Entfernung liefert (Reflexion, Kante). Ein falscher Maßstab wäre schlechter als keiner. Setzen Sie den Maßstab dann mit zwei Punkten auf einem Lineal; für ein beweiserhebliches Maß ist ein Lineal im Bild immer die Referenz.</p></details>
 <details><summary>Werden Fotos auf einen Server übertragen?</summary><p>Nein. Die App hat keine Netzwerkschicht, erhebt keine Daten, und Fotos wie Messungen bleiben auf dem Gerät, bis Sie sie selbst exportieren.</p></details>
 <details><summary>Ist Colorime3ka ein Medizinprodukt oder eine Melanomdiagnostik?</summary><p>Nein. Die Prozentwerte geben die Übereinstimmung der gemessenen Merkmale mit Referenzkriterien an, keine diagnostische Sicherheit, und die Obergrenze liegt bei 85 %. Die ABCDE-Kriterien dienen der Lehre; die Entscheidung trifft immer die Ärztin oder der Arzt.</p></details>
 <details><summary>Ist die App auf Deutsch?</summary><p>Ja, ab Version 3.3 vollständig: Oberfläche, Atlas, Fragen der Untersuchung, Hinweise und Protokoll. Die Fachbegriffe folgen der deutschsprachigen rechtsmedizinischen und dermatologischen Literatur. Auf einem deutschen Gerät startet die App auf Deutsch; die Sprache lässt sich unter Info ändern. Dazu gibt es ein Fachhandbuch als PDF auf Deutsch.</p></details>
 <!-- ako-citovat -->
 <details id="cite" style="overflow-wrap:anywhere"><summary>So zitieren Sie Colorime3ka</summary>
 <p>Wenn Sie Colorime3ka in einem Artikel, einer Arbeit oder einem Vortrag erwähnen, können Sie so zitieren. Geben Sie die verwendete Version an, sie steht in der App.</p>
-<p><b>APA:</b> Šikuta, J. (2026). <i>Colorime3ka</i> (Version 3.3.3) [Mobile App]. https://forensika.eu/de/colorime3ka/</p>
-<p><b>Vancouver:</b> Šikuta J. Colorime3ka [Mobile App]. Version 3.3.3. Bratislava: Ján Šikuta; 2026 [zitiert am TT.MM.JJJJ]. Verfügbar unter: https://forensika.eu/de/colorime3ka/</p>
+<p><b>APA:</b> Šikuta, J. (2026). <i>Colorime3ka</i> (Version 3.3.4) [Mobile App]. https://forensika.eu/de/colorime3ka/</p>
+<p><b>Vancouver:</b> Šikuta J. Colorime3ka [Mobile App]. Version 3.3.4. Bratislava: Ján Šikuta; 2026 [zitiert am TT.MM.JJJJ]. Verfügbar unter: https://forensika.eu/de/colorime3ka/</p>
 <p>Autor: Ján Šikuta, MD, PhD · ORCID <a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank">0000-0002-4690-0317</a></p>
 </details>
 <!-- /ako-citovat -->
