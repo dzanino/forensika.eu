@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://forensika.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://forensika.eu/pomoc/aprehliadky/support.html">
+<title>aPrehliadky - podpora / support</title>
+<meta name="description" content="aPrehliadky - podpora, kontakt a časté otázky. / Support, contact and FAQ.">
+<meta property="og:title" content="aPrehliadky - podpora / support">
+<meta property="og:description" content="aPrehliadky - podpora, kontakt a časté otázky. / Support, contact and FAQ.">
+<meta property="og:image" content="https://forensika.eu/img/og/aprehliadky.png">
+<link rel="icon" href="/pomoc/aprehliadky/icon-512.png" type="image/png">
+<link rel="apple-touch-icon" href="/pomoc/aprehliadky/apple-touch-icon.png">
+<style>
+  :root{--ink:#274863;--ink-2:#22415C;--ink-3:#132A3D;--muted:#6b7f93;--paper:#f5f8fc;--paper-2:#eaf1f8;--card:#fff;--line:#e2eaf2;
+    --teal:#4FCBBB;--blue:#66B0E8;--violet:#8E86EC;--lila:#C79BE2;--cyan:#59d6ec;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:50;background:rgba(245,248,252,.86);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:600;font-size:19px}
+  .brand .mark{width:36px;height:36px;border-radius:22%;display:block}
+  .brand .accent{background:linear-gradient(90deg,var(--teal),var(--blue) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav .links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .nav .links a{font-size:13.5px;font-weight:600;color:var(--ink);border:1px solid var(--line);padding:7px 13px;border-radius:999px;background:#fff;transition:.2s}
+  .nav .links a:hover,.nav .links a.on{border-color:var(--blue);color:var(--blue)}
+  .hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:64px 0 70px;
+    background:radial-gradient(900px 500px at 50% -20%,rgba(89,214,236,.30),transparent 60%),linear-gradient(160deg,#1c3a55,#0b1a2a)}
+  .hero img.app{width:132px;height:132px;border-radius:26%;margin:0 auto 22px;display:block;box-shadow:0 22px 50px rgba(8,20,32,.5)}
+  .kicker{font-size:12px;letter-spacing:4px;font-weight:600;color:#9fd8e6;text-transform:uppercase;margin-bottom:16px}
+  .hero h1{font-size:clamp(34px,6.5vw,58px);font-weight:700;letter-spacing:.3px;line-height:1.04;margin-bottom:12px}
+  .hero h1 .accent{background:linear-gradient(90deg,var(--cyan),var(--blue) 55%,var(--lila));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lede{font-size:clamp(16px,2.4vw,20px);color:#d7e6f2;max-width:46ch;margin:0 auto 26px}
+  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn-primary{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;color:#0d2536;background:linear-gradient(90deg,var(--cyan),var(--blue));padding:12px 24px;border-radius:999px;transition:.2s;box-shadow:0 10px 26px rgba(89,214,236,.32)}
+  .btn-primary:hover{transform:translateY(-1px)}
+  .btn-ghost{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;color:#eaf3fb;border:1px solid rgba(255,255,255,.3);padding:12px 22px;border-radius:999px;transition:.2s}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .wave{height:30px;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet),var(--lila))}
+  main{padding:56px 0 30px}
+  .lang{display:flex;justify-content:center;gap:10px;margin-bottom:34px}
+  .lang a{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+  .lang a:hover{color:var(--blue);border-color:var(--blue)}
+  section.block{margin-bottom:56px}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 34px}
+  .sec-head .tag{font-size:12px;letter-spacing:3px;font-weight:700;color:var(--blue);text-transform:uppercase}
+  .sec-head h2{font-size:clamp(26px,4vw,36px);font-weight:700;margin:8px 0 10px}
+  .sec-head p{color:#5c7186;font-size:16px}
+  .grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:980px){.grid.three{grid-template-columns:repeat(3,1fr)}}
+  .d{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:.2s}
+  .d:hover{border-color:#bcd3e9;box-shadow:0 14px 30px rgba(19,42,61,.08);transform:translateY(-2px)}
+  .d .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px;background:linear-gradient(150deg,#eaf4fb,#e3f7fa)}
+  .d .ico svg{width:21px;height:21px;fill:none;stroke:#2f7fae;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .d h3{font-size:16px;font-weight:700;margin-bottom:6px}
+  .d p{color:#5d7186;font-size:14.5px;line-height:1.55}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 1px 2px rgba(19,42,61,.03)}
+  .card h2{font-size:22px;margin-bottom:14px}
+  .card h3{font-size:16px;margin:20px 0 8px}
+  .card p,.card li{color:#4d647a;font-size:15.5px;line-height:1.65}
+  .card ul{padding-left:22px}
+  .card li+li{margin-top:6px}
+  .card a{color:var(--blue);font-weight:600}
+  .card a:hover{text-decoration:underline}
+  .card hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+  .card .muted{color:#8a99ab;font-size:.85rem}
+  .note{background:var(--paper-2);border-left:4px solid var(--blue);padding:12px 16px;border-radius:10px;color:#3d5a74;font-size:14.5px;margin:14px 0}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .pill{font-size:12px;font-weight:600;color:#3d5a74;background:var(--paper-2);border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+  footer{border-top:1px solid var(--line);padding:34px 0;background:#fff}
+  .foot{display:flex;flex-direction:column;gap:10px;font-size:14px;color:#5d7186;text-align:center}
+  .foot a{color:var(--blue);font-weight:600}
+  @media(max-width:560px){.hero{padding:48px 0 56px}.hero img.app{width:100px;height:100px}.card{padding:22px}}
+</style>
+<link rel="stylesheet" href="/pomoc/aprehliadky/glam.css?v=20261031b">
+<link rel="me" href="https://orcid.org/0000-0002-4690-0317">
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#2A4E70"/><stop offset="1" stop-color="#132A3D"/>
+    </linearGradient>
+    <radialGradient id="glassI" cx="36%" cy="26%" r="85%">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.52" stop-color="#EDF2F8"/><stop offset="1" stop-color="#C9D7E5"/>
+    </radialGradient>
+    <linearGradient id="pc" gradientUnits="userSpaceOnUse" x1="-80" y1="0" x2="6" y2="0">
+      <stop offset="0" stop-color="#3FB4AC"/><stop offset="1" stop-color="#4C8CCF"/>
+    </linearGradient>
+    <filter id="blurC" x="-40%" y="-70%" width="180%" height="240%"><feGaussianBlur stdDeviation="3.4"/></filter>
+    <clipPath id="lensI"><circle cx="0" cy="0" r="92"/></clipPath>
+    <symbol id="forensika-icon" viewBox="0 0 512 512">
+      <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bg)"/>
+      <g transform="translate(256,248)">
+        <circle cx="0" cy="6" r="118" fill="#0C1E2E" opacity="0.28"/>
+        <circle cx="0" cy="0" r="92" fill="url(#glassI)"/>
+        <circle cx="0" cy="0" r="90" fill="none" stroke="#16324A" stroke-width="2.5" opacity="0.10"/>
+        <g clip-path="url(#lensI)">
+          <ellipse cx="-40" cy="-46" rx="44" ry="25" fill="#FFFFFF" opacity="0.5" transform="rotate(-28 -40 -46)"/>
+          <path d="M -84 18 L -68 18 L -61 5 L -54 18 L -42 18 L -35 31 L -26 -56 L -17 41 L -9 18 L 2 18"
+                fill="none" stroke="url(#pc)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#blurC)"/>
+          <path d="M 8 18 H 86" fill="none" stroke="#5C7EA3" stroke-width="11" stroke-linecap="round" stroke-dasharray="0.5 20"/>
+        </g>
+        <circle cx="0" cy="0" r="118" fill="none" stroke="#F4F8FC" stroke-width="15"/>
+        <rect x="80" y="80" width="64" height="21" rx="10.5" transform="rotate(45 80 80)" fill="#F4F8FC"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="https://forensika.eu"><svg class="mark"><use href="#forensika-icon"/></svg><span><b>Forens</b><span class="accent">ika</span></span></a>
+    <nav class="links">
+      <a href="/aprehliadky/">aPrehliadky</a>
+      <a href="/pomoc/aprehliadky/support.html" class="on">Podpora · Support</a>
+      <a href="/pomoc/aprehliadky/privacy.html">Súkromie · Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:44px 0 50px">
+  <div class="wrap">
+    <img class="app" src="/pomoc/aprehliadky/icon-512.png" alt="aPrehliadky" style="width:96px;height:96px">
+    <div class="kicker">aPrehliadky</div>
+    <h1 style="font-size:clamp(28px,5vw,44px)">Podpora <span class="accent">· Support</span></h1>
+    <p class="lede">Otázky, chyby, návrhy - <a href="mailto:admin@forensika.eu" style="color:#9fd8e6;font-weight:600">admin@forensika.eu</a></p>
+  </div>
+</section>
+<div class="wave"></div>
+<main class="wrap">
+<div class="lang"><a href="#sk">Slovensky</a><a href="#en">English</a></div>
+
+<section class="block" id="sk">
+  <div class="card">
+    <h2>Podpora a kontakt</h2>
+    <ul>
+      <li>E-mail: <a href="mailto:admin@forensika.eu">admin@forensika.eu</a> - otázky, chyby, návrhy. Odpovedáme spravidla do niekoľkých pracovných dní.</li>
+      <li>Pri hlásení chyby priložte <strong>protokol výpočtu</strong> (Sken → Protokol výpočtu → Kopírovať protokol) a model zariadenia. Neposielajte snímky ani modely tiel.</li>
+    </ul>
+
+    <p><a href="/pomoc/aprehliadky/aPrehliadky_rychly_sprievodca_SK.pdf" target="_blank" rel="noopener">Rýchly sprievodca (PDF)</a> · <a href="/pomoc/aprehliadky/aPrehliadky_navod_SK.pdf" target="_blank" rel="noopener">Návod na použitie (PDF)</a> · <a href="/pomoc/aprehliadky/aPrehliadky_trieda_A_SK.pdf" target="_blank" rel="noopener">Ako dosiahnuť triedu A (PDF)</a> · <a href="/pomoc/aprehliadky/aPrehliadky_Handbuch_DE.pdf" hreflang="de" lang="de" target="_blank" rel="noopener">Benutzerhandbuch (PDF, Deutsch)</a></p>
+    <h2 style="margin-top:26px">Časté otázky</h2>
+    <h3>Aké zariadenie potrebujem?</h3>
+    <p>iPhone alebo iPad s iOS 18+. LiDAR (modely Pro) je odporúčaný - dáva hĺbku ku každému snímku a z nej model po výpočte dostane skutočnú mierku. Bez LiDARu sa dá snímať tiež; mierku dodá kalibračný terč T3 s overeným ohniskom (najviac trieda B), inak len dráha kamery (bez súhlasného etalónu najviac trieda C, neistota najmenej 4 %). Etalón mierku overí, ale neznámu mierku neurčí. Triedu A dostane len sken s LiDARom.</p>
+    <h3>Zariadenie nepodporuje fotogrametriu - čo teraz?</h3>
+    <p>Výpočet 3D modelu potrebuje čip A17 Pro / M1 a novší (iPhone 15 Pro a novšie Pro modely, iPad s M1+). Staršie zariadenie vie <strong>snímať</strong>, aj bez LiDARu: mierku vtedy dá kalibračný terč T3 (najviac trieda B), bez neho len dráha kamery (bez súhlasného etalónu najviac trieda C). Nasnímajte, v Exporte vyberte <em>Model, nálezy a snímky</em> a balík pošlite AirDropom buď na podporovaný iPhone alebo iPad, alebo na <strong>Mac s Apple Silicon</strong> do aplikácie <em>Fotograme3ka 3D</em>. Tam sa model vypočíta a balík pošlete späť do telefónu, kde ho otvoríte ako nový sken. Podrobne v návode, kapitola 5.2.</p>
+    <h3>Terč mám položený podľa návodu, ale aplikácia ho „nenašla“</h3>
+    <p>Najčastejšia príčina nie je umiestnenie, ale <strong>vzdialenosť</strong>. QR kód sa dá prečítať, len keď má v obraze dosť pixelov: terč 40 mm má pri vzdialenosti 1,2 m asi 86 px, čo stačí iba na úplne ostrý snímok - pri chôdzi sa snímky mierne rozmazávajú a kód sa už neprečíta (overené meraním: pri rozmazaní 2 px prestane byť čitateľný, spoľahlivo funguje až od ~130 px). <strong>Riešenie:</strong> počas okruhu raz spomaľte a prejdite ponad terč z 0,5–0,9 m. Sledujte dve čísla na obrazovke snímania (QR kód a kruhy terča) - kým ukazujú nulu, terč sa nezachytil. Mierku dávajú kruhy: číslo pri nich zozelenie od 10 snímkov, terč preto nasnímajte z viacerých strán a výšok. Od verzie 2.2.2 na to aplikácia po 40 snímkoch sama upozorní hláškou „Terč nie je v zábere“.</p>
+
+    <h3>Kde je kalibračný terč?</h3>
+    <p>Zoznam skenov → menu … → <strong>Terč T3 (odporúčaný)</strong>, teda T3.1, alebo <strong>Terč T3 s tlačenou tabuľkou farieb</strong>, teda T3.2 (A4 na šírku, mierka 100 %, matný papier, tvrdá podložka). Posuvným meradlom zmerajte stredy kruhov A–B (247,00 mm) a hodnotu zadajte na obrazovke skenu (<em>Podrobnosti metrológie</em> → <em>Overenie tlače terča</em>). Pri skene sa nad terčom aspoň raz zastavte kolmo z 0,5–0,9 m, celý terč v zábere. <strong>T3.1</strong> má prázdny výrez (vyrezať po vonkajšej čiare 111 × 65,5 mm) na originálny ColorChecker Classic Mini - farebne záväzný; <strong>T3.2</strong> má vo výreze vytlačených 24 polí len na orientáciu, nie je to certifikovaný terč. Na stiahnutie: <a href="/pomoc/aprehliadky/aPrehliadky-terc-T3.1-CISTY-A4.pdf">T3.1 čistý (PDF)</a> · <a href="/pomoc/aprehliadky/aPrehliadky-terc-T3.2-PRINT-A4.pdf">T3.2 print (PDF)</a>. Starší terč T2 je v menu tiež, rozpozná sa len zblízka.</p>
+
+    <h3>Koľko snímkov a koľko skenov na jeden prípad?</h3>
+    <p>Fotogrametria v iPhone berie najviac <strong>200 snímkov</strong> (limit Apple). Od 3.1 sa preto sníma až do 600 snímkov na reláciu: iPhone vypočíta náhľad z najlepších 200, plný model zo všetkých spraví Mac (Fotograme3ka 3D, limit 1 500). <strong>Počet skenov v prípade nie je obmedzený</strong> - prehľad tela s okolím, samostatné detaily nálezov a širšie okolie sú samostatné relácie s rovnakým označením prípadu; knižnica ich zoskupí, protokol prehľadu ich vymenuje a detailný sken sa dá priradiť k nálezu (protokol ho uvedie pod nálezom aj s meraniami). Celý postup: <a href="/pomoc/aprehliadky/aPrehliadky_prehliadka_miesta_cinu_SK.pdf">Obhliadka miesta činu: telo a okolie (PDF)</a>.</p>
+
+    <h3>Body merania „visia vo vzduchu“ nad povrchom (do 3.0)</h3>
+    <p>Do verzie 3.0 padal bod na iPhone na <em>konvexný obal</em> modelu (kolízny tvar RealityKitu), nie na povrch - pri ležiacom tele 20–30 cm nad predlaktím, pri celej scéne aj metre od steny; hodnota merania bola potom chybná (etalón hlásil desiatky %). <strong>Od 3.1</strong> ide lúč cez trojuholníky meshu (rovnako ako na Macu): bod leží presne na koži, dráha sa sčítava po povrchu. Staršie merania z iPhonu skontrolujte; na Macu (Fotograme3ka 3D) boli správne od začiatku. Nové: tlačidlo <em>Doladiť</em> - lupa 3× a jemný posun bodu, ktorý nikdy neopustí povrch.</p>
+
+    <h3>Aplikácia sa ukončila pri veľkom skene (pamäť)</h3>
+    <p>iOS ukončí aplikáciu bez varovania, keď dôjde pamäť. Od 3.1 aplikácia pri ďalšom štarte povie, v ktorej fáze sa to stalo (snímanie, výpočet, prehliadka) a s koľkými voľnými MB - text si skopírujte do hlásenia. Čo pomáha: snímanie v <strong>štyroch krokoch</strong> (Prehľad · Detail + terč · Doplnenie · Okolie) s prestávkami; pri výpočte <strong>Rýchly náhľad</strong> (výber najostrejších snímkov podľa pamäte telefónu, ponúkne sa sám); modely s textúrou 16K z Macu sa v prehliadke iPhonu zmenšia automaticky. Plný model zo všetkých snímkov vypočíta Mac (Fotograme3ka 3D) - <em>Exportovať balík so snímkami pre Mac</em>.</p>
+
+    <h3>Čo je certifikát 3D dokumentácie a trieda A–D?</h3>
+    <p>Export → <em>Vydať certifikát 3D dokumentácie</em> (k hotovému modelu). Certifikát uvádza stopu snímania (dráha kamery, pokrytie, čas), overenie mierky (LiDAR hĺbka porovnaná s modelom, terč T3, etalón, dráha kamery ako kontrola), SHA-256 modelu a nálezov, podpis kľúčom zariadenia (Pro) a QR kód na overenie. <strong>Trieda A</strong> = sken s LiDAR hĺbkou aspoň pri 90 % snímkov, metrická mierka a fyzické overenie do 1 % (etalón aspoň 290 mm, pri presvedčivej LiDAR hĺbke aj terč T3 s overeným ohniskom); rozhoduje najhoršie z overení a žiadne nesmie byť nad 2 %. <strong>B</strong> = metrická mierka (presvedčivá LiDAR hĺbka alebo terč T3; dráha kamery len so súhlasným etalónom) bez tohto overenia, bez LiDARu najvyššia trieda; <strong>C</strong> = orientačná mierka (napríklad len z dráhy kamery bez súhlasného etalónu, overenie do 5 %) alebo nesúhlasiaci etalón (to je strop C, nie záruka C: iné overenie nad 5 % dáva D); <strong>D</strong> = mierka nie je známa (etalón ju neurčí) alebo overenie nad 5 %. Po novom výpočte sa starý etalón už nepočíta. Na jednu stranu: <a href="/pomoc/aprehliadky/aPrehliadky_trieda_A_SK.pdf" target="_blank" rel="noopener">Ako dosiahnuť triedu A (PDF)</a>. Certifikát je aj v balíku (<code>certificate.json</code>) a import ho overí. Metodika: <a href="/pomoc/aprehliadky/aPrehliadky_metodika_certifikacie_SK.pdf">PDF (SK)</a>.</p>
+
+    <h3>Aplikácia sa počas výpočtu ukončila (E36) - telefón „vyplo“ pri 50 %</h3>
+    <p>iOS ukončí aplikáciu bez varovania, keď počas výpočtu prejde do pozadia (zamknutie, iná aplikácia, hovor), keď nestačí pamäť alebo pri prehriatí. Snímky sú v poriadku. Po otvorení skenu aplikácia ukáže E36 a tlačidlá <em>Pokračovať z checkpointu</em> (ak existuje) a <em>Úsporný výpočet načisto</em> (snímky zmenšené na 2560 px, celá scéna; hĺbka a terč ostávajú, mierka sa prakticky nemení). Počas výpočtu nechajte aplikáciu v popredí na nabíjačke, telefón nezamykajte a zatvorte ostatné aplikácie. Podrobne v návode, kapitola 5.1.</p>
+
+    <h3>Model je hore nohami</h3>
+    <p>Fotogrametria Apple berie smer gravitácie výlučne z metadát HEIC (Apple MakerNote, tag 8); sidecar súbor <code>_gravity.txt</code> ignoruje. Snímky z verzií pred 2.2.1 (build 26) tento zápis nemali, preto model vychádzal otočený o 180° - na iPhone aj na Macu. Od buildu 26 sa gravitácia zapisuje priamo do snímkov; pri <em>Prepočítať</em> staršej relácie sa doplní automaticky. Fit trajektórie prevrátený model rozpozná a prehliadka ho otočí sama; ručne slúži prepínač ⋯ → <em>Otočiť model hore nohami</em> (mení len zobrazenie). Merania a mierka nie sú otočením dotknuté.</p>
+
+    <h3>Ktorý súbor si mám archivovať pre súd alebo vyšetrovateľa?</h3>
+    <p><strong>Archívny balík so snímkami</strong> - na obrazovke skenu dole <em>Archív</em> → <em>Archivovať sken</em>. Je to úplný, prepočítateľný originál: snímky (surové dáta), model, celá scéna, okolie z LiDARu, nálezy, merania, certifikát, log výpočtu a SHA-256 každého súboru. Snímky sú v dôkaznom reťazci to isté, čo negatívy vo fotografii: bez nich sa model nedá nezávisle overiť, s nimi si ho ktokoľvek prepočíta. SHA-256 celého balíka je v manifeste aj v protokole, takže sa dá dokázať, čo presne odišlo do spisu. Uložte ho na dve nezávislé médiá.</p>
+    <p>Do spisu ďalej patrí <strong>protokol PDF</strong> a <strong>certifikát 3D dokumentácie</strong>. Vyšetrovateľovi alebo znalcovi, ktorý si chce model pozrieť a premerať, pošlite <strong>balík bez snímkov</strong> (desiatky MB) - nie je to však náhrada archívu. Po archivácii sa snímky dajú z telefónu zmazať, model a protokol zostanú. <strong>Samotný súbor model.usdz neposielajte ako jediný dôkaz</strong> - je to len výsledok bez manifestu, hashov a surových dát, nedá sa z neho preukázať, ako vznikol. Podrobne v návode, kapitola 11.1.</p>
+
+    <h3>Riadok „Dráha kamery (ARKit) vs. model“ svieti oranžovo</h3>
+    <p>Model z fotogrametrie nie je v metroch sám od seba ani s LiDARom (ten istý sken vyšiel o 6 % a o 14 % menší), preto aplikácia merania prepočíta koeficientom mierky. Mierku dáva presvedčivá LiDAR hĺbka porovnaná s modelom, bez nej terč T3 s overeným ohniskom; dráha kamery je vtedy len kontrolou. <strong>Od 3.5</strong> (metodika v7) dáva dráha kamery mierku len vtedy, keď nie je ani presvedčivá hĺbka, ani taký terč: neistota mierky je potom najmenej 4 % a bez súhlasného etalónu je trieda najviac C. <strong>Oranžový</strong> riadok = fit dráhy nie je dosť presný na určenie mierky (reziduál nad 25 mm alebo menej než 50 kamier), <strong>červený</strong> = je nedôveryhodný. Keď mierku dáva LiDAR hĺbka alebo terč, oranžový riadok triedu sám nezhorší; keď ju nemá čo dať, je mierka len orientačná: zopakujte sken s terčom T3 (etalón mierku potvrdí, ale neurčí). Prehliadka ukazuje korekciu a pri každom meraní neistotu ± U (k = 2). Podrobne v návode, kapitoly 5.3 a 10.</p>
+
+    <h3>Počas skenu mi zazvonil telefón / musel som sa na chvíľu zastaviť (3.2)</h3>
+    <p>Hovor alebo iná aplikácia preruší kameru; po návrate aplikácia 15 s obnovuje polohu (ARKit hľadá pôvodný svet) a na obrazovke povie: <em>Vráťte sa na miesto, kde ste skončili, a namierte ako predtým</em>. Keď sa poloha obnoví, snímky nadviažu v tom istom súradnicovom ráme; ak nie, ponúkne <em>Ukončiť sken</em> - doterajšie snímky sú uložené a presné, ďalšie by boli v inom ráme (protokol to uvádza v riadku Prerušenia). Keď sa potrebujete zastaviť sami (prekážka, otázka), použite <strong>Pozastaviť</strong>: sledovanie polohy beží ďalej a po <strong>Pokračovať</strong> snímky nadväzujú bez straty. Pri batérii pod 20 % sa ukáže upozornenie, pri 5 % bez nabíjačky sa sken sám uloží; pri plnom disku sa snímky prestanú ukladať a banner to oznámi.</p>
+
+    <h3>Čo sa stane s nálezmi, keď dám Prepočítať?</h3>
+    <p>Každý výpočet vytvorí model vo vlastnom súradnicovom ráme, takže staré špendlíky a merania by na novom modeli sedeli inde. Od verzie 2.2.2 ich aplikácia <strong>prenesie</strong>: tie isté snímky majú v starom aj novom modeli kamery na tých istých miestach a z týchto dvojíc sa spočíta otočenie, posun a mierka nového rámu voči starému; tou istou transformáciou sa presunú špendlíky aj body meraní (chyba zvyčajne do niekoľkých milimetrov, aplikácia ju ukáže ako „odhad chyby polohy“). Hodnoty meraní sa nemenia - sú z pôvodného modelu. Pôvodný súbor ostáva v priečinku skenu ako <code>annotations_&lt;dátum&gt;.json</code> a protokol prenos uvádza. Pri starších skenoch bez uložených póz ide prenos cez dráhu kamery z ARKitu (hrubšie), a keď ani to nie je spoľahlivé, nálezy sa iba odložia a zadáte ich znova. Pôvodný model sa počas výpočtu odloží nabok - ak výpočet zrušíte alebo zlyhá, vráti sa. Certifikát vydajte nanovo, starý patril k inému modelu.</p>
+
+    <h3>Čo znamená chybový kód (napr. E30, „error 1“)?</h3>
+    <p>Každá chyba sa zobrazí s kódom <strong>E-xx</strong>, významom a nápravou; v hranatej zátvorke je systémová správa. <strong>E30</strong> = fotogrametria nedokázala spárovať snímky (systémový kód 1): prepočítajte s citlivosťou Vysoká a rozsahom Celá scéna, potom vstup „Priečinok bez hĺbky“, inak sken zopakujte pomalšie s väčším prekrytím. <strong>E33</strong> = málo miesta, <strong>E4x</strong> = ARKit (kamera, sledovanie), <strong>E60</strong> = App Store. Úplná tabuľka je v návode (kapitola 14).</p>
+
+    <h3>Terč T3 sa pri tele nedá položiť. Čím doložiť mierku?</h3>
+    <p>Použite známy rozmer, ktorý máte pri sebe alebo je v scéne, položený naplocho vedľa tela pred skenom: forenzná fotomierka z prehliadkovej súpravy, skladací alebo zvinovací meter, list A4 (297 × 210 mm) alebo karta formátu ISO (platobná karta, občiansky preukaz: 85,60 × 53,98 mm). Po výpočte ho v modeli zmerajte ako Etalón (Doladiť) a zadajte hodnotu zo stupnice alebo z normy. Karta a fotomierka pod 290 mm potvrdia najviac triedu B, meter s úsekom aspoň 290 mm môže pri skene s LiDARom dať triedu A. Keď nie je nič, sken s LiDARom a presvedčivou LiDAR hĺbkou má mierku z nej (trieda B, neistota mierky zvyčajne 2 až 3 %); keď hĺbka nie je presvedčivá alebo LiDAR chýba, je mierka len z dráhy kamery (trieda C, neistota najmenej 4 %). Pri hnilobnej tekutine, lesklom alebo tmavom povrchu je neistota vyššia; vtedy etalón doplňte vždy. Posuvné meradlo na mieste netreba, patrí do validácie. Podrobne návod, kapitola 10.2.</p>
+
+    <h3>Dá sa zmeniť ikona aplikácie? (3.2.6)</h3>
+    <p>Áno, v iPhone: Nastavenia (ozubené koliesko) → Ikona aplikácie. Na výber je Mieridlo terča (predvolená), Klasická (doterajšia), Čistá silueta a Fotogrametrická sieť. iOS pri zmene vždy zobrazí krátke systémové hlásenie, to sa vypnúť nedá. Fotograme3ka 3D na Macu má jednu ikonu (jantárové mieridlo).</p>
+
+    <h3>Dá sa vypnúť zvuk skenovania?</h3>
+    <p>Zvuk je predvolene vypnutý (<em>Bez zvuku</em>), nový sektor a dokončenie hlási jemná haptika. Zapnúť sa dá ikonou reproduktora na obrazovke snímania alebo cez ozubené koliesko → Nastavenia → Zvuk skenovania: Diskrétny, Star Trek alebo Hlboký vesmír. Výška tónu potom stúpa s pokrytím, nový sektor a dokončenie majú vlastný signál.</p>
+    <h3>Ako nasnímať živú osobu s terčom T3?</h3>
+    <p>Osoba stojí vzpriamene na voľnom mieste (aspoň 1,5 m dookola), <strong>nohy na šírku ramien, ruky mierne od tela</strong>, hlava rovno a pohľad na pevný bod - ruky pritlačené k bokom sú najčastejšia chyba, vnútorné strany paží potom v modeli nebudú. Terč T3 položte <strong>naplocho na podlahu vedľa chodidiel</strong>, asi 20–40 cm nabok; jeden terč na sken. V aplikácii zvoľte profil <strong>Živá osoba</strong>, zamierte na hrudník a ťuknite Nastaviť stred skenu. Potom obíďte <strong>tri okruhy</strong> vo vzdialenosti 1,0–1,2 m: vo výške hlavy so sklonom nadol, vo výške hrudníka vodorovne a v podrepe s telefónom mierne nadvihnutým na nohy. Jeden okruh 15–20 sekúnd, plynulým krokom, celé pod minútu. Nikdy nesnímajte proti oknu a nezabudnite, že hladké jednofarebné oblečenie je pre fotogrametriu najhoršie - koža ide oveľa lepšie. Ak sa osoba pohla, sken zopakujte. Podrobne aj s obrázkami: kapitola 4.2 návodu.</p>
+    <h3>Ako snímať?</h3>
+    <p>Zamierte na stred subjektu, potvrďte a pomaly ho obchádzajte - snímky sa spúšťajú samy. Radar vpravo hore ukazuje pokrytie. Telo: difúzne svetlo, bez blesku. Predmet: matný kontrastný podklad, obísť v troch výškach.</p>
+    <h3>Výpočet trvá dlho / telefón sa zahrieva</h3>
+    <p>Rekonštrukcia beží výhradne v telefóne a je náročná - rádovo minúty. Obrazovka zostáva zapnutá (stlmená), nechajte telefón na nabíjačke. Po dokončení príde notifikácia.</p>
+    <h3>Nevidím model</h3>
+    <p>Sken → <em>Diagnostika</em> → <em>Otvoriť v systémovom prehliadači</em>. Ak model existuje, systémový prehliadač ho zobrazí vždy. Ak nie, pošlite protokol výpočtu.</p>
+    <h3>Čo znamená „± 1,8 mm (k = 2)“ pri meraní?</h3>
+    <p>Rozšírená neistota U podľa GUM: s pravdepodobnosťou ≈ 95 % je skutočná hodnota v intervale ± U. Skladá sa z neistoty mierky modelu (LiDAR hĺbka, terč T3, dráha kamery) a z neistoty polohy zadaných bodov (prst ≈ 1,7 mm, Apple Pencil 0,5 mm, myš na Macu 0,2 mm, plus rozlíšenie snímkov a modelu). Najmenšie U dosiahnete detailným skenom nálezu, lupou (podržať a ťahať) alebo Pencilom, terčom T3 v zábere a výpočtom na Macu. Do zápisu uvádzajte hodnotu s U.</p>
+    <h3>Ako merať?</h3>
+    <p>V prehliadke (režim <em>Merať</em>) ťuknite na dva body na povrchu - vzdialenosť; <em>Dráha</em> sa sčítava po povrchu (dĺžka rany, obvod), <em>Plocha</em> z bodov po obvode. Dĺžka tela: <em>Lomená čiara</em> po úsekoch temeno, brada, bedro, koleno, päta (priama <em>Vzdialenosť</em> temeno a päta vychádza pri ležiacom tele kratšia). Vzdialenosť tela od predmetu: rozsah rekonštrukcie <em>Subjekt s okolím</em> alebo <em>Celá scéna</em>. Etalón: zmerajte uhlopriečku terča A–C a zadajte 294,29 mm, alebo úsek pravítka či pásma od 290 mm; kratší úsek (mierka terča 200 alebo 100 mm) potvrdí najviac triedu B.</p>
+    <h3>Kde sú exporty?</h3>
+    <p>Súbory → Na mojom iPhone → aPrehliadky → Exporty (balík, protokol PDF, USDZ). Archív má vlastný podpriečinok.</p>
+    <h3>Ako označovať nálezy?</h3>
+    <p>V prehliadke prepnite dolný panel na <em>Označiť nález</em>, vyberte typ (poranenie, znak, škvrna, odber, iné) a ťukajte na povrch - každé ťuknutie pridá očíslovaný špendlík. Názov a popis doplníte ťuknutím na špendlík; „Späť“ zruší posledný. V režime <em>Merať</em> ťuknutia pridávajú body merania.</p>
+    <h3>Čo je Okolie z LiDARu?</h3>
+    <p>S LiDARom aplikácia počas snímania ukladá aj mesh miestnosti z ARKitu (podlaha, steny, strop, stôl, dvere) ako druhý, metrický model bez textúry. Otvoríte ho v skene pod <em>Okolie z LiDARu</em>; má vlastné nálezy a merania. Ak chcete celú miestnosť, po obídení subjektu pomaly prejdite kamerou po stenách a podlahe.</p>
+    <h3>Ako zmením jednotky?</h3>
+    <p>Ozubené koliesko v zozname skenov → Nastavenia → Jednotky merania: mm, cm, dm, m, palce, stopy. Prepočet je presný; v balíku a v protokole sú hodnoty vždy uložené v mm.</p>
+    <h3>Funguje aj na Macu?</h3>
+    <p>Áno, dvoma spôsobmi. <strong>aPrehliadky</strong> na Macu s Apple Silicon (App Store → Mac, aplikácia „Designed for iPad“) slúžia na prehliadku, meranie, nálezy a protokol: balík <code>.f3d</code> alebo starší <code>.aprehliadka</code> otvoríte dvojklikom, pri exporte použite „Uložiť do…“. Snímanie ani výpočet v nej na Macu nefungujú - fotogrametria Apple pri iPad aplikácii na Macu zlyháva.</p>
+    <p><strong>Fotograme3ka 3D</strong> (do 1.1 „Fotograme3ka 3D Výpočet“) je samostatná natívna aplikácia pre Mac, ktorá výpočet zvládne a od 1.2.0 je aj plnou prehliadkou s protokolom a certifikátom PDF, dávkovým spracovaním a lasom s úpravou vrcholov. Balík so snímkami pretiahnete do okna, zvolíte detail a rozsah a Mac vypočíta model, ktorý pošlete späť do iPhonu. Mac pozná detail stredný a vysoký (iPhone len nízky) a zvládne 1 500 snímkov a 16 384 px oproti 200 snímkom a 8 192 px na iPhone. Všetko beží v Macu, bez cloudu a bez účtu.</p>
+    <p><strong>Balík s farbou z textúry:</strong> balík z Fotograme3ka 3D 2.6, v ktorom je farba zmeraná z textúry modelu (označená „orientačne“), otvárajte v aPrehliadkach 3.6.1 alebo novších. Verzia 3.6.0 ho otvorí len na čítanie a nové nálezy a merania pridané na iPhone sa v nej neuložia.</p>
+    <h3>Čo zadať v iPhone pred odoslaním na Mac a kedy etalón? (3.3)</h3>
+    <p>Milimetre k <strong>terču</strong> patria do iPhonu, milimetre k <strong>modelu</strong> až na finálny model. Postup: 1) po snímaní nechajte dobehnúť rýchly náhľad; 2) na obrazovke skenu zadajte <strong>Overenie tlače terča</strong> (stredy kruhov A–B z vášho výtlačku, nominálne 247,00 mm) a pri dvoch a viac terčoch <strong>Kontrolnú sieť terčov</strong> (vzdialenosti stredov z pásma); Prepočítať v iPhone netreba, Mac ich prevezme z balíka a sám ich zadať nevie; 3) Export → Balík .f3d → <strong>Model, nálezy a snímky</strong> → AirDrop na Mac; 4) vo Fotograme3ka 3D preset Forenzný a Vypočítať model (po páde výpočtu aplikácia sama navrhne menší počet snímkov); 5) až na hotovom modeli na Macu zadajte <strong>etalón</strong> (napr. uhlopriečka terča A–C 294,29 mm), potom merania, protokol a nakoniec certifikát. Etalón zadaný na náhľade v iPhone sa po prepočte na Macu odloží a o triede už nerozhoduje. Podrobne v návode, kapitola 5.2.0.</p>
+    <h3>Donor - nepovinný poplatok</h3>
+    <p>Aplikácia je bezplatná a plne funkčná bez obmedzení. Kto chce, môže sa stať donorom cez In-App Purchase Apple v pevných sumách od kávy po ročného donora (App Store neumožňuje ľubovoľnú sumu). Dar sám osebe žiadnu funkciu neodomyká, ide na vývoj a výskum, ktorý autor zatiaľ financuje sám. Voliteľná licencia Pro (jednorazovo 149,99 €: podpis balíkov a protokolov kľúčom zariadenia, názov pracoviska na protokole, prioritná podpora) pridáva len to, čo bezplatná verzia nikdy nemala; darcom sa uznáva automaticky: dary v súčte od 145 € dávajú Pro natrvalo zadarmo, kto pred 31. 10. 2026 daroval aspoň 85 €, má Pro zadarmo tiež, a menšie dary dostanú zľavnený doplatok podľa pásma (cenu ukáže App Store vo vašej mene).</p>
+    <h3>aPrehliadky Pro s Fotograme3ka 3D (od 3.6)</h3>
+    <p>Od verzií aPrehliadky 3.6 a Fotograme3ka 3D 2.5 dostane aPrehliadky Pro na iPhone a iPade každý, kto má Fotograme3ka 3D, bez ohľadu na to, kedy a za akú cenu ju získal (aj ešte bezplatne). Od 1. 1. 2027 bude Fotograme3ka 3D stáť 299,99 € jednorazovo (v eurozóne; v iných krajinách podľa cenníka App Store), do 31. 12. 2026 platí úvodná cena 34,99 € (čo cena financuje: <a href="https://forensika.eu/fotograme3ka/">forensika.eu/fotograme3ka</a>). Pro sa prenesie automaticky cez iCloud Kľúčenku s rovnakým účtom Apple, alebo bez iCloudu (napríklad keď ho pracovisko vypína) súborom s dokladom, ktorý do iPhonu alebo iPadu prenesiete cez AirDrop alebo USB. Cez iCloud Kľúčenku ide len licenčný doklad; dáta prípadov sa naďalej nikam neposielajú. Samostatný nákup Pro v aplikácii a uznanie darov platia ďalej.</p>
+    <h3>ePrehliadky</h3>
+    <p>aPrehliadky sú navrhnuté ako možný doplnok k ePrehliadkam (softvér ÚDZS, <a href="https://www.udzs-sk.sk">www.udzs-sk.sk</a>): k záznamu sa prikladá balík <code>.f3d</code>, protokol PDF a certifikát. Nie sú produktom ÚDZS.</p>
+  </div>
+</section>
+
+<section class="block" id="en">
+  <div class="card">
+    <h2>Support &amp; contact</h2>
+    <ul>
+      <li>E-mail: <a href="mailto:admin@forensika.eu">admin@forensika.eu</a> - questions, bugs, suggestions. We usually reply within a few working days.</li>
+      <li>When reporting a bug, attach the <strong>processing log</strong> (Scan → Processing log → Copy log) and your device model. Do not send frames or models of bodies.</li>
+    </ul>
+
+    <p><a href="/pomoc/aprehliadky/aPrehliadky_quick_start_EN.pdf" target="_blank" rel="noopener">Quick start (PDF)</a> · <a href="/pomoc/aprehliadky/aPrehliadky_user_guide_EN.pdf" target="_blank" rel="noopener">User guide (PDF)</a> · <a href="/pomoc/aprehliadky/aPrehliadky_class_A_EN.pdf" target="_blank" rel="noopener">How to reach class A (PDF)</a> · <a href="/pomoc/aprehliadky/aPrehliadky_Handbuch_DE.pdf" hreflang="de" lang="de" target="_blank" rel="noopener">Benutzerhandbuch (PDF, Deutsch)</a></p>
+    <h2 style="margin-top:26px">FAQ</h2>
+    <h3>Which device do I need?</h3>
+    <p>iPhone or iPad with iOS 18+. LiDAR (Pro models) is recommended - it provides depth for every frame, and from it the model receives its true scale after processing. Without LiDAR you can still capture; the scale comes from a T3 calibration target with a verified focal length (class B at most), otherwise only from the camera path (class C at most without an agreeing reference, uncertainty at least 4 %). A reference verifies the scale but does not determine an unknown one. Only a scan with LiDAR can reach class A.</p>
+    <h3>The device does not support photogrammetry - what now?</h3>
+    <p>Computing the 3D model needs an A17 Pro / M1 chip or newer (iPhone 15 Pro and later Pro models, iPad with M1+). An older device can still <strong>capture</strong>, even without LiDAR: the scale then comes from the T3 calibration target (class B at most), without it only from the camera path (class C at most without an agreeing reference). Capture, choose <em>Model, findings and frames</em> in Export and AirDrop the package either to a supported iPhone or iPad, or to an <strong>Apple Silicon Mac</strong> into the <em>Fotograme3ka 3D</em> app. The model is computed there and you send the package back to the phone, where it opens as a new scan. Details in the user guide, chapter 5.2.</p>
+    <h3>The target is placed as the guide says, but the app “did not find” it</h3>
+    <p>The most common cause is not the placement but the <strong>distance</strong>. A QR code can only be read when it has enough pixels in the image: a 40 mm target is about 86 px at 1.2 m, which is only enough for a perfectly sharp frame - while walking the frames blur slightly and the code no longer decodes (verified by measurement: at 2 px of blur it stops being readable, it works reliably from about 130 px). <strong>Solution:</strong> during the lap, slow down once and pass over the target from 0.5–0.9 m. Watch the two numbers on the capture screen (the target’s QR code and circles) - while they show zero, the target has not been captured. The circles give the scale: their number turns green from 10 frames, so capture the target from several sides and heights. From version 2.2.2 the app warns about this by itself after 40 frames with “Target not in shot”.</p>
+
+    <h3>Where is the calibration target?</h3>
+    <p>Scan list → menu … → <strong>T3 target (recommended)</strong>, i.e. T3.1, or <strong>T3 target with a printed colour chart</strong>, i.e. T3.2 (A4 landscape, 100 % scale, matte paper, rigid board). Measure the circle centres A–B (247.00 mm) with a calliper and enter the value on the scan screen (<em>Metrology details</em> → <em>Target print check</em>). During the scan stop straight above the target at least once at 0.5–0.9 m, with the whole target in view. <strong>T3.1</strong> has an empty cut-out (cut along the outer line, 111 × 65.5 mm) for a genuine ColorChecker Classic Mini - the colour-binding reference; <strong>T3.2</strong> has 24 printed patches in the cut-out for orientation only, it is not a certified target. Download: <a href="/pomoc/aprehliadky/aPrehliadky-terc-T3.1-CISTY-A4-EN.pdf">T3.1 clean (PDF)</a> · <a href="/pomoc/aprehliadky/aPrehliadky-terc-T3.2-PRINT-A4-EN.pdf">T3.2 print (PDF)</a>. The older T2 target is in the menu too, recognised only up close.</p>
+
+    <h3>How many frames and how many scans per case?</h3>
+    <p>Photogrammetry on the iPhone takes at most <strong>200 frames</strong> (Apple's limit). From 3.1 a session therefore captures up to 600 frames: the iPhone computes a preview from the best 200, the full model from all of them comes from the Mac (Fotograme3ka 3D, limit 1,500). <strong>The number of scans per case is not limited</strong> - the body overview with surroundings, separate details of findings and the wider surroundings are separate sessions with the same case reference; the library groups them, the overview report lists them and a detail scan can be assigned to a finding (the report lists it under the finding with its measurements). The whole procedure: <a href="/pomoc/aprehliadky/aPrehliadky_crime_scene_guide_EN.pdf">Crime-scene examination: body and surroundings (PDF)</a>.</p>
+
+    <h3>Measurement points “float in the air” above the surface (up to 3.0)</h3>
+    <p>Up to version 3.0 a point on the iPhone landed on the <em>convex hull</em> of the model (RealityKit collision shape), not on the surface - 20–30 cm above the forearm of a lying body, metres from the wall in a whole scene; the measured value was then wrong (the reference reported tens of %). <strong>From 3.1</strong> the ray goes through the mesh triangles (as on the Mac): the point lies exactly on the skin and the path adds up along the surface. Check older iPhone measurements; on the Mac (Fotograme3ka 3D) they were correct from the start. New: the <em>Fine-tune</em> button - a 3× loupe and a fine nudge of the point that never leaves the surface.</p>
+
+    <h3>The app quit during a large scan (memory)</h3>
+    <p>iOS terminates the app without warning when memory runs out. From 3.1 the app tells you at the next launch in which phase it happened (capture, processing, examination) and with how many MB free - copy the text into your report. What helps: capture in <strong>four steps</strong> (Overview · Detail + target · Fill gaps · Surroundings) with breaks; for processing the <strong>Quick preview</strong> (the sharpest frames within the phone’s memory budget, offered automatically); models with 16K textures from the Mac are downsized automatically in the iPhone viewer. The full model from all frames is computed by the Mac (Fotograme3ka 3D) - <em>Export package with frames for the Mac</em>.</p>
+
+    <h3>What is the 3D documentation certificate and class A–D?</h3>
+    <p>Export → <em>Issue 3D documentation certificate</em> (for a finished model). The certificate states the capture trace (camera path, coverage, time), scale verification (LiDAR depth compared with the model, T3 target, reference, camera path as a check), the SHA-256 of the model and findings, a device-key signature (Pro) and a QR code for verification. <strong>Class A</strong> = a scan with LiDAR depth on at least 90 % of frames, a metric scale and a physical check within 1 % (a reference of at least 290 mm, with conclusive LiDAR depth also the T3 target with a verified focal length); the worst of the checks decides and none may exceed 2 %. <strong>B</strong> = metric scale (conclusive LiDAR depth or the T3 target; the camera path only with an agreeing reference) without that check, the highest class without LiDAR; <strong>C</strong> = indicative scale (for example from the camera path alone without an agreeing reference, check within 5 %) or a disagreeing reference (a ceiling of C, not a guarantee of C: another check above 5 % gives D); <strong>D</strong> = scale unknown (a reference does not determine it) or a check above 5 %. After a recompute the old reference no longer counts. On one page: <a href="/pomoc/aprehliadky/aPrehliadky_class_A_EN.pdf" target="_blank" rel="noopener">How to reach class A (PDF)</a>. The certificate is also in the package (<code>certificate.json</code>) and import verifies it. Methodology: <a href="/pomoc/aprehliadky/aPrehliadky_certification_methodology_EN.pdf">PDF (EN)</a>. The reference (e.g. the target’s A–C circle centres, 294 mm) needs points placed by Fine-tune or the Pencil.</p>
+
+    <h3>The app quit during processing (E36) - the phone “switched off” at 50 %</h3>
+    <p>iOS terminates the app without warning when it goes to the background during processing (locking, another app, a call), when memory runs out or when the device overheats. The frames are fine. When you reopen the scan the app shows E36 and the buttons <em>Resume from checkpoint</em> (if there is one) and <em>Economy processing from scratch</em> (frames downsized to 2560 px, whole scene; depth and the target stay, the scale is practically unchanged). During processing keep the app in the foreground on the charger, do not lock the phone and close other apps. Details in the user guide, chapter 5.1.</p>
+
+    <h3>The model is upside down</h3>
+    <p>Apple photogrammetry takes the gravity direction solely from HEIC metadata (Apple MakerNote, tag 8); it ignores the <code>_gravity.txt</code> sidecar. Frames from versions before 2.2.1 (build 26) lacked this entry, so the model came out rotated by 180° - on iPhone and on a Mac alike. From build 26 gravity is written into the frames themselves; <em>Recompute</em> on an older session adds it automatically. The trajectory fit recognises an inverted model and the viewer flips it by itself; the manual toggle ⋯ → <em>Flip model upside down</em> changes only the display. Measurements and scale are not affected by the flip.</p>
+
+    <h3>Which file should I archive for court or the investigator?</h3>
+    <p>The <strong>archive package with frames</strong> - at the bottom of the scan screen <em>Archive</em> → <em>Archive scan</em>. It is the complete, recomputable original: frames (raw data), model, whole scene, LiDAR surroundings, findings, measurements, certificate, processing log and a SHA-256 of every file. In the chain of evidence the frames are what negatives are in photography: without them the model cannot be verified independently, with them anyone can recompute it. The SHA-256 of the whole package is in the manifest and in the report, so it can be proven exactly what went into the file. Store it on two independent media.</p>
+    <p>The case file should also contain the <strong>report PDF</strong> and the <strong>3D documentation certificate</strong>. For an investigator or expert who wants to view and measure the model, send the <strong>package without frames</strong> (tens of MB) - it is not a substitute for the archive. After archiving, the frames can be deleted from the phone; the model and report remain. <strong>Do not send the model.usdz file alone as the only evidence</strong> - it is only the result, without the manifest, hashes and raw data, and cannot show how it was produced. Details in the user guide, chapter 11.1.</p>
+
+    <h3>The “Camera path (ARKit) vs. model” row is orange</h3>
+    <p>A photogrammetry model is not in metres by itself, even with LiDAR (the same scan came out 6 % and 14 % smaller), so the app converts measurements with a scale coefficient. The scale comes from conclusive LiDAR depth compared with the model, without it from a T3 target with a verified focal length; the camera path is then only a check. <strong>From 3.5</strong> (methodology v7) the camera path gives the scale only when there is neither conclusive depth nor such a target: the scale uncertainty is then at least 4 % and without an agreeing reference the class is C at most. <strong>Orange</strong> = the path fit is not precise enough to set the scale (residual over 25 mm or fewer than 50 cameras), <strong>red</strong> = it is not trustworthy. When LiDAR depth or the target gives the scale, an orange row alone does not lower the class; when nothing else can give it, the scale is only indicative: repeat the scan with the T3 target (a reference confirms the scale but does not determine it). The viewer shows the correction and an uncertainty ± U (k = 2) with every measurement. Details in the user guide, chapters 5.3 and 10.</p>
+
+    <h3>My phone rang during the scan / I had to stop for a moment (3.2)</h3>
+    <p>A call or another app interrupts the camera; on return the app recovers the position for 15 s (ARKit looks for the original world) and tells you on screen: <em>Return to where you stopped and aim as before</em>. Once the position is recovered the frames continue in the same coordinate frame; if not, it offers <em>Finish scan</em> - the frames so far are saved and accurate, further ones would be in a different frame (the report states this in the Interruptions row). When you need to stop yourself (an obstacle, a question), use <strong>Pause</strong>: position tracking keeps running and after <strong>Resume</strong> the frames continue without loss. Under 20 % battery a notice appears, at 5 % without a charger the scan saves itself; with a full disk frames stop being saved and a banner says so.</p>
+
+    <h3>What happens to findings when I recompute?</h3>
+    <p>Every computation produces a model in its own coordinate frame, so old pins and measurements would sit in the wrong places on the new model. From version 2.2.2 the app <strong>transfers</strong> them: the same frames have their cameras at the same places in the old and the new model, and from these pairs the app computes the rotation, shift and scale of the new frame relative to the old one; the same transformation moves the pins and the measurement points (the error is usually a few millimetres and the app shows it as “estimated position error”). Measurement values do not change - they come from the original model. The original file stays in the scan folder as <code>annotations_&lt;date&gt;.json</code> and the report states the transfer. For older scans without stored camera poses the transfer goes through the ARKit camera path (coarser), and if even that is not reliable the findings are only set aside and you enter them again. The previous model is kept aside during the computation - if you cancel it or it fails, the old model is restored. Issue the certificate anew, the old one belonged to a different model.</p>
+
+    <h3>What does an error code mean (e.g. E30, “error 1”)?</h3>
+    <p>Every error is shown with a code <strong>E-xx</strong>, its meaning and a remedy; the system message is in square brackets. <strong>E30</strong> = photogrammetry could not match the frames (system code 1): recompute with sensitivity High and extent Whole scene, then input “Folder without depth”, otherwise repeat the scan more slowly with more overlap. <strong>E33</strong> = not enough space, <strong>E4x</strong> = ARKit (camera, tracking), <strong>E60</strong> = App Store. The full table is in the user guide (chapter 14).</p>
+
+    <h3>The T3 target cannot be laid next to the body. What substantiates the scale?</h3>
+    <p>Use a known dimension you carry or that is in the scene, laid flat next to the body before scanning: a forensic photo scale from the examination kit, a folding rule or tape measure, an A4 sheet (297 × 210 mm) or an ISO card (bank card, ID card: 85.60 × 53.98 mm). After processing measure it in the model as a Reference (Fine-tune) and enter the value from the scale or the standard. A card or photo scale under 290 mm confirms at most class B; a rule with a segment of at least 290 mm can give class A on a LiDAR scan. With nothing at all, a LiDAR scan with conclusive LiDAR depth has the scale from that depth (class B, scale uncertainty usually 2 to 3 %); when the depth is not conclusive or there is no LiDAR, the scale comes only from the camera path (class C, uncertainty at least 4 %). With decomposition fluid or a glossy or dark surface the uncertainty is higher; always add a reference then. No calliper is needed at the scene, it belongs to validation. Details: user guide, chapter 10.2.</p>
+
+    <h3>Can I change the app icon? (3.2.6)</h3>
+    <p>Yes, on the iPhone: Settings (the gear) → App icon. The choices are Target reticle (default), Classic (the previous one), Clean silhouette and Photogrammetry mesh. iOS always shows a short system notice when the icon changes; it cannot be turned off. Fotograme3ka 3D on the Mac has one icon (the amber reticle).</p>
+
+    <h3>Can the scan sound be turned off?</h3>
+    <p>Sound is off by default (<em>No sound</em>); a light haptic signals a new sector and completion. Turn it on with the speaker icon on the capture screen or via the gear → Settings → Scan sound: Discreet, Star Trek or Deep Space. The pitch then rises with coverage, and a new sector and completion have their own signals.</p>
+    <h3>How do I capture a living person with the T3 target?</h3>
+    <p>The person stands upright in an open space (at least 1.5 m all around), <strong>feet shoulder-width apart, arms slightly away from the body</strong>, head straight and gaze on a fixed point - arms pressed against the sides are the most common mistake, the inner surfaces of the arms will then be missing from the model. Put the T3 target <strong>flat on the floor beside the feet</strong>, about 20–40 cm to the side; one target per scan. In the app choose the <strong>Living person</strong> profile, aim at the chest and tap Set scan centre. Then walk <strong>three laps</strong> at a distance of 1.0–1.2 m: at head height tilted down, at chest height level, and crouching with the phone tilted slightly up at the legs. One lap takes 15–20 seconds at a steady pace, the whole capture under a minute. Never capture against a window, and remember that smooth single-colour clothing is the worst case for photogrammetry - skin works far better. If the person moved, repeat the scan. In detail and with figures: chapter 4.2 of the user guide.</p>
+    <h3>How to capture?</h3>
+    <p>Aim at the centre of the subject, confirm and walk around slowly - frames are captured automatically. The radar in the top right shows coverage. Body: diffuse light, no flash. Object: matte contrasting surface, walk around at three heights.</p>
+    <h3>Processing takes long / the phone heats up</h3>
+    <p>Reconstruction runs entirely on the phone and is demanding - minutes. The screen stays on (dimmed); leave the phone on the charger. A notification arrives when it finishes.</p>
+    <h3>I cannot see the model</h3>
+    <p>Scan → <em>Diagnostics</em> → <em>Open in system viewer</em>. If the model exists, the system viewer always shows it. If not, send the processing log.</p>
+    <h3>What does “± 1.8 mm (k = 2)” mean with a measurement?</h3>
+    <p>Expanded uncertainty U according to GUM: with a probability of ≈ 95 % the true value lies within ± U. It combines the uncertainty of the model scale (LiDAR depth, T3 target, camera path) and of the placed points (finger ≈ 1.7 mm, Apple Pencil 0.5 mm, mouse on the Mac 0.2 mm, plus the resolution of the frames and the model). The smallest U comes from a detail scan of the finding, the loupe (press and drag) or the Pencil, the T3 target in view and processing on the Mac. Record the value with its U.</p>
+    <h3>How to measure?</h3>
+    <p>In the viewer (<em>Measure</em> mode) tap two points on the surface - distance; <em>Path</em> adds up along the surface (wound length, circumference), <em>Area</em> from points along the outline. Body length: <em>Polyline</em> in segments crown, chin, hip, knee, heel (a straight <em>Distance</em> from crown to heel comes out shorter on a lying body). Distance from an object: reconstruction extent <em>Subject with surroundings</em> or <em>Whole scene</em>. Reference: measure the target diagonal A–C and enter 294.29 mm, or a segment of a rule or tape from 290 mm; a shorter one (the target’s 200 or 100 mm scale) confirms at most class B.</p>
+    <h3>Where are the exports?</h3>
+    <p>Files → On My iPhone → aPrehliadky → Exporty (package, PDF report, USDZ). The archive has its own subfolder.</p>
+    <h3>How do I mark findings?</h3>
+    <p>In the viewer switch the bottom panel to <em>Mark finding</em>, choose a type (injury, mark, livor, sample, other) and tap the surface - every tap adds a numbered pin. Tap the pin to add a title and note; “Undo” removes the last one. In <em>Measure</em> mode taps add measurement points.</p>
+    <h3>What is Surroundings from LiDAR?</h3>
+    <p>With LiDAR the app also stores the ARKit room mesh during capture (floor, walls, ceiling, table, door) as a second, metric, untextured model. Open it in the scan under <em>Surroundings from LiDAR</em>; it has its own findings and measurements. To capture the whole room, sweep the camera slowly over the walls and floor after circling the subject.</p>
+    <h3>How do I change units?</h3>
+    <p>The gear in the scan list → Settings → Measurement units: mm, cm, dm, m, inches, feet. The conversion is exact; the package and the report always store values in mm.</p>
+    <h3>Does it work on a Mac?</h3>
+    <p>Yes, in two ways. <strong>aPrehliadky</strong> on an Apple Silicon Mac (App Store → Mac, “Designed for iPad” app) is for examination, measuring, findings and the report: double-click an <code>.f3d</code> package or an older <code>.aprehliadka</code> to open it, and use “Save to…” when exporting. Capture and processing do not work there - Apple's photogrammetry fails for iPad apps on the Mac.</p>
+    <p><strong>Fotograme3ka 3D</strong> (until 1.1 “Fotograme3ka 3D Computation”) is a separate native Mac app that does the computing and, from 1.2.0, is also a full examination tool with report and certificate PDF, batch processing and a lasso with vertex editing. Drag a package with frames into the window, choose detail and extent, and the Mac computes the model, which you send back to the iPhone. The Mac offers medium and full detail (the iPhone only reduced) and handles 1,500 frames and 16,384 px against 200 frames and 8,192 px on the iPhone. Everything runs on the Mac, no cloud and no account.</p>
+    <p><strong>Package with a colour from the texture:</strong> open a package from Fotograme3ka 3D 2.6 that contains a colour measured from the model texture (marked “indicative”) in aPrehliadky 3.6.1 or later. Version 3.6.0 opens it read-only, and new findings and measurements added on the iPhone are not saved there.</p>
+    <h3>What to enter on the iPhone before sending to the Mac, and when the reference? (3.3)</h3>
+    <p>Millimetres for the <strong>target</strong> belong on the iPhone, millimetres for the <strong>model</strong> only on the final model. Procedure: 1) after capture let the quick preview finish; 2) on the scan screen enter the <strong>Target print check</strong> (circle centres A–B from your printout, nominal 247.00 mm) and, with two or more targets, the <strong>Target control network</strong> (tape distances between the centres); no recompute on the iPhone is needed, the Mac takes them from the package and cannot enter them itself; 3) Export → .f3d package → <strong>Model, findings and frames</strong> → AirDrop to the Mac; 4) in Fotograme3ka 3D preset Forensic and Compute model (after a crash the app itself suggests fewer frames); 5) only on the finished model on the Mac enter the <strong>reference</strong> (e.g. the target diagonal A–C 294.29 mm), then measurements, the report and finally the certificate. A reference entered on the iPhone preview is set aside after the Mac recompute and no longer decides the class. Details in the user guide, section 5.2.0.</p>
+    <h3>Donor - optional fee</h3>
+    <p>The app is free and fully functional with no limits. Anyone who wishes can become a donor through Apple In-App Purchase in fixed amounts from a coffee to an annual donor (the App Store does not allow arbitrary amounts). A donation by itself unlocks no feature; it goes to development and research that the author so far funds himself. The optional Pro licence (one-time €149.99: signing packages and reports with the device key, the institution name on the report, priority support) adds only what the free version never had; donors are recognised automatically: donations totalling €145 or more give Pro free forever, whoever gave at least €85 before 31 October 2026 keeps Pro free too, and smaller donations get a discounted top-up by band (the App Store shows the price in your currency).</p>
+    <h3>aPrehliadky Pro with Fotograme3ka 3D (from 3.6)</h3>
+    <p>From aPrehliadky 3.6 and Fotograme3ka 3D 2.5, everyone who has Fotograme3ka 3D gets aPrehliadky Pro on iPhone and iPad, regardless of when and at what price they got it (including while it was free). From 1 January 2027 Fotograme3ka 3D will cost €299.99 one-time (in the euro area; elsewhere according to the App Store price list); the introductory price of €34.99 applies until 31 December 2026 (what the price funds: <a href="https://forensika.eu/en/fotograme3ka/">forensika.eu/en/fotograme3ka</a>). Pro transfers automatically through iCloud Keychain with the same Apple Account, or without iCloud (for example where the institution turns it off) through a file with the proof of purchase that you move to the iPhone or iPad by AirDrop or USB. Only the licence proof goes through iCloud Keychain; case data are still not sent anywhere. The separate in-app Pro purchase and the recognition of donations remain unchanged.</p>
+    <h3>ePrehliadky</h3>
+    <p>aPrehliadky is designed as a possible add-on to ePrehliadky (software of ÚDZS, <a href="https://www.udzs-sk.sk">www.udzs-sk.sk</a>): the <code>.f3d</code> package, the PDF report and the certificate are attached to the record. It is not a product of ÚDZS.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a href="https://forensika.eu"><b>Forens</b>ika</a>: veda na pomedzí medicíny, chémie, biológie a antropológie: skúma, zdieľa a spája poznatky pre rozvoj odboru.</div>
+    <div><span data-fz>©</span> 2026 MUDr. Ján Šikuta, PhD., súdny lekár · <a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank">ORCID</a> · <a href="mailto:admin@forensika.eu">admin@forensika.eu</a> · <a href="https://forensika.eu">forensika.eu</a></div>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lHi/YM5A5uduls46IRYYqjXE/KrQENzPQVI6N6hw1OY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://forensika.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://forensika.eu/pomoc/congressa/organizator.html">
+<title>Congressa pre organizátora - návod krok za krokom</title>
+<meta name="description" content="Ako dať účastníkom konferencie program do telefónu s Congressou: bez servera za 10 minút (QR kód), alebo so serverom - push oznamy, prihlášky, kapacita. Návod pre organizátora, zadarmo.">
+<meta property="og:title" content="Congressa pre organizátora - návod">
+<meta property="og:description" content="Program konferencie do telefónov účastníkov: QR kód za 10 minút, alebo hostovaná konferencia s push oznamami, prihláškami a hlasovaním.">
+<meta property="og:image" content="https://forensika.eu/img/og/congressa.png">
+<link rel="icon" href="/pomoc/congressa/assets/icon-256.png">
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--brand:#0B0E9D;--brand2:#3f5ea7;--bg:#f6f7fb;--card:#fff;--line:#e5e7ef;--accent:#e0801f}
+  *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  a{color:var(--brand)}
+  header{position:sticky;top:0;background:rgba(246,247,251,.9);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line);z-index:9}
+  .nav{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+  .nav img{width:36px;height:36px;border-radius:9px}.nav b{font-size:18px}.nav .sp{flex:1}
+  .nav a{text-decoration:none;color:var(--ink);font-weight:500;margin-left:16px;font-size:15px}
+  .lang{border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#fff;cursor:pointer;font-size:13px}
+  .hero{max-width:1080px;margin:0 auto;padding:64px 20px 32px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  h1{font-size:44px;line-height:1.1;margin:0 0 16px;letter-spacing:-.5px}
+  .lead{font-size:19px;color:var(--muted);max-width:560px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-block;padding:12px 20px;border-radius:12px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600}
+  .btn.sec{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .phone{background:linear-gradient(160deg,var(--brand2),var(--brand));border-radius:28px;padding:22px;color:#fff;box-shadow:0 20px 60px rgba(11,14,157,.25)}
+  .phone .t{font-size:13px;opacity:.8}.phone h3{margin:6px 0 14px;font-size:22px}
+  .row{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;gap:10px;align-items:center}
+  .row .time{font-variant-numeric:tabular-nums;font-weight:700;min-width:44px}.row .k{font-size:11px;opacity:.85;background:rgba(255,255,255,.18);padding:2px 8px;border-radius:999px}
+  .live{background:#fff;color:var(--brand)}
+  section{max-width:1080px;margin:0 auto;padding:36px 20px}
+  h2{font-size:30px;margin:0 0 8px;letter-spacing:-.3px}.sub{color:var(--muted);margin:0 0 24px;font-size:17px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card .ic{width:40px;height:40px;border-radius:10px;background:#eef0fb;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+  .card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;position:relative}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;background:var(--accent);color:#fff;font-weight:700;border-radius:999px;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+  .ai{background:linear-gradient(135deg,#0B0E9D,#1f3a93);color:#fff;border-radius:24px;padding:36px}
+  .ai h2{color:#fff}.ai p{color:#dfe3ff;max-width:720px}.ai .grid .card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff}.ai .card p{color:#dfe3ff}.ai .card .ic{background:rgba(255,255,255,.14)}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}th{background:#f1f2f9}
+  .icons img{width:100%;max-width:820px;border-radius:12px}
+  footer{max-width:1080px;margin:0 auto;padding:30px 20px 50px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  .badge{display:inline-block;background:#eef0fb;color:var(--brand);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;margin-bottom:12px}
+  @media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:36px}h1{font-size:34px}.nav a.hide{display:none}}
+  [data-lang]{display:none}html[lang=sk] [data-lang=sk]{display:revert}html[lang=en] [data-lang=en]{display:revert}.dl a[data-lang]{display:none}html[lang=sk] .dl a[data-lang=sk],html[lang=en] .dl a[data-lang=en]{display:inline-flex}
+
+</head>
+<body>
+  .path{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;margin:18px 0}
+  .path h3{margin:0 0 4px;font-size:22px}.path .tag{display:inline-block;background:#eef0fb;color:var(--brand);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;margin-bottom:10px}
+  .path.b .tag{background:#fdf0e3;color:#b35a00}
+  ol.big{padding-left:22px;margin:12px 0}ol.big li{margin:10px 0}ol.big b{color:var(--ink)}
+  .note{background:#fff8e8;border:1px solid #f3dfb0;border-radius:12px;padding:12px 14px;font-size:15px;margin:12px 0}
+  .dl{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+  .dl a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;font-weight:600;color:var(--brand)}
+  code{background:#eef0fb;border-radius:6px;padding:1px 6px;font-size:14px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0}.faq summary{font-weight:600;cursor:pointer}
+  .check li{margin:6px 0}
+  @media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:36px}h1{font-size:34px}.nav a.hide{display:none}}
+</style>
+<link rel="stylesheet" href="/pomoc/congressa/glam.css?v=20261104b">
+</head>
+<body>
+
+<header><div class="nav">
+  <a href="/congressa/" style="display:flex;align-items:center;gap:10px;margin:0"><img src="/pomoc/congressa/assets/icon-256.png" alt="Congressa"><b>Congressa</b></a><span class="sp"></span>
+  <a class="hide" href="#bez"><span data-lang="sk">Bez servera</span><span data-lang="en">Without a server</span></a>
+  <a class="hide" href="#so"><span data-lang="sk">Hostovaná konferencia</span><span data-lang="en">Hosted conference</span></a>
+  <a class="hide" href="#pocas"><span data-lang="sk">Počas konferencie</span><span data-lang="en">During the event</span></a>
+  <a class="hide" href="#faq">FAQ</a>
+  <a class="hide" href="/congressa/"><span data-lang="sk">Pre účastníkov</span><span data-lang="en">For attendees</span></a>
+  <button class="lang" id="langbtn"><span data-lang="sk">EN</span><span data-lang="en">SK</span></button>
+</div></header>
+
+<div class="hero">
+  <div>
+    <span class="badge"><span data-lang="sk">Návod pre organizátora</span><span data-lang="en">Organiser guide</span></span>
+    <h1 data-lang="sk">Program konferencie do telefónov účastníkov. Za jedno popoludnie.</h1>
+    <h1 data-lang="en">The conference programme in your attendees' phones. In one afternoon.</h1>
+    <p class="lead" data-lang="sk">Dve cesty. <b>Bez servera</b>: účastníci si program načítajú sami z vášho webu alebo PDF - vy len rozdáte QR kód. <b>So serverom</b>: navyše push oznamy, zmeny programu naživo, prihlášky na večeru či výlet s kapacitou. Obe zadarmo, obe pre iPhone aj Android.</p>
+    <p class="lead" data-lang="en">Two paths. <b>Without a server</b>: attendees load the programme themselves from your website or PDF - you just hand out a QR code. <b>With a server</b>: plus push announcements, live programme changes, sign-up for dinners or trips with capacity. Both free, both for iPhone and Android.</p>
+    <div class="cta">
+      <a class="btn" href="#bez"><span data-lang="sk">Cesta A - bez servera (10 min)</span><span data-lang="en">Path A - no server (10 min)</span></a>
+      <a class="btn sec" href="#so"><span data-lang="sk">Cesta B - hostovaná konferencia</span><span data-lang="en">Path B - hosted conference</span></a>
+    </div>
+  </div>
+  <div class="phone">
+    <div class="t" data-lang="sk">Čo účastník uvidí</div><div class="t" data-lang="en">What the attendee sees</div>
+    <h3 data-lang="sk">Teraz · štvrtok 9:00</h3><h3 data-lang="en">Now · Thursday 9:00</h3>
+    <div class="row live"><span class="time">09:00</span><span data-lang="sk">Sekcia A - súdne lekárstvo</span><span data-lang="en">Session A - forensic medicine</span><span class="k" style="background:var(--brand);color:#fff" data-lang="sk">prebieha</span><span class="k" style="background:var(--brand);color:#fff" data-lang="en">live</span></div>
+    <div class="row"><span class="time">10:30</span><span data-lang="sk">Prestávka na kávu · foyer</span><span data-lang="en">Coffee break · foyer</span></div>
+    <div class="row"><span class="time">11:00</span><span data-lang="sk">Sekcia B · sála 2</span><span data-lang="en">Session B · hall 2</span><span class="k">★</span></div>
+    <div class="row"><span class="time">19:00</span><span data-lang="sk">Gala večera · prihlásených 84/120</span><span data-lang="en">Gala dinner · 84/120 signed up</span></div>
+  </div>
+</div>
+
+<section id="bez">
+  <div class="path">
+    <span class="tag"><span data-lang="sk">CESTA A · bez servera · 10 minút</span><span data-lang="en">PATH A · no server · 10 minutes</span></span>
+    <h3 data-lang="sk">Účastníci si program načítajú sami - vy rozdáte QR kód</h3><h3 data-lang="en">Attendees load the programme themselves - you hand out a QR code</h3>
+    <p class="sub" data-lang="sk">Vhodné pre každú konferenciu, ktorá má program na webe alebo v PDF. Nič neinštalujete, nič nespravujete.</p>
+    <p class="sub" data-lang="en">Right for any conference with a programme on a website or in a PDF. Nothing to install, nothing to run.</p>
+    <ol class="big">
+      <li data-lang="sk"><b>Nainštalujte si Congressu</b> (iPhone alebo Android) a v nej <b>Načítať program → Prečítať web alebo PDF</b>: zadajte adresu webu konferencie (alebo otvorte PDF programu). Skontrolujte rozpoznané body - typ, časy, sály - a schváľte. Trvá 2–5 minút.</li>
+      <li data-lang="en"><b>Install Congressa</b> (iPhone or Android) and use <b>Load programme → Read website or PDF</b>: enter the conference website (or open the programme PDF). Check the recognised items - type, times, rooms - and approve. Takes 2–5 minutes.</li>
+      <li data-lang="sk"><b>Vyrobte QR kód</b>: obrazovka <i>Teraz</i> → <b>Zdieľať program kolegom (QR kód)</b> → <i>Uložiť kód ako obrázok</i>. Kód nesie adresu vášho webu; kto ho naskenuje, dostane rovnaký sprievodca importu. Kto appku ešte nemá, kód ho pošle do správneho obchodu (iPhone → App Store, Android → Google Play) a po inštalácii sa program načíta sám.</li>
+      <li data-lang="en"><b>Make the QR code</b>: <i>Now</i> screen → <b>Share the programme (QR code)</b> → <i>Save the code as an image</i>. The code carries your website address; whoever scans it gets the same import assistant. Anyone without the app is sent to the right store (iPhone → App Store, Android → Google Play) and the programme loads by itself after installing.</li>
+      <li data-lang="sk"><b>Rozdajte ho</b>: na registračný pult, na prvý slide, do e-mailu účastníkom, na web konferencie. Účastník naskenuje Fotoaparátom na iPhone aj Androide - Congressa sa otvorí sama (alebo v appke <i>Naskenovať QR kód programu</i>). QR kódy z Congressy 2.7 / 1.5 a novšej to vedia; staršie kódy fungujú ďalej, len bez presmerovania do obchodu.</li>
+      <li data-lang="en"><b>Hand it out</b>: registration desk, first slide, attendee e-mail, conference website. The attendee scans it with the Camera on iPhone or Android - Congressa opens by itself (or <i>Scan the programme QR code</i> inside the app). Codes from Congressa 2.7 / 1.5 and later do this; older codes keep working, just without the store redirect.</li>
+    </ol>
+    <div class="note" data-lang="sk">Čo účastník dostane: program po dňoch offline, <i>Teraz</i> (čo prebieha, čo nasleduje, kam ísť), <i>Môj plán</i> s pripomienkami pred označenými bodmi aj jednotlivými prednáškami, hľadanie podľa priezviska, potvrdenie o účasti v PDF. Čo nedostane: vaše oznamy naživo a prihlasovanie - na to je cesta B.</div>
+    <div class="note" data-lang="en">What the attendee gets: the programme by day offline, <i>Now</i> (what's on, what's next, where to go), <i>My plan</i> with reminders before starred items and individual talks, search by surname, a PDF certificate of attendance. What they don't get: your live announcements and sign-ups - that's path B.</div>
+    <p data-lang="sk"><b>Tip:</b> ak je program na webe len ako obrázok alebo je web zložitý, pošlite účastníkom PDF programu - Congressa číta textové PDF spoľahlivo (nie skeny).</p>
+    <p data-lang="en"><b>Tip:</b> if the programme is only an image on the website or the site is complex, send attendees the programme PDF - Congressa reads text PDFs reliably (not scans).</p>
+  </div>
+</section>
+
+<section id="so">
+  <div class="path b">
+    <span class="tag"><span data-lang="sk">CESTA B · hostovaná konferencia na serveri Congressa</span><span data-lang="en">PATH B · hosted conference on the Congressa server</span></span>
+    <h3 data-lang="sk">Push oznamy, zmeny naživo, prihlášky s kapacitou, hlasovanie</h3><h3 data-lang="en">Push announcements, live changes, sign-ups with capacity, voting</h3>
+    <p class="sub" data-lang="sk">Nič neinštalujete ani neprevádzkujete. Konferenciu vám založíme na serveri Congressa a pošleme pozvánku s odkazom; heslo príde zvlášť. Spravujete len svoju konferenciu - z Macu, iPadu, iPhonu alebo prehliadača. Push do iPhonov, hlasovanie a pomoc sú v cene.</p>
+    <p class="sub" data-lang="en">Nothing to install or run. We set up your conference on the Congressa server and send you an invitation with a link; the password comes separately. You manage only your own conference - from a Mac, iPad, iPhone or a browser. Push to iPhones, voting and help are included.</p>
+
+    <h3 style="font-size:18px;margin-top:22px" data-lang="sk">1 · Požiadajte o konferenciu (2 min)</h3><h3 style="font-size:18px;margin-top:22px" data-lang="en">1 · Request your conference (2 min)</h3>
+    <div class="dl">
+      <a href="mailto:congressa@forensika.eu?subject=Congressa%20%E2%80%93%20hostovan%C3%A1%20konferencia&body=N%C3%A1zov%20konferencie%3A%0AD%C3%A1tumy%3A%0AOrganiz%C3%A1tor%20(meno%2C%20e-mail)%3A%0AJazyk%20pozv%C3%A1nky%20(sk%2Fcs%2Fen)%3A%0AWeb%20alebo%20PDF%20programu%3A%0A" data-lang="sk">✉︎ Požiadať o hostovanú konferenciu</a>
+      <a href="mailto:congressa@forensika.eu?subject=Congressa%20%E2%80%93%20hosted%20conference&body=Conference%20name%3A%0ADates%3A%0AOrganiser%20(name%2C%20e-mail)%3A%0AInvitation%20language%20(sk%2Fcs%2Fen)%3A%0AProgramme%20website%20or%20PDF%3A%0A" data-lang="en">✉︎ Request a hosted conference</a>
+    </div>
+    <ol class="big">
+      <li data-lang="sk">Napíšte názov, dátumy, meno a e-mail organizátora, jazyk pozvánky (slovensky, česky, anglicky) a odkaz na web alebo PDF programu. Podmienky (cena, obdobie, spracúvanie osobných údajov účastníkov) dohodneme e-mailom.</li>
+      <li data-lang="en">Send the name, dates, the organiser's name and e-mail, the invitation language (Slovak, Czech, English) and a link to the programme website or PDF. Terms (price, period, processing of attendee personal data) are agreed by e-mail.</li>
+      <li data-lang="sk">Dostanete <b>pozvánku</b> s odkazom do administrácie a s odkazom na prihlásenie v appke, a zvlášť <b>heslo</b> (SMS alebo telefonicky). Program vám na požiadanie pripravíme z webu alebo PDF.</li>
+      <li data-lang="en">You receive an <b>invitation</b> with a link to the administration and a link to sign in in the app, and separately a <b>password</b> (text message or phone). On request we prepare the programme from your website or PDF.</li>
+    </ol>
+
+    <h3 style="font-size:18px;margin-top:22px" data-lang="sk">2 · Prihláste sa a pripravte program (20 min)</h3><h3 style="font-size:18px;margin-top:22px" data-lang="en">2 · Sign in and prepare the programme (20 min)</h3>
+    <ol class="big">
+      <li data-lang="sk"><b>Prehliadač</b> (aj na mobile): odkaz do administrácie z pozvánky → heslo. Tam sú oznamy, prihlášky, zariadenia aj <i>Ankety, kvízy a otázky z publika</i>. Administrácia je po slovensky aj anglicky (prepínač SK | EN hore).</li>
+      <li data-lang="en"><b>Browser</b> (also on a phone): the administration link from the invitation → password. It has announcements, registrations, devices and <i>Polls, quizzes and audience questions</i>. The administration is in Slovak and English (SK | EN switch at the top).</li>
+      <li data-lang="sk"><b>Mac aplikácia Congressa</b> (<a href="https://apps.apple.com/app/congressa/id6809326421?platform=mac">Mac App Store</a>, zadarmo) → <b>Server a push</b> → adresa z pozvánky a heslo → <i>Overiť pripojenie</i> → <i>Načítať program zo servera</i>. Program upravíte (import z webu alebo PDF, sály, kontaktné osoby, <i>Vyžaduje prihlásenie</i> + kapacita) a <b>Publikovať program na server</b>.</li>
+      <li data-lang="en"><b>Congressa for Mac</b> (<a href="https://apps.apple.com/app/congressa/id6809326421?platform=mac">Mac App Store</a>, free) → <b>Server and push</b> → the address from the invitation and the password → <i>Test connection</i> → <i>Load programme from server</i>. Edit the programme (import from a website or PDF, rooms, contact persons, <i>Requires sign-up</i> + capacity) and <b>Publish programme to server</b>.</li>
+      <li data-lang="sk"><b>iPad alebo iPhone</b> (Congressa 2.10 a novšia): odkaz na prihlásenie z pozvánky, alebo Nastavenia → Organizátor → <i>Prihlásiť sa ako organizátor</i>. Ak program medzitým upravil niekto iný, appka zmeny nezverejní a ponúkne načítať aktuálnu verziu.</li>
+      <li data-lang="en"><b>iPad or iPhone</b> (Congressa 2.10 and later): the sign-in link from the invitation, or Settings → Organiser → <i>Sign in as organiser</i>. If someone else changed the programme in the meantime, the app does not publish your changes and offers to load the current version.</li>
+      <li data-lang="sk"><b>Viac konferencií</b> (Congressa 2.13 a novšia, Mac aj iPad a iPhone): v hlavičke administrácie vidíte <i>Upravujete: …</i> so stavom konferencie a tlačidlo <i>Prepnúť…</i> → zoznam <b>Konferencie</b> (prepnutie, pridanie zo servera, nová lokálna konferencia). Každá konferencia má vlastný program, server a heslo. Pri prepnutí s nezverejnenými zmenami si vyberiete: uložiť koncept, zverejniť alebo zahodiť. Program sa na server nedostane, kým sa z neho konferencia nenačíta; inú konferenciu nahradíte len s výslovným potvrdením.</li>
+      <li data-lang="en"><b>Several conferences</b> (Congressa 2.13 and later, Mac, iPad and iPhone): the administration header shows <i>Editing: …</i> with the conference state and a <i>Switch…</i> button → the <b>Conferences</b> list (switch, add from a server, new local conference). Each conference has its own programme, server and password. When switching with unpublished changes you choose: save the draft, publish, or discard. A programme does not reach the server until that conference has been loaded from it; replacing a different conference needs explicit confirmation.</li>
+      <li data-lang="sk"><b>Stav servera</b> (server 2.6, webová administrácia): semafor s vysvetlením (plánovač pripomienok, push, zariadenia, zálohy), v sekcii Program predchádzajúce verzie s tlačidlom <i>Vrátiť túto verziu</i>. Oznam poslaný z webu sa pridá aj do programu, takže ho uvidia aj telefóny bez push (Android). Účastníkom posielajte <i>Odkaz pre účastníkov</i> z administrácie alebo QR kód z appky, nie holú adresu servera.</li>
+      <li data-lang="en"><b>Server status</b> (server 2.6, web administration): a traffic light with an explanation (reminder scheduler, push, devices, backups), and previous versions in the Programme section with a <i>Restore this version</i> button. An announcement sent from the web is also added to the programme, so phones without push (Android) see it too. Send attendees the <i>Link for attendees</i> from the administration or the QR code from the app, not the bare server address.</li>
+    </ol>
+
+    <h3 style="font-size:18px;margin-top:22px" data-lang="sk">3 · Rozdajte QR kód (5 min)</h3><h3 style="font-size:18px;margin-top:22px" data-lang="en">3 · Hand out the QR code (5 min)</h3>
+    <ol class="big">
+      <li data-lang="sk">Mac appka → <b>Server a push</b> → <b>QR kód pre účastníkov</b> → uložiť ako obrázok → plagát pri registrácii, úvodný slide, e-mail. Rovnaký kód pre iPhone aj Android - kto appku nemá, kód ho pošle do správneho obchodu a po inštalácii sa pripojí sám. Účastníci sa nikde neregistrujú.</li>
+      <li data-lang="en">Mac app → <b>Server and push</b> → <b>QR code for attendees</b> → save as image → poster at registration, opening slide, e-mail. The same code for iPhone and Android - anyone without the app is sent to the right store and connects by itself after installing. Attendees do not register anywhere.</li>
+    </ol>
+
+    <details style="margin-top:18px"><summary><span data-lang="sk">Vlastný server (pre inštitúcie s vlastným IT)</span><span data-lang="en">Your own server (for institutions with their own IT)</span></summary>
+      <p data-lang="sk">Server Congressa je jeden súbor v Pythone a môže bežať aj u vás - balík s licenciou na dohodnuté obdobie poskytneme po dohode. Push do iPhonov však vie posielať len server Congressa (kľúč Apple patrí aplikácii), preto vlastný server odporúčame len tam, kde dáta nesmú opustiť inštitúciu. Návody: <a href="/pomoc/congressa/assets/Congressa-ako-pripravit-konferenciu.pdf">Ako pripraviť konferenciu (PDF)</a>, <a href="/pomoc/congressa/assets/Congressa-sprava-na-dialku.pdf">Správa servera na diaľku (PDF)</a>.</p>
+      <p data-lang="en">The Congressa server is a single Python file and can also run at your institution - a package licensed for an agreed period is available by agreement. Push to iPhones, however, can only be sent by the Congressa server (the Apple key belongs to the app), so we recommend your own server only where data must not leave the institution. Guides (Slovak): <a href="/pomoc/congressa/assets/Congressa-ako-pripravit-konferenciu.pdf">How to prepare a conference (PDF)</a>, <a href="/pomoc/congressa/assets/Congressa-sprava-na-dialku.pdf">Managing the server remotely (PDF)</a>.</p>
+    </details>
+  </div>
+</section>
+
+<section id="pocas">
+  <h2 data-lang="sk">Počas konferencie</h2><h2 data-lang="en">During the conference</h2>
+  <div class="grid">
+    <div class="card"><div class="ic">📣</div><h3 data-lang="sk">Okamžitý oznam</h3><h3 data-lang="en">Instant announcement</h3><p data-lang="sk">Mac → Server a push → <i>Poslať oznam</i> („Obed je v átriu“). Uloží sa do programu a iPhony dostanú push. Dá sa aj z prehliadača, aj z telefónu: <code>adresa-servera/admin</code>.</p><p data-lang="en">Mac → Server and push → <i>Send announcement</i> ("Lunch is in the atrium"). Saved into the programme, iPhones get a push. Also from a browser, including on a phone: <code>server-address/admin</code>.</p></div>
+    <div class="card"><div class="ic">🔁</div><h3 data-lang="sk">Zmena programu</h3><h3 data-lang="en">Programme change</h3><p data-lang="sk">Upravte bod (čas, sála, zrušenie) → <i>Publikovať a upozorniť všetkých</i>. Appky si zmenu stiahnu a účastníkom, ktorých sa týka, ju ukážu v Oznamoch.</p><p data-lang="en">Edit the item (time, room, cancelled) → <i>Publish and notify everyone</i>. Apps fetch the change and show it in Notices to the attendees concerned.</p></div>
+    <div class="card"><div class="ic">📋</div><h3 data-lang="sk">Kto je prihlásený</h3><h3 data-lang="en">Who signed up</h3><p data-lang="sk">Server a push → <i>Prihlásení na body programu</i> - počty, čakacia listina, CSV prezenčná listina pre reštauráciu či autobus.</p><p data-lang="en">Server and push → <i>Registrations</i> - counts, waiting list, CSV attendance list for the restaurant or the bus.</p></div>
+    <div class="card"><div class="ic">⏰</div><h3 data-lang="sk">Pripomienky idú samy</h3><h3 data-lang="en">Reminders run by themselves</h3><p data-lang="sk">Server pošle push pred každým bodom podľa nastavenia účastníka (predvolene 15 min); Android si pripomienky plánuje v telefóne. Vy nerobíte nič.</p><p data-lang="en">The server sends a push before each item per the attendee's setting (15 min by default); Android schedules reminders on the phone. You do nothing.</p></div>
+    <div class="card"><div class="ic">✋</div><h3 data-lang="sk">Hlasovanie a otázky z publika</h3><h3 data-lang="en">Audience voting and questions</h3><p data-lang="sk">V administrácii svojej konferencie (<code>/admin</code>, sekcia „Ankety, kvízy a otázky z publika“) založíte hlasovanie a moderujete ho priamo odtiaľ: kvízy aj s obrázkom (napr. histológia), ankety, hodnotenie prednášok a otázky prednášajúcim. Otázky pripravíte vopred a počas prednášky ich spúšťate, výsledky idú na projektor. Prednášajúcemu stačí poslať odkaz moderátora. Každý organizátor vidí len hlasovania svojej konferencie. Účastníci s aplikáciou (iPhone 2.9, Android 1.7 a novšie) uvidia tlačidlo „Hlasovať / otázky“ priamo v programe, ostatní naskenujú QR kód z plátna. Hlasovanie je anonymné.</p><p data-lang="en">In your conference admin (<code>/admin</code>, section “Polls, quizzes and audience questions”) you create a voting and moderate it right there: quizzes including images (e.g. histology), polls, talk ratings and questions for the speakers. Prepare the questions in advance and start them during the talk; results go to the projector. A speaker only needs the moderator link. Each organiser sees only the votings of their own conference. Attendees with the app (iPhone 2.9, Android 1.7 and later) see a “Vote / questions” button right in the programme, everyone else scans the QR code from the screen. Voting is anonymous.</p></div>
+  </div>
+
+  <h2 style="margin-top:34px" data-lang="sk">Kontrolný zoznam</h2><h2 style="margin-top:34px" data-lang="en">Checklist</h2>
+  <div class="grid">
+    <div class="card"><h3 data-lang="sk">Týždeň pred</h3><h3 data-lang="en">A week before</h3><ul class="check">
+      <li data-lang="sk">Program publikovaný, sály a kontakty doplnené</li><li data-lang="en">Programme published, rooms and contacts filled in</li>
+      <li data-lang="sk">Skúšobný účastník na iPhone <b>aj</b> Androide naskenoval QR a dostal push</li><li data-lang="en">A test attendee on iPhone <b>and</b> Android scanned the QR and received a push</li>
+      <li data-lang="sk">QR kód v e-maile účastníkom + veta o stiahnutí appky</li><li data-lang="en">QR code in the attendee e-mail + a line about downloading the app</li>
+    </ul></div>
+    <div class="card"><h3 data-lang="sk">Deň pred</h3><h3 data-lang="en">The day before</h3><ul class="check">
+      <li data-lang="sk">Program je zverejnený a QR kód ho otvorí (vyskúšajte na vlastnom telefóne)</li><li data-lang="en">The programme is published and the QR code opens it (try it on your own phone)</li>
+      <li data-lang="sk">Heslo do administrácie máte poruke - aj v telefóne (oznamy počas dňa)</li><li data-lang="en">Keep the administration password at hand - also on your phone (announcements during the day)</li>
+      <li data-lang="sk">Plagát s QR pri registrácii, QR na úvodnom slide</li><li data-lang="en">QR poster at registration, QR on the opening slide</li>
+    </ul></div>
+    <div class="card"><h3 data-lang="sk">Ráno v deň D</h3><h3 data-lang="en">Morning of day one</h3><ul class="check">
+      <li data-lang="sk">Oznam „Vitajte“ - overí, že push chodí</li><li data-lang="en">A "Welcome" announcement - verifies push is flowing</li>
+      <li data-lang="sk"><code>/admin</code> → Zariadenia: koľko účastníkov je pripojených</li><li data-lang="en"><code>/admin</code> → Devices: how many attendees are connected</li>
+      <li data-lang="sk">Pri zmene programu vždy <i>Publikovať a upozorniť</i></li><li data-lang="en">On every programme change: <i>Publish and notify</i></li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <h2>FAQ</h2>
+  <details><summary><span data-lang="sk">Koľko to stojí?</span><span data-lang="en">What does it cost?</span></summary><p data-lang="sk">Aplikácia je pre účastníkov aj organizátorov zadarmo, bez reklám a bez účtu - rovnako cesta A (QR kód bez servera). Hostovanú konferenciu (cesta B) pripravujeme individuálne: cenu a podmienky dohodneme e-mailom podľa rozsahu (dĺžka konferencie, počet účastníkov, či program pripravíme za vás). Platí sa na základe dohody faktúrou, bez predplatného v aplikácii. Napíšte na <a href="mailto:congressa@forensika.eu">congressa@forensika.eu</a>.</p><p data-lang="en">The app is free for attendees and organisers, with no ads and no account - and so is path A (QR code without a server). A hosted conference (path B) is arranged individually: we agree the price and terms by e-mail according to its scope (length, number of attendees, whether we prepare the programme for you). Payment is by invoice as agreed, with no in-app subscription. Write to <a href="mailto:congressa@forensika.eu">congressa@forensika.eu</a>.</p></details>
+  <details><summary><span data-lang="sk">Kde sú dáta účastníkov?</span><span data-lang="en">Where is attendee data?</span></summary><p data-lang="sk">Pri hostovanej konferencii na serveri Congressa v Európskej únii (Slovensko). S organizátorom uzatvoríme zmluvu o spracúvaní osobných údajov. Každý organizátor vidí len svoju konferenciu; po konferencii údaje účastníkov (zoznam, zariadenia, prihlášky) vymaže jedným tlačidlom, alebo ich vymažeme my. Pri ceste A sú údaje len v telefónoch účastníkov.</p><p data-lang="en">For a hosted conference, on the Congressa server in the European Union (Slovakia). We sign a data processing agreement with the organiser. Each organiser sees only their own conference; after the conference the attendee data (list, devices, registrations) is deleted with one button by the organiser, or by us. With path A the data stays only on attendees' phones.</p></details>
+  <details><summary><span data-lang="sk">Musí to byť Mac?</span><span data-lang="en">Does it have to be a Mac?</span></summary><p data-lang="sk">Nie. Hostovanú konferenciu spravujete v prehliadači (aj na Windows či v mobile), v Mac aplikácii alebo na iPade a iPhone po prihlásení (Congressa 2.10 a novšia). Na úpravu celého programu je najpohodlnejší Mac alebo iPad.</p><p data-lang="en">No. You manage a hosted conference in a browser (also on Windows or a phone), in the Mac app, or on iPad and iPhone after signing in (Congressa 2.10 and later). For editing the whole programme a Mac or iPad is the most comfortable.</p></details>
+  <details><summary><span data-lang="sk">Čo ak vypadne internet v sále?</span><span data-lang="en">What if the internet goes down in the hall?</span></summary><p data-lang="sk">Nič sa nestane: program aj pripomienky sú v telefónoch. Push oznamy a nové zmeny prídu, keď sa sieť vráti. Hlasovanie a otázky z publika potrebujú pripojenie - stačia mobilné dáta.</p><p data-lang="en">Nothing happens: the programme and reminders are on the phones. Push announcements and new changes arrive when the network is back. Voting and audience questions need a connection - mobile data is enough.</p></details>
+  <details><summary><span data-lang="sk">Ako sa prihlásim k hostovanej konferencii?</span><span data-lang="en">How do I sign in to a hosted conference?</span></summary><p data-lang="sk">Pozvánka obsahuje <b>adresu</b> v tvare <code>https://…/t/vasa-konferencia</code>, odkaz do administrácie (<code>…/admin</code>) a odkaz na prihlásenie v appke; <b>heslo</b> príde zvlášť. V prehliadači otvorte odkaz do administrácie, v Mac appke zadajte adresu a heslo v <b>Server a push</b>, na iPade či iPhone klepnite na odkaz z pozvánky. QR kód pre účastníkov už obsahuje celú adresu. Heslo môžeme kedykoľvek zmeniť (napr. keď sa zmení organizátor) - účastníkov ani QR kód to neovplyvní.</p><p data-lang="en">The invitation contains an <b>address</b> like <code>https://…/t/your-conference</code>, a link to the administration (<code>…/admin</code>) and a link to sign in in the app; the <b>password</b> comes separately. Open the administration link in a browser, enter the address and password under <b>Server and push</b> in the Mac app, or tap the invitation link on iPad or iPhone. The attendee QR code already carries the full address. We can change the password at any time (e.g. when the organiser changes) - attendees and the QR code are not affected.</p></details>
+  <details><summary><span data-lang="sk">Čo sa stane po konferencii?</span><span data-lang="en">What happens after the conference?</span></summary><p data-lang="sk">Účastníkom program v telefóne ostáva (ako pamätník aj na potvrdenie o účasti). Prístup organizátora platí do dohodnutého dátumu, obvykle mesiac po konferencii; potom sa administrácia zablokuje, program ďalej funguje. Hlasovanie sa samo zmaže 30 dní po poslednej zmene, hlasovanie priradené ku konferencii najskôr 30 dní po jej skončení. Údaje účastníkov vymažete v administrácii tlačidlom <i>Vymazať údaje účastníkov</i>.</p><p data-lang="en">Attendees keep the programme on their phones (as a keepsake and for the attendance certificate). The organiser's access is valid until the agreed date, usually a month after the conference; after that the administration is locked while the programme keeps working. Voting deletes itself 30 days after the last change; a voting assigned to the conference not before 30 days after the conference ends. Attendee data is deleted in the administration with <i>Delete attendee data</i>.</p></details>
+  <details><summary><span data-lang="sk">Android vs. iPhone - je rozdiel?</span><span data-lang="en">Android vs. iPhone - any difference?</span></summary><p data-lang="sk">Pre účastníkov rovnaký program, QR kód, prihlášky, pripomienky aj hlasovanie; appka je v 13 jazykoch na oboch platformách. Android zatiaľ nedostáva push zo servera - oznamy si stiahne pri otvorení appky (a každé 3 minúty, kým je na obrazovke). Organizátor na Androide spravuje konferenciu v prehliadači (odkaz z pozvánky ho tam otvorí).</p><p data-lang="en">For attendees the same programme, QR code, sign-ups, reminders and voting; the app is in 13 languages on both platforms. Android does not yet receive push from the server - it fetches announcements when the app is opened (and every 3 minutes while on screen). An organiser on Android manages the conference in the browser (the invitation link opens it there).</p></details>
+  <details><summary><span data-lang="sk">Program je v dvoch jazykoch / má paralelné sekcie</span><span data-lang="en">The programme is bilingual / has parallel sessions</span></summary><p data-lang="sk">Paralelné sekcie sú bežné - každá má svoju sálu a účastník si vyberá hviezdičkou; kolízie appka ukáže. Jazyk programu je taký, aký zverejníte; rozhranie appky je v 13 jazykoch (slovenčina, čeština, angličtina, nemčina, francúzština, španielčina, taliančina, ukrajinčina, maďarčina, poľština, čínština, japončina a kórejčina) a administrácia po slovensky aj anglicky.</p><p data-lang="en">Parallel sessions are common - each has its room and attendees choose with a star; the app shows clashes. The programme is in whatever language you publish; the app interface is in 13 languages (Slovak, Czech, English, German, French, Spanish, Italian, Ukrainian, Hungarian, Polish, Chinese, Japanese and Korean) and the administration in Slovak and English.</p></details>
+  <details><summary><span data-lang="sk">Potrebujem pomoc</span><span data-lang="en">I need help</span></summary><p data-lang="sk">Napíšte na <a href="mailto:congressa@forensika.eu">congressa@forensika.eu</a>. Pri hostovanej konferencii je pomoc s prípravou programu, s prvým prihlásením a počas konferencie súčasťou dohody. Pri ceste A rád poradím tiež.</p><p data-lang="en">Write to <a href="mailto:congressa@forensika.eu">congressa@forensika.eu</a>. For a hosted conference, help with preparing the programme, the first sign-in and during the conference is part of the agreement. Happy to advise on path A too.</p></details>
+</section>
+
+<footer><span data-fz>©</span> 2026 Ján Šikuta · Congressa · <a href="/congressa/" data-lang="sk">Pre účastníkov</a><a href="/en/congressa/" data-lang="en">For attendees</a> · <a href="/pomoc/congressa/privacy.html"><span data-lang="sk">Ochrana súkromia</span><span data-lang="en">Privacy policy</span></a> · <a href="mailto:congressa@forensika.eu">congressa@forensika.eu</a></footer>
+<script>
+function setLang(l){document.documentElement.lang=l;try{localStorage.setItem('congressa_lang',l)}catch(e){}}
+function toggleLang(){setLang(document.documentElement.lang==='sk'?'en':'sk')}
+document.getElementById('langbtn').addEventListener('click',toggleLang);
+(function(){var l=null;try{l=localStorage.getItem('congressa_lang')}catch(e){}if(!l){l=(navigator.language||'sk').toLowerCase().startsWith('sk')||(navigator.language||'').toLowerCase().startsWith('cs')?'sk':'en'}document.documentElement.lang=(l==='sk'||l==='cs')?'sk':'en'})();
+</script>
+<script src="/site.js" defer></script>
+</body>
+</html>
