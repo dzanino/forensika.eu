@@ -672,13 +672,23 @@
    ],
    "description": "A professional tool for Apple Silicon Macs: recomputes an aPrehliadky .f3d package into a detailed 3D model (Forensic preset with 300,000 triangles and an 8K texture), supports findings and measurements with uncertainty, and issues a PDF/A-2b report, a class A to D certificate and a signed package with a chain of evidence.",
    "keywords": "forensic photogrammetry Mac, 3D model, PDF/A, chain of evidence, SHA-256, signed package, Apple Silicon",
-   "offers": {
-    "@type": "Offer",
-    "price": "34.99",
-    "priceCurrency": "EUR",
-    "priceValidUntil": "2026-12-31",
-    "availability": "https://schema.org/InStock"
-   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "price": "34.99",
+     "priceCurrency": "EUR",
+     "validThrough": "2026-12-31T23:59:59+01:00",
+     "priceValidUntil": "2026-12-31",
+     "availability": "https://schema.org/InStock"
+    },
+    {
+     "@type": "Offer",
+     "price": "299.99",
+     "priceCurrency": "EUR",
+     "validFrom": "2027-01-01T00:00:00+01:00",
+     "availability": "https://schema.org/InStock"
+    }
+   ],
    "isAccessibleForFree": false,
    "author": {
     "@id": "https://forensika.eu/#autor"
@@ -833,9 +843,9 @@
   <div class="wrap nav">
     <a class="brand" href="#top"><svg class="mark"><use href="#forensika-icon"/></svg><span><b>Forens</b><span class="accent">ika</span></span></a>
     <div class="navwrap">
-      <a class="cta navlink" href="#field">The field</a>
       <a class="cta navlink" href="#apps">Apps</a>
       <a class="cta navlink" href="/en/articles/">Articles</a>
+      <a class="cta navlink" href="#field">The field</a>
       <a class="cta navlink navapp" href="/en/aprehliadky/">aPrehliadky</a>
       <a class="cta navlink navapp" href="/en/littleye-ai/">littlEye AI</a>
       <a class="cta navlink navapp" href="/en/colorime3ka/">Colorime3ka</a>
@@ -854,70 +864,15 @@
       <h1><span>Forens</span><span class="accent">ika</span></h1>
       <p class="lede">When circumstances aren't clear, forensic science brings light and precision. Professional apps for forensic and clinical pathologists, expert witnesses and medical students: from the scene examination to the expert report.</p>
       <div class="btns">
-        <a class="btn-primary" href="#apps">Explore apps</a>
-        <a class="btn-ghost" href="mailto:admin@forensika.eu">Contact</a>
+        <a class="btn-primary" href="/en/4n6/#vyskusajte">Try 4n6 Tools online</a>
+        <a class="btn-ghost" href="#apps">Apps and prices</a>
+        <a class="btn-ghost" href="#institutions">For institutions</a>
       </div>
+      <p class="hero-autor" style="max-width:46ch;margin:26px auto 0;font-size:15px;line-height:1.5">By <a href="#autor">Ján Šikuta, MD, PhD</a>, specialist in forensic medicine and university teacher. An independent project, not a product of any employer.</p>
     </div>
   </section>
   <div class="wave"></div>
 
-
-
-  <section class="field" id="field">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="tag">The field</div>
-        <h2>What forensic science is</h2>
-      </div>
-
-      <div class="intro">
-        <p>Forensic science links law and the natural sciences. In place of assumption it brings measurement, a defined method and verifiable evidence: in criminal cases, traffic collisions, and in establishing the cause of death.</p>
-        <p>It is made up of several disciplines, each answering a different question.</p>
-      </div>
-
-      <div class="disc">
-
-        <div class="d">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg></div>
-          <h3>Forensic medicine &amp; toxicology</h3>
-          <p>Establishes the cause and mechanism of death, assesses injuries and how they arose, and proves the presence of drugs, medication or poisons in the body.</p>
-        </div>
-
-        <div class="d">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3c0 6 10 6 10 12"/><path d="M17 3c0 6-10 6-10 12"/><path d="M8.5 7h7M8.5 17h7"/><path d="M7 21h10"/></svg></div>
-          <h3>Forensic genetics &amp; biology</h3>
-          <p>Uses blood, saliva, hair with roots and other biological traces to establish identity and link a specific person to a scene.</p>
-        </div>
-
-        <div class="d">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M18 10a6 6 0 0 0-12 0v4"/><path d="M15 10a3 3 0 0 0-6 0v8"/><path d="M12 10v9"/><path d="M18 13v4"/></svg></div>
-          <h3>Fingerprint analysis</h3>
-          <p>Compares finger and palm prints: one of the oldest identification methods, and still among the most reliable.</p>
-        </div>
-
-        <div class="d">
-          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
-          <h3>Ballistics</h3>
-          <p>Examines firearms, ammunition and gunshot residue, making it possible to determine direction, distance and sequence of fire.</p>
-        </div>
-
-        <div class="d">
-          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M8 9.5l2 2-2 2M13 13.5h3"/></svg></div>
-          <h3>Digital forensics</h3>
-          <p>Recovers and preserves data from computers, phones and storage media, including traces someone tried to erase.</p>
-        </div>
-
-        <div class="d">
-          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><ellipse cx="12" cy="12" rx="10" ry="4.4"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(120 12 12)"/></svg></div>
-          <h3>Forensic chemistry &amp; physics</h3>
-          <p>Identifies unknown substances, paints, glass, fibres and microtraces: often the very evidence that connects the unconnected.</p>
-        </div>
-
-      </div>
-
-      <p class="closing">None of these disciplines stands alone: they say the most when their findings come together in a single case, <b>which is why sharing knowledge, aligning methods and cooperating across institutions matters.</b></p>
-    </div>
-  </section>
 
   <section class="apps" id="apps">
     <div class="wrap">
@@ -1138,6 +1093,13 @@
           <tr><td data-l="App"><a href="/en/congressa/"><img src="/img/apps/congressa.png" alt="" width="28" height="28" loading="lazy">Congressa</a></td><td data-l="What it is for">Your conference programme in your pocket, offline</td><td data-l="Platform">iPhone · iPad · Mac · Android</td><td data-l="Price">Free</td></tr>
           </tbody>
         </table>
+<div class="note" id="za-cenu" style="margin:16px 0 0;padding:16px 20px;border-radius:14px;font-size:15px;line-height:1.55"><b>What the price includes</b>
+<ul style="margin:8px 0;padding-left:20px">
+<li style="margin:0 0 6px"><b>4n6 Tools Pro:</b> 27 tools that work offline, a citation for every method and a range or caveat with every result. Try seven of the tools free in <a href="/en/4n6/#lite">4n6 Tools Lite</a> first.</li>
+<li style="margin:0 0 6px"><b>Colorime3ka:</b> the colour of a finding measured in CIELAB, grey-card calibration, a millimetre scale and an atlas of 68 findings.</li>
+<li style="margin:0 0 6px"><b>Fotograme3ka 3D:</b> a 3D model with measurement uncertainty, a report and a chain of custody, with aPrehliadky Pro included. Professional photogrammetry software costs hundreds to thousands of euros. <a href="/en/articles/fotograme3ka-3d/">Comparison in the article ›</a></li>
+</ul>
+Each is a one-time purchase, with no subscription.</div>
 <p class="note" data-c27="off" style="margin:16px 0 0;padding:14px 18px;border-radius:14px;font-size:15px;line-height:1.5;border-color:rgba(232,211,166,.55)!important"><b>Buy Fotograme3ka 3D by 31 December 2026 for €34.99</b> and the aPrehliadky Pro licence (€149.99) is included for you too, just as for earlier buyers. From 1 January 2027 Fotograme3ka 3D costs €299.99. <a href="/en/fotograme3ka/">More about Fotograme3ka 3D ›</a></p>
       </div>
 
@@ -1146,7 +1108,7 @@
 <h3 style="margin-bottom:12px">Independent research, funded by the author and the users</h3>
 <p class="desc">Forensika has no ads, no investors and no subscriptions, and it sells no data. Development and the research behind the apps (method validation, accuracy tests, validation studies) are so far funded by the author himself, alongside his work as a specialist in forensic medicine. 4n6 Tools Lite, aPrehliadky, littlEye AI and Congressa remain free for everyone. The costs are helped by one-time purchases of the professional tools: <b>4n6 Tools Pro</b>, <b>Colorime3ka</b> and <b>Fotograme3ka 3D</b> for Mac, the optional <b>aPrehliadky Pro</b> licence for institutions that want packages and reports cryptographically signed, and voluntary in-app contributions.</p>
 <p class="desc">Every purchase means updates for new iOS and macOS releases, new tools, method revisions and answers straight from the author. If the apps help you in your practice, buying them is the best way to make sure they carry on. Thank you.</p>
-<p class="desc" id="institutions"><b>For institutes, departments and faculties:</b> 4n6 Tools Pro, Colorime3ka and Fotograme3ka 3D can be bought in volume through Apple Business Manager (companies and public institutions) or Apple School Manager (schools and faculties, with a reduced price for volume purchases). The institution then manages the licences and assigns them to its devices. The aPrehliadky Pro licence is bought inside the app. For questions about institutional purchases, write to <a href="mailto:admin@forensika.eu">admin@forensika.eu</a>.</p>
+<p class="desc" id="institutions" style="scroll-margin-top:40px"><b>For institutes, departments and faculties:</b> 4n6 Tools Pro, Colorime3ka and Fotograme3ka 3D can be bought in volume through Apple Business Manager (companies and public institutions) or Apple School Manager (schools and faculties, with a reduced price for volume purchases). The institution then manages the licences and assigns them to its devices. The aPrehliadky Pro licence is bought inside the app. For questions about institutional purchases, write to <a href="mailto:admin@forensika.eu">admin@forensika.eu</a>.</p>
 <div class="stores">
 <a class="store" href="https://apps.apple.com/app/id6785259219" target="_blank" rel="noopener">
 <svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
@@ -1228,6 +1190,21 @@
     </div>
   </section>
 <!-- CLANKY:end -->
+  <section class="field" id="field">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="tag">The field</div>
+        <h2>What forensic science is</h2>
+      </div>
+
+      <div class="intro">
+        <p>Forensic science links law and the natural sciences. In place of assumption it brings measurement, a defined method and verifiable evidence: in criminal cases, traffic collisions, and in establishing the cause of death.</p>
+        <p>It includes forensic medicine and toxicology, genetics and biology, fingerprint examination, ballistics, digital forensics, and forensic chemistry and physics. The apps on this site serve forensic medicine, toxicology, histology and 3D documentation.</p>
+      </div>
+
+      <p class="closing">None of these disciplines stands alone: they say the most when their findings come together in a single case, <b>which is why sharing knowledge, aligning methods and cooperating across institutions matters.</b></p>
+    </div>
+  </section>
   <section class="mission">
     <div class="wrap">
       <div class="box">

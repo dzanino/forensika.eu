@@ -672,13 +672,23 @@
    ],
    "description": "Profesionálny nástroj pre Mac s Apple Silicon: prepočíta balík .f3d z aPrehliadok na podrobný 3D model (forenzný preset 300 tis. trojuholníkov, textúra 8K), umožní nálezy a merania s neistotou a vydá protokol PDF/A-2b, certifikát triedy A až D a podpísaný balík s reťazou dôkazov.",
    "keywords": "forenzná fotogrametria Mac, 3D model, PDF/A, reťaz dôkazov, SHA-256, podpísaný balík, Apple Silicon",
-   "offers": {
-    "@type": "Offer",
-    "price": "34.99",
-    "priceCurrency": "EUR",
-    "priceValidUntil": "2026-12-31",
-    "availability": "https://schema.org/InStock"
-   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "price": "34.99",
+     "priceCurrency": "EUR",
+     "validThrough": "2026-12-31T23:59:59+01:00",
+     "priceValidUntil": "2026-12-31",
+     "availability": "https://schema.org/InStock"
+    },
+    {
+     "@type": "Offer",
+     "price": "299.99",
+     "priceCurrency": "EUR",
+     "validFrom": "2027-01-01T00:00:00+01:00",
+     "availability": "https://schema.org/InStock"
+    }
+   ],
    "isAccessibleForFree": false,
    "author": {
     "@id": "https://forensika.eu/#autor"
@@ -833,9 +843,9 @@
   <div class="wrap nav">
     <a class="brand" href="#top"><svg class="mark"><use href="#forensika-icon"/></svg><span><b>Forens</b><span class="accent">ika</span></span></a>
     <div class="navwrap">
-      <a class="cta navlink" href="#odbor">O odbore</a>
       <a class="cta navlink" href="#aplikacie">Aplikácie</a>
       <a class="cta navlink" href="/clanky/">Články</a>
+      <a class="cta navlink" href="#odbor">O odbore</a>
 <a class="cta navlink navapp" href="/aprehliadky/">aPrehliadky</a>
 <a class="cta navlink navapp" href="/littleye-ai/">littlEye AI</a>
 <a class="cta navlink navapp" href="/colorime3ka/">Colorime3ka</a>
@@ -854,70 +864,15 @@
       <h1><span>Forens</span><span class="accent">ika</span></h1>
       <p class="lede">Keď okolnosti nie sú jasné, forenzné vedy vnášajú svetlo a ostrosť. Odborné aplikácie pre súdnych lekárov, patológov, znalcov a študentov medicíny: od prehliadky tela na mieste činu po znalecký posudok.</p>
       <div class="btns">
-        <a class="btn-primary" href="#aplikacie">Preskúmať aplikácie</a>
-        <a class="btn-ghost" href="mailto:admin@forensika.eu">Kontakt</a>
+        <a class="btn-primary" href="/4n6/#vyskusajte">Vyskúšať 4n6 Tools na webe</a>
+        <a class="btn-ghost" href="#aplikacie">Aplikácie a ceny</a>
+        <a class="btn-ghost" href="#pracoviska">Pre pracoviská</a>
       </div>
+      <p class="hero-autor" style="max-width:46ch;margin:26px auto 0;font-size:15px;line-height:1.5">Autor: <a href="#autor">MUDr. Ján Šikuta, PhD.</a>, súdny lekár a vysokoškolský učiteľ. Nezávislý projekt, nie produkt zamestnávateľa.</p>
     </div>
   </section>
   <div class="wave"></div>
 
-
-
-  <section class="field" id="odbor">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="tag">O odbore</div>
-        <h2>Čo sú forenzné vedy</h2>
-      </div>
-
-      <div class="intro">
-        <p>Forenzné vedy spájajú právo s prírodnými vedami. Namiesto dohadov prinášajú meranie, definovanú metódu a overiteľný dôkaz: pri objasňovaní trestných činov, dopravných nehôd aj pri zisťovaní príčiny smrti.</p>
-        <p>Tvorí ich viacero odborov a každý odpovedá na inú otázku.</p>
-      </div>
-
-      <div class="disc">
-
-        <div class="d">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg></div>
-          <h3>Súdne lekárstvo a toxikológia</h3>
-          <p>Zisťuje príčinu a mechanizmus smrti, hodnotí poranenia a ich vznik, dokazuje prítomnosť liekov, drog či jedov v tele.</p>
-        </div>
-
-        <div class="d">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3c0 6 10 6 10 12"/><path d="M17 3c0 6-10 6-10 12"/><path d="M8.5 7h7M8.5 17h7"/><path d="M7 21h10"/></svg></div>
-          <h3>Forenzná genetika a biológia</h3>
-          <p>Z krvi, slín, vlasov s korienkom a ďalších biologických stôp určuje totožnosť a spája konkrétnu osobu s miestom činu.</p>
-        </div>
-
-        <div class="d">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M18 10a6 6 0 0 0-12 0v4"/><path d="M15 10a3 3 0 0 0-6 0v8"/><path d="M12 10v9"/><path d="M18 13v4"/></svg></div>
-          <h3>Daktyloskopia</h3>
-          <p>Porovnáva odtlačky prstov a dlaní: jedna z najstarších identifikačných metód, ktorá dodnes patrí k najspoľahlivejším.</p>
-        </div>
-
-        <div class="d">
-          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
-          <h3>Balistika</h3>
-          <p>Skúma zbrane, strelivo a stopy po výstrele: umožňuje určiť smer, vzdialenosť a priebeh streľby.</p>
-        </div>
-
-        <div class="d">
-          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M8 9.5l2 2-2 2M13 13.5h3"/></svg></div>
-          <h3>Digitálna forenzika</h3>
-          <p>Získava a zaisťuje dáta z počítačov, mobilov a dátových nosičov, vrátane stôp, ktoré sa niekto pokúsil zmazať.</p>
-        </div>
-
-        <div class="d">
-          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><ellipse cx="12" cy="12" rx="10" ry="4.4"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(120 12 12)"/></svg></div>
-          <h3>Forenzná chémia a fyzika</h3>
-          <p>Identifikuje neznáme látky, farby, sklo, vlákna a mikrostopy: často práve tie prepoja zdanlivo nesúvisiace dôkazy.</p>
-        </div>
-
-      </div>
-
-      <p class="closing">Žiadna z týchto disciplín nestojí osamote: najviac vypovedajú, keď sa ich zistenia zídu pri jednom prípade, <b>preto je dôležité poznatky zdieľať, zjednocovať metódy a spolupracovať medzi pracoviskami.</b></p>
-    </div>
-  </section>
 
   <section class="apps" id="aplikacie">
     <div class="wrap">
@@ -1138,6 +1093,13 @@
           <tr><td data-l="Aplikácia"><a href="/congressa/"><img src="/img/apps/congressa.png" alt="" width="28" height="28" loading="lazy">Congressa</a></td><td data-l="Na čo slúži">Program konferencie vo vrecku, aj offline</td><td data-l="Platforma">iPhone · iPad · Mac · Android</td><td data-l="Cena">Zadarmo</td></tr>
           </tbody>
         </table>
+<div class="note" id="za-cenu" style="margin:16px 0 0;padding:16px 20px;border-radius:14px;font-size:15px;line-height:1.55"><b>Čo dostanete za cenu</b>
+<ul style="margin:8px 0;padding-left:20px">
+<li style="margin:0 0 6px"><b>4n6 Tools Pro:</b> 27 nástrojov, ktoré fungujú offline, pri každej metóde citácia a pri výsledku rozptyl alebo výhrada. Sedem nástrojov si najprv vyskúšate zadarmo v <a href="/4n6/#lite">4n6 Tools Lite</a>.</li>
+<li style="margin:0 0 6px"><b>Colorime3ka:</b> farba nálezu zmeraná v CIELAB, kalibrácia sivou kartou, mierka v milimetroch a atlas 68 nálezov.</li>
+<li style="margin:0 0 6px"><b>Fotograme3ka 3D:</b> 3D model s neistotou merania, protokolom a reťazou dôkazov, v cene aj aPrehliadky Pro. Profesionálny fotogrametrický softvér stojí stovky až tisíce eur. <a href="/clanky/fotograme3ka-3d/">Porovnanie v článku ›</a></li>
+</ul>
+Všetko je jednorazový nákup, bez predplatného.</div>
 <p class="note" data-c27="off" style="margin:16px 0 0;padding:14px 18px;border-radius:14px;font-size:15px;line-height:1.5;border-color:rgba(232,211,166,.55)!important"><b>Kúpte si Fotograme3ku 3D do 31. 12. 2026 za 34,99 €</b> a licenciu aPrehliadky Pro (149,99 €) dostanete v cene aj vy, rovnako ako doterajší kupujúci. Od 1. 1. 2027 stojí Fotograme3ka 3D 299,99 €. <a href="/fotograme3ka/">Viac o Fotograme3ke 3D ›</a></p>
       </div>
 
@@ -1146,7 +1108,7 @@
 <h3 style="margin-bottom:12px">Nezávislý výskum, ktorý financujú autor a používatelia</h3>
 <p class="desc">Forensika nemá reklamy, investorov ani predplatné a nepredáva žiadne údaje. Vývoj aj výskum, z ktorého aplikácie vychádzajú (overovanie metód, testy presnosti, validačné štúdie), zatiaľ financuje autor sám, popri praxi súdneho lekára. Aplikácie 4n6 Tools Lite, aPrehliadky, littlEye AI a Congressa ostávajú zadarmo pre každého. Náklady pomáhajú pokryť jednorazové nákupy profesionálnych nástrojov: <b>4n6 Tools Pro</b>, <b>Colorime3ka</b> a <b>Fotograme3ka 3D</b> pre Mac, voliteľná licencia <b>aPrehliadky Pro</b> pre pracoviská, ktoré chcú balíky a protokoly kryptograficky podpisovať, a dobrovoľné príspevky v aplikáciách.</p>
 <p class="desc">Každá kúpa znamená aktualizácie pre nové verzie iOS a macOS, nové nástroje, revízie metód a odpovede priamo od autora. Ak vám aplikácie pomáhajú v praxi, kúpa je najlepší spôsob, ako zabezpečiť, že budú pokračovať. Ďakujeme.</p>
-<p class="desc" id="pracoviska"><b>Pre pracoviská, ústavy a fakulty:</b> 4n6 Tools Pro, Colorime3ka a Fotograme3ka 3D sa dajú kúpiť hromadne cez Apple Business Manager (firmy a štátne inštitúcie) alebo Apple School Manager (školy a fakulty, so zníženou cenou pri hromadnom nákupe). Licencie potom spravuje pracovisko a priraďuje ich svojim zariadeniam. Licencia aPrehliadky Pro sa kupuje priamo v aplikácii. S otázkami k nákupu pre pracovisko napíšte na <a href="mailto:admin@forensika.eu">admin@forensika.eu</a>.</p>
+<p class="desc" id="pracoviska" style="scroll-margin-top:40px"><b>Pre pracoviská, ústavy a fakulty:</b> 4n6 Tools Pro, Colorime3ka a Fotograme3ka 3D sa dajú kúpiť hromadne cez Apple Business Manager (firmy a štátne inštitúcie) alebo Apple School Manager (školy a fakulty, so zníženou cenou pri hromadnom nákupe). Licencie potom spravuje pracovisko a priraďuje ich svojim zariadeniam. Licencia aPrehliadky Pro sa kupuje priamo v aplikácii. S otázkami k nákupu pre pracovisko napíšte na <a href="mailto:admin@forensika.eu">admin@forensika.eu</a>.</p>
 <div class="stores">
 <a class="store" href="https://apps.apple.com/app/id6785259219" target="_blank" rel="noopener">
 <svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
@@ -1228,6 +1190,21 @@
     </div>
   </section>
 <!-- CLANKY:end -->
+  <section class="field" id="odbor">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="tag">O odbore</div>
+        <h2>Čo sú forenzné vedy</h2>
+      </div>
+
+      <div class="intro">
+        <p>Forenzné vedy spájajú právo s prírodnými vedami. Namiesto dohadov prinášajú meranie, definovanú metódu a overiteľný dôkaz: pri objasňovaní trestných činov, dopravných nehôd aj pri zisťovaní príčiny smrti.</p>
+        <p>Patrí k nim súdne lekárstvo a toxikológia, genetika a biológia, daktyloskopia, balistika, digitálna forenzika aj forenzná chémia a fyzika. Aplikácie na tomto webe slúžia súdnemu lekárstvu, toxikológii, histológii a 3D dokumentácii.</p>
+      </div>
+
+      <p class="closing">Žiadna z týchto disciplín nestojí osamote: najviac vypovedajú, keď sa ich zistenia zídu pri jednom prípade, <b>preto je dôležité poznatky zdieľať, zjednocovať metódy a spolupracovať medzi pracoviskami.</b></p>
+    </div>
+  </section>
   <section class="mission">
     <div class="wrap">
       <div class="box">
