@@ -46,4 +46,5 @@ MUDr. Ján Šikuta, PhD., je súdny lekár a vysokoškolský učiteľ na Lekárs
 ## Kontakt
 
 - Autor: MUDr. Ján Šikuta, PhD. · admin@forensika.eu · ORCID https://orcid.org/0000-0002-4690-0317
+- Podpora a návody (návody, časté otázky, ochrana súkromia): https://forensika.eu/pomoc/
 - Mapa stránok: https://forensika.eu/sitemap.xml

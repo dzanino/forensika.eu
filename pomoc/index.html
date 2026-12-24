@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://forensika.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Podpora a návody · Forensika</title>
+<meta name="description" content="Návody, pomoc, ochrana súkromia a kontakt pre 4n6 Tools, Colorime3ka, aPrehliadky, Fotograme3ka 3D, littlEye AI a Congressa.">
+<link rel="canonical" href="https://forensika.eu/pomoc/">
+<link rel="alternate" hreflang="sk" href="https://forensika.eu/pomoc/">
+<link rel="alternate" hreflang="en" href="https://forensika.eu/en/help/">
+<link rel="alternate" hreflang="de" href="https://forensika.eu/de/hilfe/">
+<link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/help/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Podpora a návody · Forensika">
+<meta property="og:description" content="Návody, pomoc, ochrana súkromia a kontakt pre 4n6 Tools, Colorime3ka, aPrehliadky, Fotograme3ka 3D, littlEye AI a Congressa.">
+<meta property="og:url" content="https://forensika.eu/pomoc/">
+<meta property="og:image" content="https://forensika.eu/img/og/forensika.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:site_name" content="Forensika">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://forensika.eu/img/og/forensika.png">
+<style>
+  :root{--ink:#274863;--ink-2:#22415C;--ink-3:#132A3D;--muted:#6b7f93;--paper:#f5f8fc;--paper-2:#eaf1f8;--card:#ffffff;--line:#e2eaf2;--teal:#4FCBBB;--blue:#66B0E8;--violet:#8E86EC;--lila:#C79BE2;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.6;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+  header{position:sticky;top:0;z-index:50;background:rgba(245,248,252,.88);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:.3px;}
+  .brand b{font-weight:600;color:var(--ink);}
+  .brand .accent{background:linear-gradient(90deg,var(--teal),var(--blue) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .navwrap{display:flex;gap:10px;align-items:center;}
+  .nav a.cta{font-size:14px;font-weight:600;color:var(--ink);border:1px solid var(--line);padding:9px 16px;border-radius:999px;background:#fff;transition:.2s;}
+  .nav a.cta:hover{border-color:var(--blue);color:var(--blue);}
+  .crumbs{font-size:13px;color:var(--muted);padding:14px 0 0;}
+  .crumbs a{color:var(--blue);}
+  .hero{padding:26px 0 30px;}
+  .kicker{font-size:12px;letter-spacing:2.5px;font-weight:700;color:var(--blue);text-transform:uppercase;margin-bottom:10px;}
+  h1{font-size:clamp(28px,4.6vw,42px);font-weight:700;line-height:1.15;margin-bottom:16px;color:var(--ink);}
+  h1 .accent{background:linear-gradient(90deg,var(--teal),var(--blue) 55%,var(--lila));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .lede{font-size:18px;color:var(--muted);max-width:66ch;margin-bottom:22px;}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
+  .btn-primary{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--teal),var(--blue));padding:13px 24px;border-radius:999px;box-shadow:0 10px 26px rgba(79,203,187,.32);}
+  .btn-ghost{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:#fff;padding:12px 22px;border-radius:999px;}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+  .pill{font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line);padding:6px 12px;border-radius:999px;}
+  section{padding:38px 0;}
+  section.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  h2{font-size:clamp(23px,3.4vw,30px);font-weight:700;color:var(--ink);margin-bottom:16px;}
+  h3{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+  p{color:var(--muted);font-size:15.5px;margin-bottom:14px;max-width:74ch;}
+  ul.check{list-style:none;margin:14px 0;}
+  ul.check li{position:relative;padding-left:26px;margin-bottom:10px;color:var(--muted);font-size:15.5px;}
+  ul.check li::before{content:"✓";position:absolute;left:0;top:0;color:var(--teal);font-weight:700;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:8px;}
+  .d{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;}
+  .d h3{margin-bottom:7px;}
+  .d p{margin:0;font-size:14.5px;}
+  .steps{counter-reset:s;margin-top:8px;}
+  .step{display:flex;gap:16px;margin-bottom:18px;}
+  .step .n{counter-increment:s;flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;}
+  .step .n::before{content:counter(s);}
+  table.specs{width:100%;border-collapse:collapse;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  table.specs td{padding:10px 14px;font-size:14.5px;border-bottom:1px solid var(--line);color:var(--ink);}
+  table.specs td:first-child{color:var(--muted);width:42%;}
+  table.specs tr:last-child td{border-bottom:none;}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;}
+  details summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:15.5px;}
+  details p{margin:10px 0 0;}
+  .note{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:14px;color:var(--ink-2);}
+  footer{margin-top:20px;padding:34px 0 40px;background:#fff;border-top:1px solid var(--line);text-align:center;}
+  footer .site{font-size:15px;font-weight:700;}
+  footer .copy{margin-top:8px;font-size:13.5px;color:var(--muted);}
+  footer .copy a{color:var(--blue);font-weight:600;}
+</style>
+<style>article h1,article h2{hyphens:manual;-webkit-hyphens:manual} article .body h2{margin-top:30px} article .body p{max-width:72ch} .meta{color:var(--muted);font-size:14px;margin:6px 0 18px} ol.refs li{font-size:14px;color:var(--muted);margin-bottom:8px;overflow-wrap:anywhere}</style>
+<link rel="stylesheet" href="/glam.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "name": "Podpora a návody",
+      "url": "https://forensika.eu/pomoc/",
+      "inLanguage": "sk",
+      "description": "Návody, pomoc, ochrana súkromia a kontakt pre 4n6 Tools, Colorime3ka, aPrehliadky, Fotograme3ka 3D, littlEye AI a Congressa.",
+      "isPartOf": {
+        "@id": "https://forensika.eu/#web"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forensika",
+          "item": "https://forensika.eu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Podpora a návody",
+          "item": "https://forensika.eu/pomoc/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>.apps{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.apps .d{display:flex;flex-direction:column}.apps .d p{flex:1}.apps ul{list-style:none;margin-top:12px;border-top:1px solid var(--line)}.apps li a{display:block;padding:9px 0;font-size:14.5px;font-weight:600;color:var(--blue-d,#2C6FA8)}.apps li+li{border-top:1px solid var(--line)}.kontakt a,details p a{color:var(--blue-d,#2C6FA8);font-weight:600}.note{margin-top:16px}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#2A4E70"/><stop offset="1" stop-color="#132A3D"/></linearGradient>
+<radialGradient id="glassI" cx="36%" cy="26%" r="85%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.52" stop-color="#EDF2F8"/><stop offset="1" stop-color="#C9D7E5"/></radialGradient>
+<linearGradient id="pc" gradientUnits="userSpaceOnUse" x1="-80" y1="0" x2="6" y2="0"><stop offset="0" stop-color="#3FB4AC"/><stop offset="1" stop-color="#4C8CCF"/></linearGradient>
+<filter id="blurC" x="-40%" y="-70%" width="180%" height="240%"><feGaussianBlur stdDeviation="3.4"/></filter>
+<clipPath id="lensI"><circle cx="0" cy="0" r="92"/></clipPath>
+<symbol id="forensika-icon" viewBox="0 0 512 512">
+<rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bg)"/>
+<g transform="translate(256,248)">
+<circle cx="0" cy="6" r="118" fill="#0C1E2E" opacity="0.28"/>
+<circle cx="0" cy="0" r="92" fill="url(#glassI)"/>
+<circle cx="0" cy="0" r="90" fill="none" stroke="#16324A" stroke-width="2.5" opacity="0.10"/>
+<g clip-path="url(#lensI)">
+<ellipse cx="-40" cy="-46" rx="44" ry="25" fill="#FFFFFF" opacity="0.5" transform="rotate(-28 -40 -46)"/>
+<path d="M -84 18 L -68 18 L -61 5 L -54 18 L -42 18 L -35 31 L -26 -56 L -17 41 L -9 18 L 2 18" fill="none" stroke="url(#pc)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#blurC)"/>
+<path d="M 8 18 H 86" fill="none" stroke="#5C7EA3" stroke-width="11" stroke-linecap="round" stroke-dasharray="0.5 20"/>
+</g>
+<circle cx="0" cy="0" r="118" fill="none" stroke="#F4F8FC" stroke-width="15"/>
+<rect x="80" y="80" width="64" height="21" rx="10.5" transform="rotate(45 80 80)" fill="#F4F8FC"/>
+</g>
+</symbol>
+</defs>
+</svg>
+<header>
+<div class="wrap nav">
+<a class="brand" href="/"><svg width="34" height="34"><use href="#forensika-icon"/></svg><span><b>Forens</b><span class="accent">ika</span></span></a>
+<div class="navwrap">
+<a class="cta" href="/clanky/">Odborné články</a>
+<span class="langs"><a class="on" href="/pomoc/" hreflang="sk">SK</a><a href="/en/help/" hreflang="en">EN</a><a href="/de/hilfe/" hreflang="de">DE</a></span>
+</div>
+</div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">Forensika</a> › Podpora a návody</p>
+<section class="hero"><div class="kicker">Forensika</div><h1>Podpora a návody</h1><p class="lede">Návod, odpovede na časté otázky a ochrana súkromia ku každej aplikácii na jednom mieste.</p></section>
+</div>
+<section class="alt"><div class="wrap"><h2>Aplikácie</h2><div class="grid apps"><div class="d" id="4n6"><h3><a href="/4n6/">4n6 Tools</a></h3><p>Kalkulačky pre súdne lekárstvo, verzie Pro a Lite, iPhone, iPad a Android.</p><ul><li><a href="https://dzanino.github.io/4n6/4n6-Tools-Pro-navod.pdf" target="_blank" rel="noopener">Návod (PDF)</a></li><li><a href="https://dzanino.github.io/4n6/support.html" target="_blank" rel="noopener">Časté otázky</a></li><li><a href="https://dzanino.github.io/4n6/privacy.html" target="_blank" rel="noopener">Ochrana súkromia</a></li><li><a href="/4n6/">O aplikácii ›</a></li></ul></div>
+<div class="d" id="colorime3ka"><h3><a href="/colorime3ka/">Colorime3ka</a></h3><p>Meranie farby kožných nálezov z fotografie, iPhone a iPad.</p><ul><li><a href="https://dzanino.github.io/colorime3ka/Colorime3ka-prirucka-SK.pdf" target="_blank" rel="noopener">Návod (PDF)</a></li><li><a href="https://dzanino.github.io/colorime3ka/#sk" target="_blank" rel="noopener">Časté otázky</a></li><li><a href="https://dzanino.github.io/colorime3ka/privacy.html#sk" target="_blank" rel="noopener">Ochrana súkromia</a></li><li><a href="/colorime3ka/">O aplikácii ›</a></li></ul></div>
+<div class="d" id="aprehliadky"><h3><a href="/aprehliadky/">aPrehliadky</a></h3><p>3D dokumentácia tela, predmetov a miesta, iPhone a iPad.</p><ul><li><a href="https://dzanino.github.io/aPrehliadky/aPrehliadky_navod_SK.pdf" target="_blank" rel="noopener">Návod (PDF)</a></li><li><a href="https://dzanino.github.io/aPrehliadky/support.html#sk" target="_blank" rel="noopener">Časté otázky</a></li><li><a href="https://dzanino.github.io/aPrehliadky/privacy.html#sk" target="_blank" rel="noopener">Ochrana súkromia</a></li><li><a href="/aprehliadky/">O aplikácii ›</a></li></ul></div>
+<div class="d" id="fotograme3ka"><h3><a href="/fotograme3ka/">Fotograme3ka 3D</a></h3><p>Výpočet a meranie 3D modelov na Macu. Návod, pomoc aj ochranu súkromia má spoločné s aPrehliadkami.</p><ul><li><a href="https://dzanino.github.io/aPrehliadky/aPrehliadky_navod_SK.pdf" target="_blank" rel="noopener">Návod (PDF)</a></li><li><a href="https://dzanino.github.io/aPrehliadky/support.html#sk" target="_blank" rel="noopener">Časté otázky</a></li><li><a href="https://dzanino.github.io/aPrehliadky/privacy.html#sk" target="_blank" rel="noopener">Ochrana súkromia</a></li><li><a href="/fotograme3ka/">O aplikácii ›</a></li></ul></div>
+<div class="d" id="littleye-ai"><h3><a href="/littleye-ai/">littlEye AI</a></h3><p>Histológia a tréning modelov z mikrofotografií, iPhone, iPad a Mac.</p><ul><li><a href="https://dzanino.github.io/littlEyeAI/littlEye_AI_manual_SK.pdf" target="_blank" rel="noopener">Návod (PDF)</a></li><li><a href="https://dzanino.github.io/littlEyeAI/support.html?lang=sk" target="_blank" rel="noopener">Časté otázky</a></li><li><a href="https://dzanino.github.io/littlEyeAI/privacy.html?lang=sk" target="_blank" rel="noopener">Ochrana súkromia</a></li><li><a href="/littleye-ai/">O aplikácii ›</a></li></ul></div>
+<div class="d" id="congressa"><h3><a href="/congressa/">Congressa</a></h3><p>Program konferencie aj offline, iPhone, iPad, Mac a Android. Návod je pre organizátorov.</p><ul><li><a href="https://dzanino.github.io/Congressa/organizator.html" target="_blank" rel="noopener">Návod</a></li><li><a href="https://dzanino.github.io/Congressa/support.html" target="_blank" rel="noopener">Časté otázky</a></li><li><a href="https://dzanino.github.io/Congressa/privacy.html" target="_blank" rel="noopener">Ochrana súkromia</a></li><li><a href="/congressa/">O aplikácii ›</a></li></ul></div>
+</div></div></section>
+<section id="kontakt"><div class="wrap kontakt"><h2>Kontakt</h2><p>Otázky, chyby aj návrhy píšte na <a href="mailto:admin@forensika.eu">admin@forensika.eu</a>, ku Congresse na <a href="mailto:congressa@forensika.eu">congressa@forensika.eu</a>. Odpovedám zvyčajne do niekoľkých pracovných dní.</p><h3>Pri hlásení chyby pomôže</h3><ul class="check"><li>názov aplikácie a jej verzia,</li><li>model zariadenia a verzia systému,</li><li>čo ste robili, čo ste čakali a čo sa stalo.</li></ul><p class="note">Neposielajte snímky ani 3D modely tiel, mená, rodné čísla ani iné údaje, podľa ktorých sa dá určiť osoba alebo prípad.</p></div></section>
+<section class="alt"><div class="wrap"><h2>Nákup a zariadenia</h2><details><summary>Ako dostanem zaplatenú aplikáciu na nové zariadenie?</summary><p>Prihláste sa rovnakým účtom, akým ste ju kúpili (Apple účet v App Store, účet Google v Google Play), a stiahnite ju znova. Druhýkrát neplatíte. Licenciu aPrehliadky Pro vrátite priamo v aplikácii cez Obnoviť nákupy. Nákup z App Store a z Google Play sa medzi sebou neprenáša.</p></details><details><summary>Ako požiadam o vrátenie peňazí?</summary><p>Platbu spracúva Apple alebo Google a o vrátení rozhodujú oni. Pri nákupe v App Store požiadajte na <a href="https://reportaproblem.apple.com" rel="noopener" target="_blank">reportaproblem.apple.com</a>, pri nákupe v Google Play v histórii objednávok svojho účtu Google. Ak bola dôvodom chyba, napíšte aj mne, aby som ju mohol opraviť.</p></details><details><summary>Dá sa aplikácia kúpiť pre celé pracovisko?</summary><p>Áno, 4n6 Tools Pro, Colorime3ka a Fotograme3ka 3D sa dajú kúpiť hromadne cez Apple Business Manager alebo Apple School Manager. <a href="/#pracoviska">Podrobnosti pre pracoviská</a></p></details></div></section>
+</main>
+<footer>
+<div class="wrap">
+<div class="site"><a href="/"><b>Forens</b><span class="accent" style="background:linear-gradient(90deg,#4FCBBB,#66B0E8 55%,#8E86EC);-webkit-background-clip:text;background-clip:text;color:transparent;">ika</span></a></div>
+<div class="copy"><span data-fz>©</span> 2026 MUDr. Ján Šikuta, PhD. · <a href="mailto:admin@forensika.eu">admin@forensika.eu</a> · <a href="/pomoc/">Podpora</a> · <a href="/">forensika.eu</a></div>
+</div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
