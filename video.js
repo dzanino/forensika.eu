@@ -18,8 +18,7 @@
     d.setAttribute('aria-label', b.querySelector('b').textContent);
     v.controls = true;
     v.setAttribute('playsinline', '');
-    if (pf && sviatky) v.style.background = '#000'; // novoročná verzia nabieha z čiernej, náhľad by pred ňou blikol
-    else v.poster = b.getAttribute('data-obal');
+    v.style.background = '#000'; // video nabieha z čiernej, náhľadový obrázok by pred ním blikol
     v.src = b.href;
     x.type = 'button';
     x.textContent = '×';
