@@ -136,35 +136,35 @@
 <section class="block" id="sk">
   <div class="card">
     <h2>Zásady ochrany súkromia</h2>
-    <p class="muted">Platné od 7. 9. 2026, doplnené 10. 10. 2026 (verzia 3.2) a 10. 12. 2026 (verzia 3.6) · aPrehliadky pre iPhone, iPad a Mac (eu.forensika.forensika3d) a Fotograme3ka 3D pre Mac (eu.forensika.forensika3d.mac; do verzie 1.1 „Fotograme3ka 3D Výpočet“)</p>
+    <p class="muted">Platné od 7. 9. 2026, doplnené 10. 10. 2026 (verzia 3.2) a 10. 12. 2026 (verzia 3.6) · aPrehliadky pre iPhone, iPad a Mac (eu.forensika.forensika3d) a Fotograme3ka 3D pre Mac (eu.forensika.forensika3d.mac; do verzie 1.1 „Fotograme3ka 3D Výpočet“)</p>
     <h3>Zhrnutie</h3>
-    <p>aPrehliadky nezbierajú, neukladajú na server ani neodosielajú žiadne osobné údaje. Aplikácia nemá účet, nemá analytiku, nemá reklamu a nekomunikuje s vlastnými servermi. Snímky, hĺbkové dáta, 3D modely, nálezy a protokoly zostávajú výhradne v úložisku vášho zariadenia.</p>
-    <p>To isté platí pre <strong>Fotograme3ka 3D</strong>, samostatnú aplikáciu pre Mac, ktorá z balíka <code>.f3d</code> vypočíta 3D model a slúži na prehliadku. Beží v sandboxe, číta a zapisuje výhradne súbory, ktoré sami vyberiete alebo pretiahnete do okna, a nepripája sa na sieť. Balík ani model neopustia váš Mac.</p>
-    <h3>Aké údaje aplikácia spracúva a kde</h3>
+    <p>aPrehliadky nezbierajú, neukladajú na server ani neodosielajú žiadne osobné údaje. Aplikácia nemá účet, nemá analytiku, nemá reklamu a nekomunikuje s vlastnými servermi. Snímky, hĺbkové dáta, 3D modely, nálezy a protokoly zostávajú výhradne v úložisku vášho zariadenia.</p>
+    <p>To isté platí pre <strong>Fotograme3ka 3D</strong>, samostatnú aplikáciu pre Mac, ktorá z balíka <code>.f3d</code> vypočíta 3D model a slúži na prehliadku. Beží v sandboxe, číta a zapisuje výhradne súbory, ktoré sami vyberiete alebo pretiahnete do okna, a nepripája sa na sieť. Balík ani model neopustia váš Mac.</p>
+    <h3>Aké údaje aplikácia spracúva a kde</h3>
     <ul>
-      <li><strong>Fotoaparát a LiDAR</strong> - na snímanie subjektu. Snímky a hĺbka sa ukladajú do priečinka aplikácie v zariadení. Nikam sa neodosielajú.</li>
-      <li><strong>Metadáta prípadu</strong> (označenie, prehliadajúci, miesto, poznámka) - zadáva ich používateľ, ukladajú sa lokálne v manifeste skenu.</li>
+      <li><strong>Fotoaparát a LiDAR</strong> - na snímanie subjektu. Snímky a hĺbka sa ukladajú do priečinka aplikácie v zariadení. Nikam sa neodosielajú.</li>
+      <li><strong>Metadáta prípadu</strong> (označenie, prehliadajúci, miesto, poznámka) - zadáva ich používateľ, ukladajú sa lokálne v manifeste skenu.</li>
       <li><strong>Rekonštrukcia 3D modelu</strong> - beží výhradne na zariadení (RealityKit Object Capture). Žiadny cloud.</li>
-      <li><strong>Exporty</strong> (balík .f3d, protokol PDF, certifikát, USDZ) - vznikajú len na váš pokyn a ukladajú sa do priečinka Súbory → aPrehliadky → Exporty. Kam ich ďalej pošlete, rozhodujete vy.</li>
+      <li><strong>Exporty</strong> (balík .f3d, protokol PDF, certifikát, USDZ) - vznikajú len na váš pokyn a ukladajú sa do priečinka Súbory → aPrehliadky → Exporty. Kam ich ďalej pošlete, rozhodujete vy.</li>
       <li><strong>Notifikácie</strong> - lokálne (dokončenie výpočtu), bez servera.</li>
-      <li><strong>Diagnostika</strong> - aplikácia si do vlastného priečinka zapisuje krátky denník behu (verzia, fáza, voľná pamäť, chybové kódy) a od 3.2 aj správu systému o páde (MetricKit), aby po ukončení systémom vedela povedať, v ktorej fáze sa to stalo. Denník zostáva v zariadení; posielate ho len vy, keď hlásite chybu. Snímky ani modely neobsahuje.</li>
-      <li><strong>Zálohy zariadenia</strong> - skeny, exporty a archív sú v priečinku aplikácie (Súbory → Na mojom iPhone → aPrehliadky) a sú <strong>súčasťou zálohy zariadenia</strong> (iCloud alebo Finder/Mac), ak ju máte zapnutú. Či zálohu povoliť, rozhoduje pracovisko podľa svojich pravidiel o zdravotnej dokumentácii; sken sa dá kedykoľvek zmazať zo zoznamu a tým aj z budúcich záloh. Aplikácia sama nič do iCloudu neposiela.</li>
+      <li><strong>Diagnostika</strong> - aplikácia si do vlastného priečinka zapisuje krátky denník behu (verzia, fáza, voľná pamäť, chybové kódy) a od 3.2 aj správu systému o páde (MetricKit), aby po ukončení systémom vedela povedať, v ktorej fáze sa to stalo. Denník zostáva v zariadení; posielate ho len vy, keď hlásite chybu. Snímky ani modely neobsahuje.</li>
+      <li><strong>Zálohy zariadenia</strong> - skeny, exporty a archív sú v priečinku aplikácie (Súbory → Na mojom iPhone → aPrehliadky) a sú <strong>súčasťou zálohy zariadenia</strong> (iCloud alebo Finder/Mac), ak ju máte zapnutú. Či zálohu povoliť, rozhoduje pracovisko podľa svojich pravidiel o zdravotnej dokumentácii; sken sa dá kedykoľvek zmazať zo zoznamu a tým aj z budúcich záloh. Aplikácia sama nič do iCloudu neposiela.</li>
     </ul>
-    <h3>Donor a Pro - nepovinné poplatky (In-App Purchase)</h3>
-    <p>Platbu spracúva výhradne Apple (StoreKit). Aplikácia nevidí žiadne platobné údaje ani identitu platiacej osoby; dostáva len potvrdenie transakcie. Dar sám osebe žiadnu funkciu neodomyká (dary sa len započítavajú do licencie Pro, pozri Podporu); aplikácia je plne funkčná aj bez neho. Vrstva <strong>Pro</strong> (podpis balíkov kľúčom zariadenia, názov pracoviska na protokole) je viazaná na Apple ID prihlásené v App Store a overuje sa výlučne lokálne cez StoreKit; nič sa neposiela na naše servery. Kryptografický kľúč na podpis vzniká v zariadení (Secure Enclave, keď je dostupná) a nikdy ho neopúšťa; v balíku je len verejný kľúč a podpis.</p>
-    <p>Dobrovoľné <strong>počítadlo podpory</strong> na hlavnej obrazovke je len lokálne pripomenutie; nič neodosiela a dá sa stlmiť.</p>
+    <h3>Donor a Pro - nepovinné poplatky (In-App Purchase)</h3>
+    <p>Platbu spracúva výhradne Apple (StoreKit). Aplikácia nevidí žiadne platobné údaje ani identitu platiacej osoby; dostáva len potvrdenie transakcie. Dar sám osebe žiadnu funkciu neodomyká (dary sa len započítavajú do licencie Pro, pozri Podporu); aplikácia je plne funkčná aj bez neho. Vrstva <strong>Pro</strong> (podpis balíkov kľúčom zariadenia, názov pracoviska na protokole) je viazaná na Apple ID prihlásené v App Store a overuje sa výlučne lokálne cez StoreKit; nič sa neposiela na naše servery. Kryptografický kľúč na podpis vzniká v zariadení (Secure Enclave, keď je dostupná) a nikdy ho neopúšťa; v balíku je len verejný kľúč a podpis.</p>
+    <p>Dobrovoľné <strong>počítadlo podpory</strong> na hlavnej obrazovke je len lokálne pripomenutie; nič neodosiela a dá sa stlmiť.</p>
     <h3>Pro pre majiteľov Fotograme3ka 3D (voliteľné)</h3>
-    <p>Kto má aplikáciu Fotograme3ka 3D pre Mac, má aPrehliadky Pro aj na iPhone a iPade. Fotograme3ka 3D si na to od App Store vypýta podpísaný doklad o kúpe aplikácie (systémová služba StoreKit) a uloží ho do <strong>vašej Kľúčenky iCloud</strong>, ak ju máte zapnutú. Odtiaľ ho prečítajú aPrehliadky na zariadeniach s tým istým účtom iCloud.</p>
+    <p>Kto má aplikáciu Fotograme3ka 3D pre Mac, má aPrehliadky Pro aj na iPhone a iPade. Fotograme3ka 3D si na to od App Store vypýta podpísaný doklad o kúpe aplikácie (systémová služba StoreKit) a uloží ho do <strong>vašej Kľúčenky iCloud</strong>, ak ju máte zapnutú. Odtiaľ ho prečítajú aPrehliadky na zariadeniach s tým istým účtom iCloud.</p>
     <ul>
-      <li>Cez Kľúčenku iCloud sa synchronizuje <strong>len tento licenčný doklad</strong>: údaje App Store o nákupe (identifikátor transakcie, verzie a dátumy). Žiadne meno, snímky, modely ani iné údaje prípadov.</li>
+      <li>Cez Kľúčenku iCloud sa synchronizuje <strong>len tento licenčný doklad</strong>: údaje App Store o nákupe (identifikátor transakcie, verzie a dátumy). Žiadne meno, snímky, modely ani iné údaje prípadov.</li>
       <li>Bez iCloudu sa doklad dá preniesť aj súborom (AirDrop, USB, Súbory).</li>
-      <li>aPrehliadky doklad overia priamo v zariadení, bez siete. <strong>Vývojár k dokladu nemá prístup</strong> a nič sa neposiela na naše servery.</li>
+      <li>aPrehliadky doklad overia priamo v zariadení, bez siete. <strong>Vývojár k dokladu nemá prístup</strong> a nič sa neposiela na naše servery.</li>
     </ul>
     <h3>Zodpovednosť za obsah</h3>
-    <p>Aplikácia je určená odborníkom. Za zákonnosť snímania, súhlasy a nakladanie s dokumentáciou zodpovedá používateľ v súlade s platnými predpismi (napr. GDPR, predpisy o zdravotnej dokumentácii a o trestnom konaní).</p>
+    <p>Aplikácia je určená odborníkom. Za zákonnosť snímania, súhlasy a nakladanie s dokumentáciou zodpovedá používateľ v súlade s platnými predpismi (napr. GDPR, predpisy o zdravotnej dokumentácii a o trestnom konaní).</p>
     <h3>Mazanie údajov</h3>
-    <p>Sken zmažete potiahnutím v zozname; odinštalovanie aplikácie odstráni všetky jej dáta zo zariadenia. Exporty v priečinku Súbory mažete vy.</p>
-    <h3>Zmeny a kontakt</h3>
+    <p>Sken zmažete potiahnutím v zozname; odinštalovanie aplikácie odstráni všetky jej dáta zo zariadenia. Exporty v priečinku Súbory mažete vy.</p>
+    <h3>Zmeny a kontakt</h3>
     <p>Zmeny týchto zásad zverejníme na tejto stránke. Kontakt: <a href="mailto:admin@forensika.eu">admin@forensika.eu</a>.</p>
   </div>
 </section>
@@ -193,7 +193,7 @@
     <p>If you own the Fotograme3ka 3D app for Mac, you also have aPrehliadky Pro on iPhone and iPad. For this, Fotograme3ka 3D requests a signed receipt for the app purchase from the App Store (the system StoreKit service) and stores it in <strong>your iCloud Keychain</strong> if you have it turned on. aPrehliadky reads it from there on devices with the same iCloud account.</p>
     <ul>
       <li>Only <strong>this licence receipt</strong> is synchronised through iCloud Keychain: App Store data about the purchase (transaction identifier, versions and dates). No name, frames, models or any other case data.</li>
-      <li>Without iCloud, the receipt can also be transferred as a file (AirDrop, USB, Files).</li>
+      <li>Without iCloud, the receipt can also be transferred as a file (AirDrop, USB, Files).</li>
       <li>aPrehliadky verifies the receipt on the device itself, without the network. <strong>The developer has no access to the receipt</strong> and nothing is sent to our servers.</li>
     </ul>
     <h3>Responsibility for content</h3>
@@ -208,7 +208,7 @@
 
 <footer>
   <div class="wrap foot">
-    <div><a href="https://forensika.eu"><b>Forens</b>ika</a>: veda na pomedzí medicíny, chémie, biológie a antropológie: skúma, zdieľa a spája poznatky pre rozvoj odboru.</div>
+    <div><a href="https://forensika.eu"><b>Forens</b>ika</a>: veda na pomedzí medicíny, chémie, biológie a antropológie: skúma, zdieľa a spája poznatky pre rozvoj odboru.</div>
     <div><span data-fz>©</span> 2026 MUDr. Ján Šikuta, PhD., súdny lekár · <a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank">ORCID</a> · <a href="mailto:admin@forensika.eu">admin@forensika.eu</a> · <a href="https://forensika.eu">forensika.eu</a></div>
   </div>
 </footer>
