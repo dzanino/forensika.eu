@@ -89,3 +89,18 @@ section.pribeh{padding:96px 0 88px}
 .rozhodnutie b{display:block;color:#fff;font-size:16px;margin-bottom:4px}
 @media (max-width:900px){.rozhodnutie{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.rozhodnutie{grid-template-columns:1fr}.hero-autor{font-size:14px!important}}
+
+/* video na úvode (27. 12. 2026), okno otvára video.js */
+.video-vstup{display:inline-flex;align-items:center;gap:16px;margin:0 auto 26px;padding:10px 24px 10px 10px;border:1px solid var(--line-2);border-radius:20px;background:rgba(255,255,255,.045);color:#fff!important;text-align:left;text-decoration:none;transition:.2s}
+.video-vstup:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.34)}
+.video-vstup .nahlad{position:relative;flex:0 0 auto;display:block}
+.video-vstup img{display:block;width:108px;height:72px;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.video-vstup .nahlad::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(6,11,20,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M13.5 10.5v13l10.5-6.5z' fill='%23fff'/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}
+.video-vstup b{display:block;font-size:16.5px;font-weight:600;line-height:1.3}
+.video-vstup i{display:block;margin-top:3px;font-style:normal;font-size:14px;color:var(--gold)}
+.video-okno{margin:auto;padding:0;border:0;background:none;max-width:none;max-height:none;overflow:visible;color:#fff}
+.video-okno::backdrop{background:rgba(3,6,12,.88)}
+.video-okno video{display:block;width:min(92vw,calc((100vh - 110px)*.5625));width:min(92vw,calc((100dvh - 110px)*.5625));aspect-ratio:9/16;border-radius:22px;background:#060b14;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 100px rgba(0,0,0,.7)}
+.video-okno button{position:absolute;right:0;top:-46px;width:40px;height:40px;border:1px solid var(--line-2);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.video-okno button:hover{background:rgba(255,255,255,.18)}
+@media (max-width:560px){.video-vstup{gap:13px;padding-right:18px}.video-vstup img{width:96px;height:64px}.video-vstup b{font-size:15.5px}.video-vstup i{font-size:13px}}
