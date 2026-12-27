@@ -1,12 +1,13 @@
 <!doctype html><html lang="sk"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://forensika.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:image" content="https://forensika.eu/img/og/congressa.png">
 <link rel="canonical" href="https://forensika.eu/pomoc/congressa/privacy.html"><title>Congressa - Ochrana súkromia / Privacy policy</title>
+<meta name="description" content="Ochrana súkromia aplikácie Congressa: čo ostáva v zariadení, čo ide na server, ako dlho sa údaje a zálohy uchovávajú. Privacy policy in English.">
 <link rel="icon" href="/pomoc/congressa/assets/icon-256.png">
 <style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:760px;margin:0 auto;padding:30px 20px;line-height:1.6;color:#0f172a}h1{font-size:28px}h2{font-size:20px;margin-top:28px}a{color:#0B0E9D}.muted{color:#64748b}</style>
 <link rel="stylesheet" href="/pomoc/congressa/glam.css?v=20261104b"></head><body>
 <p><a href="/congressa/">← Congressa</a></p>
 <h1>Ochrana súkromia</h1>
-<p class="muted">Platí od 19. 10. 2026 · English version below</p>
+<p class="muted">Platí od 19. 10. 2026, doplnené 27. 12. 2026 (zálohy servera) · English version below</p>
 <h2>Čo aplikácia ukladá</h2>
 <p>Program konferencie, váš plán, prihlášky, nastavenia a meno, ktoré si zadáte, sú uložené <b>v zariadení</b>. Aplikácia funguje offline a nevyžaduje účet.</p>
 <h2>Čo sa posiela mimo zariadenia</h2>
@@ -25,13 +26,27 @@
 <p>Ján Šikuta · <a href="mailto:congressa@forensika.eu">congressa@forensika.eu</a></p>
 <h2>Kto prevádzkuje server Congressa</h2>
 <p>Server Congressa (congressa.tail74360e.ts.net), na ktorom bežia zdieľané programy, hlasovanie z publika a hostované konferencie, prevádzkuje Ján Šikuta na Slovensku. Pri hostovanej konferencii spracúva údaje účastníkov ako sprostredkovateľ pre organizátora konferencie na základe zmluvy o spracúvaní osobných údajov; organizátor je prevádzkovateľom týchto údajov. Ďalší príjemcovia: Tailscale (šifrovaný prenos cez Tailscale Funnel), Apple (push notifikácie cez APNs a záložná kópia zálohy servera na iCloud Drive) a Anthropic (api.anthropic.com), ale len vtedy, keď AI rozpoznanie sami spustíte. Hlasovanie je bez mena a účtu (pseudonymné: náhodný identifikátor prehliadača, ktorý vidí moderátor skrátený na štyri znaky); nepovinné meno pri otázke sa zobrazí všetkým v sále. Zdieľaný program môže obsahovať kontakty rečníkov (e-mail, telefón), ak boli v programe, ktorý ste zdieľali. Záznam o príspevkoch (tip jar) sa synchronizuje medzi vašimi zariadeniami cez iCloud, k nám sa nedostane. Adresy IP sa na serveri neukladajú, krátkodobo sa držia len v pamäti na ochranu pred zneužitím.</p>
+<h2 id="zalohy">Zálohy servera Congressa</h2>
+<p>Server si zálohuje celú databázu, aby sa program a prihlášky dali po poruche obnoviť. Keď sa údaj na serveri zmaže (napríklad hlasovanie po 30 dňoch, zdieľaný program alebo údaje na vašu žiadosť), z bežnej prevádzky zmizne hneď. V starších zálohách ostane, kým sa nezmažú aj tie:</p>
+<ul>
+<li><b>Denné zálohy:</b> uchováva sa posledných 60, teda približne dva mesiace. Popri nich existuje jedna priebežná záloha, ktorá sa každých 6 hodín prepíše novou. Kópia týchto záloh je na iCloud Drive prevádzkovateľa (Apple).</li>
+<li><b>Záloha pred vymazaním</b> údajov účastníkov alebo celého organizátora: server ju zmaže po 90 dňoch.</li>
+</ul>
+<p>Zálohy slúžia len na obnovu po poruche alebo po omylom vykonanom vymazaní.</p>
 <hr>
 <h1>Privacy policy</h1>
-<p class="muted">Effective 19 October 2026</p>
+<p class="muted">Effective 19 October 2026, amended 27 December 2026 (server backups)</p>
 <p>The programme, your plan, registrations, settings and the name you enter are stored <b>on your device</b>. The app works offline and needs no account.</p>
 <p><b>Sent outside the device only when you opt in:</b> to the organiser's server (random device ID, push token, notification preferences, favourites, registrations, app language, your name, SHA-256 of your access code); to the conference website you enter (pages and PDFs are downloaded like a browser does); audience voting pages (/h/…) store your vote, rating, comment or question with a random browser ID only - no name (optional for questions), e-mail or IP - and delete everything 30 days after the last change (a voting assigned to a conference not before 30 days after the conference ends). Audience questions are moderated by the organiser; a report or a block is stored only as a record about the random browser ID and is deleted with the voting (rules: <a href="/pomoc/congressa/pravidla.html">pravidla.html</a>); if you create a programme link (2.8+), the programme only - days, times, items, venues, speakers; never your plan, name, registrations or device ID - to the Congressa server, until 30 days after the conference or until you cancel it; to the AI recognition endpoint you choose (api.anthropic.com with your own key, or the Congressa cloud / organiser server) - only the programme text, never your personal data.</p>
 <p>No analytics, no ads, no tracking, no data sales. Your own Claude API key is stored only in the device Keychain; since version 2.6.1 the Mac app keeps the server password or organiser token there too. Delete on-device data by uninstalling the app. Delete your data on an organiser's server yourself: <i>Settings → Disconnect from the server (delete my data)</i> removes your device, push token and registrations (server 1.1.0+). The attendee list (names, e-mails, codes) is controlled by the conference organiser, who purges it after the conference; push logs are deleted automatically after 180 days. Contact: <a href="mailto:congressa@forensika.eu">congressa@forensika.eu</a> · Operator: Ján Šikuta.</p>
 <h2>Who runs the Congressa server</h2>
 <p>The Congressa server (congressa.tail74360e.ts.net), which hosts shared programmes, audience voting and hosted conferences, is operated by Ján Šikuta in Slovakia. For a hosted conference he processes attendee data as a processor for the conference organiser under a data processing agreement; the organiser is the controller. Further recipients: Tailscale (encrypted transport via Tailscale Funnel), Apple (push notifications via APNs and an off-site copy of the server backup on iCloud Drive) and Anthropic (api.anthropic.com), the latter only when you start AI recognition yourself. Voting needs no name or account and is pseudonymous: a random browser identifier, shown to the moderator shortened to four characters; an optional name on a question is visible to everyone in the room. A shared programme may contain speakers' contact details (e-mail, phone) if they were in the programme you shared. The record of your tips is synchronised between your devices through iCloud and never reaches us. IP addresses are not stored on the server; they are kept briefly in memory only for abuse protection.</p>
+<h2 id="backups">Backups of the Congressa server</h2>
+<p>The server backs up its whole database so that the programme and registrations can be restored after a failure. When data is deleted on the server (for example a voting after 30 days, a shared programme, or your data at your request), it disappears from normal operation at once. It remains in older backups until those are deleted too:</p>
+<ul>
+<li><b>Daily backups:</b> the last 60 are kept, which is about two months. Alongside them there is one rolling backup, overwritten every 6 hours. A copy of these backups is stored on the operator's iCloud Drive (Apple).</li>
+<li><b>The backup made before deletion</b> of attendee data or of a whole organiser: the server deletes it after 90 days.</li>
+</ul>
+<p>Backups are used only to restore the service after a failure or an accidental deletion.</p>
 <script src="/site.js" defer></script>
 </body></html>

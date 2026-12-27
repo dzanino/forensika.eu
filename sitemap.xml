@@ -405,7 +405,7 @@
   </url>
   <url>
     <loc>https://forensika.eu/pomoc/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/pomoc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/help/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/hilfe/"/>
@@ -413,7 +413,7 @@
   </url>
   <url>
     <loc>https://forensika.eu/en/help/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/pomoc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/help/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/hilfe/"/>
@@ -421,11 +421,25 @@
   </url>
   <url>
     <loc>https://forensika.eu/de/hilfe/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/pomoc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/help/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/hilfe/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/help/"/>
+  </url>
+  <url>
+    <loc>https://forensika.eu/pracoviska/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/pracoviska/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/institutions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/institutions/"/>
+  </url>
+  <url>
+    <loc>https://forensika.eu/en/institutions/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/pracoviska/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/institutions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/institutions/"/>
   </url>
   <url>
     <loc>https://forensika.eu/pomoc/4n6/privacy.html</loc>

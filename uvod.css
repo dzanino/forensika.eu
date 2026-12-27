@@ -39,3 +39,39 @@ section.otazky{padding:80px 0 40px!important;border-top:1px solid var(--line)}
 @media (max-width:760px){section.field,section.apps{padding:64px 0 36px!important}section.otazky{padding:56px 0 30px!important}}
 .card.wide .shot{width:104px}
 @media (max-width:560px){.card.wide .shot{width:96px}}
+
+/* Cesta jedného prípadu (27. 12. 2026) */
+section.pribeh{padding:96px 0 88px}
+.pribeh .sec-head{max-width:720px}
+.cesta{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0 24px;position:relative}
+.cesta::before{content:"";position:absolute;left:48px;right:calc(20% - 24px);top:24px;height:1px;background:linear-gradient(90deg,rgba(95,224,207,.7),rgba(111,184,240,.6),rgba(156,147,245,.6),rgba(214,168,238,.7))}
+.cesta li{position:relative;display:block}
+.cesta .uzol{position:relative;display:grid;place-items:center;width:48px;height:48px;margin-bottom:20px;border-radius:26%;background:var(--bg);box-shadow:0 0 0 8px var(--bg)}
+.cesta .uzol img{width:48px;height:48px;border-radius:26%;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.cesta .uzol.pero{border:1px solid var(--line-2);background:var(--bg-3)}
+.cesta .uzol svg{fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cesta .kde{display:block;color:var(--gold);font-size:13px;font-weight:500;letter-spacing:.04em;margin-bottom:6px}
+.cesta h3{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.2;margin-bottom:10px;overflow-wrap:break-word}
+.cesta p{font-size:14.5px;line-height:1.55}
+.cesta .kam{margin-top:10px;font-weight:600}
+.pribeh .pozn{max-width:760px;margin:44px auto 0;text-align:center;font-size:14px;line-height:1.6}
+@media (max-width:960px){
+  section.pribeh{padding:60px 0 44px}
+  .cesta{grid-template-columns:1fr;max-width:620px;margin:0 auto}
+  .cesta::before{left:24px;right:auto;top:24px;bottom:120px;width:1px;height:auto;background:linear-gradient(180deg,rgba(95,224,207,.7),rgba(111,184,240,.6),rgba(156,147,245,.6),rgba(214,168,238,.7))}
+  .cesta li{display:grid;grid-template-columns:48px 1fr;gap:20px;padding-bottom:30px}
+  .cesta li:last-child{padding-bottom:0}
+  .cesta .uzol{margin:0}
+  .pribeh .pozn{text-align:left;margin-top:34px;max-width:620px}
+}
+
+/* O autorovi s fotografiou (27. 12. 2026) */
+.autor{display:grid;grid-template-columns:232px 1fr;gap:44px;align-items:center;max-width:900px;margin:0 auto}
+.autor img{width:232px;height:232px;border-radius:50%;display:block;box-shadow:0 0 0 1px var(--line-2),0 0 0 9px rgba(255,255,255,.035),0 30px 70px rgba(0,0,0,.5)}
+.autor .tag{color:var(--gold);font-size:12px;letter-spacing:.32em;font-weight:600;text-transform:uppercase}
+.autor h2{font-size:clamp(28px,3.6vw,38px);line-height:1.12;margin:10px 0 4px}
+.autor p{margin-top:12px;line-height:1.6;max-width:62ch}
+.autor p.rola{margin-top:0;color:var(--ink-2)!important;font-size:17px}
+.autor p.pub{font-size:14px}
+.autor .kam a{font-weight:600;margin-right:22px;white-space:nowrap}
+@media (max-width:760px){.autor{grid-template-columns:1fr;gap:26px}.autor img{width:168px;height:168px}}
