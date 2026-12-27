@@ -1,5 +1,5 @@
 // Video na úvode: po kliknutí sa otvorí okno a prehrá sa so zvukom. Dovtedy sa nič nesťahuje.
-// Anglická úvodná má do 10. 1. 2027 novoročnú verziu, potom sa sama vráti bežná.
+// Úvodné stránky majú do 10. 1. 2027 novoročnú verziu, potom sa sama vráti bežná.
 (function () {
   var b = document.querySelector('.video-vstup');
   if (!b) return;
@@ -18,7 +18,8 @@
     d.setAttribute('aria-label', b.querySelector('b').textContent);
     v.controls = true;
     v.setAttribute('playsinline', '');
-    v.poster = b.getAttribute('data-obal');
+    if (pf && sviatky) v.style.background = '#000'; // novoročná verzia nabieha z čiernej, náhľad by pred ňou blikol
+    else v.poster = b.getAttribute('data-obal');
     v.src = b.href;
     x.type = 'button';
     x.textContent = '×';
