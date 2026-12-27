@@ -4,228 +4,1241 @@
 <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://forensika.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://forensika.eu/img/og/forensika.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Forensika: aplikace pro soudní lékařství">
 <title>Forensika: aplikace pro soudní lékařství a znalce</title>
 <meta name="description" content="Aplikace pro soudní lékaře, patology a znalce: odhad doby smrti, alkohol, barva podlitiny, 3D dokumentace a histologie. Offline, s citací metod.">
+<meta property="og:title" content="Forensika: aplikace pro soudní lékařství a znalce">
+<meta property="og:description" content="Aplikace a nástroje pro forenzní praxi: 4n6 Tools Pro a Lite, Colorime3ka, littlEye AI, aPrehliadky a Congressa.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://forensika.eu/cs/">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:site_name" content="Forensika">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://forensika.eu/img/og/forensika.png">
 <link rel="canonical" href="https://forensika.eu/cs/">
+<link rel="me" href="https://orcid.org/0000-0002-4690-0317">
 <link rel="alternate" hreflang="sk" href="https://forensika.eu/">
 <link rel="alternate" hreflang="cs" href="https://forensika.eu/cs/">
 <link rel="alternate" hreflang="en" href="https://forensika.eu/en/">
 <link rel="alternate" hreflang="de" href="https://forensika.eu/de/">
 <link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Forensika: aplikace pro soudní lékařství a znalce">
-<meta property="og:description" content="Aplikace pro soudní lékaře, patology a znalce: odhad doby smrti, alkohol, barva podlitiny, 3D dokumentace a histologie. Offline, s citací metod.">
-<meta property="og:url" content="https://forensika.eu/cs/">
-<meta property="og:image" content="https://forensika.eu/img/og/forensika.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="cs_CZ">
-<meta property="og:site_name" content="Forensika">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://forensika.eu/img/og/forensika.png">
+
 <style>
-  :root{--ink:#274863;--ink-2:#22415C;--ink-3:#132A3D;--muted:#6b7f93;--paper:#f5f8fc;--paper-2:#eaf1f8;--card:#ffffff;--line:#e2eaf2;--teal:#4FCBBB;--blue:#66B0E8;--violet:#8E86EC;--lila:#C79BE2;}
+  :root{
+    --ink:#274863; --ink-2:#22415C; --ink-3:#132A3D;
+    --muted:#6b7f93;
+    --paper:#f5f8fc; --paper-2:#eaf1f8;
+    --card:#ffffff; --line:#e2eaf2;
+    --teal:#4FCBBB; --blue:#66B0E8; --violet:#8E86EC; --lila:#C79BE2;
+  }
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;}
-  body{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.6;}
+  body{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
   a{color:inherit;text-decoration:none;}
-  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
-  header{position:sticky;top:0;z-index:50;background:rgba(245,248,252,.88);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--line);}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(245,248,252,.82);
+    backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
   .nav{display:flex;align-items:center;justify-content:space-between;height:66px;}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:.3px;}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:20px;letter-spacing:.3px;}
+  .brand .mark{width:38px;height:38px;border-radius:22%;display:block;}
   .brand b{font-weight:600;color:var(--ink);}
   .brand .accent{background:linear-gradient(90deg,var(--teal),var(--blue) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .navwrap{display:flex;gap:10px;align-items:center;}
   .nav a.cta{font-size:14px;font-weight:600;color:var(--ink);border:1px solid var(--line);padding:9px 16px;border-radius:999px;background:#fff;transition:.2s;}
   .nav a.cta:hover{border-color:var(--blue);color:var(--blue);}
-  .crumbs{font-size:13px;color:var(--muted);padding:14px 0 0;}
-  .crumbs a{color:var(--blue);}
-  .hero{padding:26px 0 30px;}
-  .kicker{font-size:12px;letter-spacing:2.5px;font-weight:700;color:var(--blue);text-transform:uppercase;margin-bottom:10px;}
-  h1{font-size:clamp(28px,4.6vw,42px);font-weight:700;line-height:1.15;margin-bottom:16px;color:var(--ink);}
-  h1 .accent{background:linear-gradient(90deg,var(--teal),var(--blue) 55%,var(--lila));-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .lede{font-size:18px;color:var(--muted);max-width:66ch;margin-bottom:22px;}
-  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
-  .btn-primary{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--teal),var(--blue));padding:13px 24px;border-radius:999px;box-shadow:0 10px 26px rgba(79,203,187,.32);}
-  .btn-ghost{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:#fff;padding:12px 22px;border-radius:999px;}
-  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
-  .pill{font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line);padding:6px 12px;border-radius:999px;}
-  section{padding:38px 0;}
-  section.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-  h2{font-size:clamp(23px,3.4vw,30px);font-weight:700;color:var(--ink);margin-bottom:16px;}
-  h3{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px;}
-  p{color:var(--muted);font-size:15.5px;margin-bottom:14px;max-width:74ch;}
-  ul.check{list-style:none;margin:14px 0;}
-  ul.check li{position:relative;padding-left:26px;margin-bottom:10px;color:var(--muted);font-size:15.5px;}
-  ul.check li::before{content:"✓";position:absolute;left:0;top:0;color:var(--teal);font-weight:700;}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:8px;}
-  .d{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;}
-  .d h3{margin-bottom:7px;}
-  .d p{margin:0;font-size:14.5px;}
-  .steps{counter-reset:s;margin-top:8px;}
-  .step{display:flex;gap:16px;margin-bottom:18px;}
-  .step .n{counter-increment:s;flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;}
-  .step .n::before{content:counter(s);}
-  table.specs{width:100%;border-collapse:collapse;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
-  table.specs td{padding:10px 14px;font-size:14.5px;border-bottom:1px solid var(--line);color:var(--ink);}
-  table.specs td:first-child{color:var(--muted);width:42%;}
-  table.specs tr:last-child td{border-bottom:none;}
-  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;}
-  details summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:15.5px;}
-  details p{margin:10px 0 0;}
-  .note{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:14px;color:var(--ink-2);}
-  footer{margin-top:20px;padding:34px 0 40px;background:#fff;border-top:1px solid var(--line);text-align:center;}
-  footer .site{font-size:15px;font-weight:700;}
-  footer .copy{margin-top:8px;font-size:13.5px;color:var(--muted);}
-  footer .copy a{color:var(--blue);font-weight:600;}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;color:#fff;text-align:center;
+    background:
+      radial-gradient(900px 500px at 50% -20%, rgba(102,176,232,.35), transparent 60%),
+      linear-gradient(160deg,#2A4E70,#132A3D);
+    padding:76px 0 92px;}
+  .hero .logo{width:118px;height:118px;border-radius:26%;margin:0 auto 26px;display:block;
+    box-shadow:0 22px 50px rgba(8,20,32,.45);}
+  .hero h1{font-size:clamp(38px,7vw,66px);font-weight:700;letter-spacing:.5px;line-height:1.02;margin-bottom:14px;}
+  .hero h1 .accent{background:linear-gradient(90deg,var(--teal),var(--blue) 55%,var(--lila));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .kicker{font-size:13px;letter-spacing:4px;font-weight:600;color:#9fc4e6;text-transform:uppercase;margin-bottom:22px;}
+  .hero p.lede{font-size:clamp(17px,2.6vw,21px);color:#dbe8f4;max-width:40ch;margin:0 auto 30px;font-weight:400;}
+  .hero .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .btn-primary{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;color:#12324a;
+    background:linear-gradient(90deg,var(--teal),var(--blue));padding:13px 26px;border-radius:999px;transition:.2s;box-shadow:0 10px 26px rgba(79,203,187,.32);}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(79,203,187,.42);}
+  .btn-ghost{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;color:#eaf3fb;border:1px solid rgba(255,255,255,.3);padding:13px 24px;border-radius:999px;transition:.2s;}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.55);}
+  .wave{height:34px;background:linear-gradient(90deg,var(--teal),var(--blue),var(--violet),var(--lila));}
+
+  /* Sections */
+  section.apps{padding:74px 0 40px;}
+  .sec-head{text-align:center;max-width:620px;margin:0 auto 48px;}
+  .sec-head .tag{font-size:12px;letter-spacing:3px;font-weight:700;color:var(--blue);text-transform:uppercase;}
+  .sec-head h2{font-size:clamp(28px,4.4vw,40px);font-weight:700;color:var(--ink);margin:10px 0 12px;}
+  .sec-head p{color:#5c7186;font-size:16px;}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:24px;}
+  @media(min-width:820px){.grid{grid-template-columns:1fr 1fr;}}
+
+  /* Odbor / disciplíny */
+  section.field{padding:66px 0 10px;}
+  .intro{max-width:760px;margin:0 auto 40px;text-align:center;}
+  .intro p{color:#4d647a;font-size:clamp(16px,2.3vw,18.5px);line-height:1.65;}
+  .intro p + p{margin-top:14px;}
+  .disc{display:grid;grid-template-columns:1fr;gap:16px;}
+  @media(min-width:640px){.disc{grid-template-columns:1fr 1fr;}}
+  @media(min-width:980px){.disc{grid-template-columns:repeat(3,1fr);}}
+  .d{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:.2s;}
+  .d:hover{border-color:#bcd3e9;box-shadow:0 14px 30px rgba(19,42,61,.08);transform:translateY(-2px);}
+  .d .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:13px;
+    background:linear-gradient(150deg,#eaf4fb,#e6f7f4);}
+  .d .ico svg{width:21px;height:21px;fill:none;stroke:#3f7fae;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .d h3{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:7px;}
+  .d p{color:#5d7186;font-size:14.5px;line-height:1.55;}
+  .closing{margin-top:26px;text-align:center;color:#4d647a;font-size:16px;max-width:66ch;
+    margin-left:auto;margin-right:auto;}
+  .closing b{color:var(--ink);}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;
+    display:flex;flex-direction:column;transition:.22s;box-shadow:0 1px 2px rgba(19,42,61,.03);}
+  .card:hover{transform:translateY(-3px);box-shadow:0 22px 44px rgba(19,42,61,.10);border-color:#cddcec;}
+  .card.wide{grid-column:1/-1;}
+  .card .top{display:flex;align-items:center;gap:16px;margin-bottom:16px;}
+  .card .icon{width:60px;height:60px;border-radius:26%;flex:0 0 auto;display:grid;place-items:center;font-size:30px;
+    box-shadow:0 8px 20px rgba(19,42,61,.18);}
+  .card .icon img{width:100%;height:100%;border-radius:inherit;display:block;box-shadow:0 6px 16px rgba(19,42,61,.18);}
+  .card h3{font-size:22px;font-weight:700;color:var(--ink);}
+  .card .sub{font-size:13px;color:var(--blue);font-weight:600;letter-spacing:.3px;margin-top:2px;}
+  .card p.desc{color:#556b80;font-size:15px;line-height:1.6;margin-bottom:20px;}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+  .pill{font-size:12px;font-weight:600;color:#3d5a74;background:var(--paper-2);border:1px solid var(--line);padding:5px 11px;border-radius:999px;}
+
+  .tier{border-top:1px solid var(--line);padding-top:16px;margin-top:auto;}
+  .tier + .tier{margin-top:16px;}
+  .tier-name{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);font-size:15px;margin-bottom:10px;}
+  .price{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;}
+  .price.free{color:#1c7a5e;background:#d8f3ea;}
+  .price.paid{color:#3a5a86;background:#e2ecf9;}
+
+  .stores{display:flex;flex-wrap:wrap;gap:10px;}
+  .store{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:13px;
+    background:var(--ink-3);color:#fff;transition:.2s;}
+  .store:hover{transform:translateY(-1px);background:#0d2032;}
+  .store svg{width:20px;height:20px;flex:0 0 auto;}
+  .store .lbl{display:flex;flex-direction:column;line-height:1.05;}
+  .store .lbl small{font-size:9px;opacity:.8;letter-spacing:.3px;}
+  .store .lbl span{font-size:14px;font-weight:600;}
+  .store.web{background:linear-gradient(90deg,var(--teal),var(--blue));color:#0f2f47;}
+  .store.web:hover{background:linear-gradient(90deg,#43c2b1,#5aa6e2);}
+
+  /* Mission strip */
+  .mission{padding:20px 0 78px;}
+  .mission .box{background:linear-gradient(160deg,#2A4E70,#1a374f);border-radius:24px;padding:48px 40px;text-align:center;color:#fff;}
+  .mission .box h2{font-size:clamp(24px,3.6vw,32px);font-weight:700;margin-bottom:12px;}
+  .mission .box p{color:#cfe0ef;max-width:56ch;margin:0 auto;font-size:16px;}
+  .mission .box .words{margin-top:20px;font-size:13px;letter-spacing:4px;font-weight:600;color:#8fd6cc;text-transform:uppercase;}
+
+  footer{border-top:1px solid var(--line);padding:38px 0;background:#fff;}
+  .foot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;color:#6b7f93;font-size:14px;}
+  .foot a{font-weight:600;color:var(--ink);}
+  .foot a:hover{color:var(--blue);}
+  .nav a.cta.lang{padding:9px 14px;}
+  .nav .navwrap{display:flex;align-items:center;gap:10px;}
+
+  /* ---------- Mobil ---------- */
+  @media (max-width:760px){
+    .wrap{padding:0 18px;}
+    .nav{height:58px;gap:10px;}
+    .brand{font-size:17px;gap:9px;}
+    .brand .mark{width:32px;height:32px;}
+    .nav a.cta{font-size:13px;padding:7px 12px;}
+    .nav a.cta.lang{padding:7px 11px;}
+    .hero{padding:52px 0 62px;}
+    .hero .logo{width:92px;height:92px;margin-bottom:20px;}
+    .kicker{font-size:11px;letter-spacing:2.6px;margin-bottom:16px;}
+    .hero .btns{gap:10px;}
+    .btn-primary,.btn-ghost{padding:12px 20px;font-size:14.5px;}
+    section.field{padding:48px 0 6px;}
+    section.apps{padding:48px 0 28px;}
+    .sec-head{margin-bottom:30px;}
+    .intro{margin-bottom:28px;}
+    .card{padding:22px;border-radius:18px;}
+    .d{padding:18px;}
+    .mission{padding:14px 0 54px;}
+    .mission .box{padding:34px 22px;border-radius:20px;}
+    .mission .box .words{letter-spacing:2.6px;font-size:12px;}
+    .store{padding:9px 13px;}
+    .store .lbl span{font-size:13px;}
+    .foot{flex-direction:column;text-align:center;gap:10px;}
+    footer{padding:30px 0;}
+  }
+  /* Na úzkych displejoch necháme v hlavičke len jazyk - sekcie sú dosiahnuteľné rolovaním */
+  /* Odkazy na aplikácie sa pri užšom okne nezmestia - ostávajú v sekcii Aplikácie */
+  @media (max-width:1240px){
+    .nav .navapp{display:none;}
+  }
+  @media (max-width:560px){
+    .nav .navlink{display:none;}
+  }
+  /* Dlhé odkazy nesmú pretiecť mimo obrazovku */
+  a,p,li,div{overflow-wrap:anywhere;}
 </style>
-<style>article h1,article h2{hyphens:manual;-webkit-hyphens:manual} article .body h2{margin-top:30px} article .body p{max-width:72ch} .meta{color:var(--muted);font-size:14px;margin:6px 0 18px} ol.refs li{font-size:14px;color:var(--muted);margin-bottom:8px;overflow-wrap:anywhere}</style>
 <link rel="stylesheet" href="/glam.css">
+<link rel="stylesheet" href="/uvod.css?v=20261227c">
+<link rel="stylesheet" href="/bundle.css?v=20261018">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://forensika.eu/#autor",
+   "name": "Ján Šikuta",
+   "honorificPrefix": "MUDr.",
+   "honorificSuffix": "PhD",
+   "jobTitle": "soudní lékař",
+   "description": "Soudní lékař, autor aplikací 4n6 Tools, Colorime3ka, aPrehliadky, Fotograme3ka 3D, littlEye AI a Congressa.",
+   "email": "mailto:admin@forensika.eu",
+   "url": "https://forensika.eu/cs/",
+   "image": "https://forensika.eu/img/autor/jan-sikuta.jpg",
+   "worksFor": {
+    "@id": "https://forensika.eu/#forensika"
+   },
+   "sameAs": [
+    "https://orcid.org/0000-0002-4690-0317",
+    "https://github.com/dzanino/forensika.eu",
+    "https://www.scopus.com/authid/detail.uri?authorId=47361630800"
+   ],
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "ORCID",
+    "value": "0000-0002-4690-0317"
+   },
+   "affiliation": [
     {
-      "@type": "WebPage",
-      "@id": "https://forensika.eu/cs/#stranka",
-      "name": "Forensika: aplikace pro soudní lékařství a znalce",
-      "url": "https://forensika.eu/cs/",
-      "inLanguage": "cs",
-      "description": "Aplikace pro soudní lékaře, patology a znalce: odhad doby smrti, alkohol, barva podlitiny, 3D dokumentace a histologie. Offline, s citací metod.",
-      "isPartOf": {
-        "@id": "https://forensika.eu/#web"
-      },
-      "about": {
-        "@id": "https://forensika.eu/#forensika"
-      },
-      "author": {
-        "@id": "https://forensika.eu/#autor"
-      },
-      "dateModified": "2026-12-27"
+     "@type": "Organization",
+     "name": "Comenius University Bratislava, Faculty of Medicine, Institute of Forensic Medicine",
+     "alternateName": "Univerzita Komenského v Bratislave, Lekárska fakulta, Ústav súdneho lekárstva",
+     "url": "https://www.fmed.uniba.sk/"
+    }
+   ],
+   "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Comenius University Bratislava",
+    "alternateName": "Univerzita Komenského v Bratislave",
+    "url": "https://uniba.sk/"
+   },
+   "memberOf": {
+    "@type": "Organization",
+    "name": "Slovak Society of Forensic Medicine",
+    "alternateName": "Slovenská súdnolekárska spoločnosť",
+    "url": "https://www.sudnelekarstvo.sk/"
+   },
+   "knowsAbout": [
+    "odhad doby smrti (PMI)",
+    "Henssgeho nomogram",
+    "draslík ve sklivci",
+    "Widmarkův vzorec",
+    "CIELAB a ΔE (CIEDE2000)",
+    "forenzní fotogrammetrie s LiDARem",
+    "histologie (HE preparáty)",
+    "identifikace obětí katastrof (DVI)"
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://forensika.eu/#forensika",
+   "name": "Forensika",
+   "url": "https://forensika.eu/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://forensika.eu/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "image": "https://forensika.eu/img/og/forensika.png",
+   "description": "Nezávislý projekt soudního lékaře MUDr. Jána Šikuty, PhD.: aplikace pro soudní lékařství, toxikologii, forenzní fotogrammetrii, histologii a odborné konference. Bez reklam, bez cloudu a bez sběru dat.",
+   "email": "admin@forensika.eu",
+   "founder": {
+    "@id": "https://forensika.eu/#autor"
+   },
+   "sameAs": [
+    "https://dzanino.github.io/aPrehliadky/",
+    "https://dzanino.github.io/littlEyeAI/",
+    "https://dzanino.github.io/colorime3ka/",
+    "https://dzanino.github.io/4n6/",
+    "https://dzanino.github.io/Congressa/"
+   ],
+   "knowsAbout": [
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-henssge",
+     "name": "Henssgeho nomogram",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
     },
     {
-      "@type": "FAQPage",
-      "inLanguage": "cs",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Které aplikace jsou v češtině?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "4n6 Tools a Congressa. Colorime3ka, aPrehliadky, Fotograme3ka 3D a littlEye AI jsou ve slovenštině a angličtině, Colorime3ka také v němčině."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Odesílají aplikace data z případů?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Ne. Výpočty i analýza běží přímo v zařízení, bez účtu a bez analytiky. Data opustí zařízení, jen když je sami exportujete nebo sdílíte. Congressa s případy nepracuje."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Jsou to zdravotnické prostředky?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Ne. Jsou to podpůrné nástroje pro kvalifikované odborníky. Neurčují diagnózu a za závěr vždy odpovídá znalec."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Je potřeba předplatné?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Ne. Placené aplikace jsou jednorázový nákup a aktualizace jsou v ceně."
-          }
-        }
-      ]
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-pmi",
+     "name": "odhad doby smrti (PMI)",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-widmark",
+     "name": "Widmarkův vzorec",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-vitreous",
+     "name": "draslík ve sklivci",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-cielab",
+     "name": "CIELAB a ΔE (CIEDE2000)",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-photogrammetry",
+     "name": "forenzní fotogrammetrie s LiDARem",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-sha256",
+     "name": "integrita důkazů (SHA-256)",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-coreml",
+     "name": "strojové učení v zařízení (Core ML)",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-histology",
+     "name": "histologie (HE preparáty)",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-dvi",
+     "name": "identifikace obětí katastrof (DVI)",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
     }
-  ]
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://forensika.eu/#web",
+   "name": "Forensika",
+   "url": "https://forensika.eu/",
+   "inLanguage": [
+    "sk",
+    "cs",
+    "en",
+    "de"
+   ],
+   "description": "Forensika: forenzní vědy, soudní lékařství a toxikologie. Aplikace pro forenzní praxi, které běží v zařízení a u každé metody uvádějí zdroj.",
+   "publisher": {
+    "@id": "https://forensika.eu/#forensika"
+   },
+   "author": {
+    "@id": "https://forensika.eu/#autor"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://forensika.eu/cs/#stranka",
+   "url": "https://forensika.eu/cs/",
+   "inLanguage": "cs",
+   "isPartOf": {
+    "@id": "https://forensika.eu/#web"
+   },
+   "about": {
+    "@id": "https://forensika.eu/#forensika"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://forensika.eu/img/og/forensika.png",
+    "width": 1200,
+    "height": 630
+   },
+   "mainEntity": {
+    "@id": "https://forensika.eu/cs/#aplikacie"
+   }
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://forensika.eu/cs/#aplikacie",
+   "name": "Aplikace Forensika",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@id": "https://forensika.eu/#app-4n6pro"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@id": "https://forensika.eu/#app-4n6lite"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@id": "https://forensika.eu/#app-colorime3ka"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@id": "https://forensika.eu/#app-aprehliadky"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@id": "https://forensika.eu/#app-fotograme3ka"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@id": "https://forensika.eu/#app-littleye"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "item": {
+      "@id": "https://forensika.eu/#app-congressa"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://forensika.eu/#app-4n6pro",
+   "name": "4n6 Tools Pro",
+   "url": "https://forensika.eu/4n6/",
+   "applicationCategory": "MedicalApplication",
+   "operatingSystem": "iOS 17+, iPadOS 17+, Android",
+   "inLanguage": [
+    "sk",
+    "en",
+    "cs",
+    "de",
+    "it",
+    "fr",
+    "uk",
+    "pl",
+    "hu",
+    "zh-Hans",
+    "es",
+    "pt-BR"
+   ],
+   "description": "Odborné kalkulačky a referenční tabulky pro soudní lékařství: 27 nástrojů pro odhad doby smrti (Henssgeho nomogram s 95% intervalem), posmrtné změny, draslík ve sklivci, Traubův index, etanol (Widmark, zpětný propočet), toxikologické referenční hladiny 67 látek, DVI podle INTERPOL DVI Guide 2023, odontologii a forenzní antropologii. U každé metody citace, vše v zařízení, bez účtu. Aplikace je v češtině.",
+   "keywords": "odhad doby smrti, Henssgeho nomogram, PMI, posmrtná ztuhlost, posmrtné skvrny, draslík ve sklivci, Traubův index, Widmark, zpětný propočet alkoholu, toxikologické referenční hladiny, CO-Hb, DVI, INTERPOL, forenzní antropologie, odontologie, forenzní entomologie, soudní lékařství",
+   "offers": {
+    "@type": "Offer",
+    "price": "104.99",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock"
+   },
+   "isAccessibleForFree": false,
+   "author": {
+    "@id": "https://forensika.eu/#autor"
+   },
+   "publisher": {
+    "@id": "https://forensika.eu/#forensika"
+   },
+   "image": "https://forensika.eu/img/og/4n6.png",
+   "downloadUrl": "https://apps.apple.com/app/id6785259219",
+   "installUrl": "https://play.google.com/store/apps/details?id=sk.sikuta.forn4n6.pro",
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-pmi",
+     "name": "odhad doby smrti (PMI)",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-henssge",
+     "name": "Henssgeho nomogram",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-vitreous",
+     "name": "draslík ve sklivci",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-widmark",
+     "name": "Widmarkův vzorec",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-dvi",
+     "name": "identifikace obětí katastrof (DVI)",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    }
+   ],
+   "disambiguatingDescription": "Nástroje pro soudní lékařství a toxikologii, ne pro digitální forenziku ani extrakci dat z telefonů."
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://forensika.eu/#app-4n6lite",
+   "name": "4n6 Tools Lite",
+   "url": "https://forensika.eu/4n6/",
+   "applicationCategory": "MedicalApplication",
+   "operatingSystem": "iOS 17+, iPadOS 17+, Android",
+   "inLanguage": [
+    "sk",
+    "en",
+    "cs",
+    "de",
+    "it",
+    "fr",
+    "uk",
+    "pl",
+    "hu",
+    "zh-Hans",
+    "es",
+    "pt-BR"
+   ],
+   "description": "Bezplatná verze 4n6 Tools se sedmi plně funkčními nástroji (Henssgeho nomogram, draslík ve sklivci, Traubův index, BMI, tělesný povrch a hmotnost srdce, věk z obvodů aorty, převodník jednotek) a ukázkou ostatních nástrojů Pro. Aplikace je v češtině.",
+   "keywords": "odhad doby smrti zdarma, Henssgeho nomogram, draslík ve sklivci, soudní lékařství, kalkulačka",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock"
+   },
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://forensika.eu/#autor"
+   },
+   "publisher": {
+    "@id": "https://forensika.eu/#forensika"
+   },
+   "image": "https://forensika.eu/img/og/4n6.png",
+   "downloadUrl": "https://apps.apple.com/app/id6783425913",
+   "installUrl": "https://play.google.com/store/apps/details?id=com.sikuta.n6toolslite",
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-pmi",
+     "name": "odhad doby smrti (PMI)",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-henssge",
+     "name": "Henssgeho nomogram",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-vitreous",
+     "name": "draslík ve sklivci",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    }
+   ],
+   "disambiguatingDescription": "Nástroje pro soudní lékařství a toxikologii, ne pro digitální forenziku ani extrakci dat z telefonů."
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://forensika.eu/#app-colorime3ka",
+   "name": "Colorime3ka",
+   "url": "https://forensika.eu/colorime3ka/",
+   "applicationCategory": "MedicalApplication",
+   "operatingSystem": "iOS 17+, iPadOS 17+",
+   "inLanguage": [
+    "sk",
+    "en",
+    "de"
+   ],
+   "description": "Měří a pojmenovává barvu kožního nálezu z fotografie nebo živé kamery: robustní barva plochy v CIELAB, pojmenování podle ΔE (CIEDE2000), rozlišení chromoforu (melanin, hemoglobin, zaschlá krev), kalibrace šedou kartou a tabulkou s 24 políčky, měřítko v milimetrech i z LiDARu, atlas 68 nálezů. Stáří podlitiny záměrně neurčuje; procenta vyjadřují shodu znaků, ne diagnózu. Aplikace je slovensky, anglicky a německy.",
+   "keywords": "kolorimetrie kůže, CIELAB, ΔE CIEDE2000, chromofor, podlitina, oděrka, jizva, kalibrace šedou kartou, barevná tabulka, LiDAR měřítko, dokumentace poranění, dermatologie, soudní lékařství",
+   "offers": {
+    "@type": "Offer",
+    "price": "17.99",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock"
+   },
+   "isAccessibleForFree": false,
+   "author": {
+    "@id": "https://forensika.eu/#autor"
+   },
+   "publisher": {
+    "@id": "https://forensika.eu/#forensika"
+   },
+   "image": "https://forensika.eu/img/og/colorime3ka.png",
+   "downloadUrl": "https://apps.apple.com/app/id6793206733",
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-cielab",
+     "name": "CIELAB a ΔE (CIEDE2000)",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://forensika.eu/#app-aprehliadky",
+   "name": "aPrehliadky",
+   "url": "https://forensika.eu/aprehliadky/",
+   "applicationCategory": "MedicalApplication",
+   "operatingSystem": "iOS 18+, iPadOS 18+",
+   "inLanguage": [
+    "sk",
+    "en"
+   ],
+   "description": "3D dokumentace prohlídky těla, předmětů a místa na iPhonu a iPadu: klasická fotogrammetrie (RealityKit Object Capture) s LiDARem, měření vzdálenosti, dráhy po povrchu, plochy a objemu s nejistotou ± U (k = 2), ověření měřítka etalonem a kalibračním terčem, certifikát 3D dokumentace třídy A až D a balík .f3d se SHA-256 každého souboru. Bez cloudu a bez geometrie doplňované umělou inteligencí. Aplikace je slovensky a anglicky.",
+   "keywords": "forenzní fotogrammetrie, LiDAR, 3D skenování těla, ohledání místa činu, dokumentace poranění, nejistota měření, certifikát 3D dokumentace, SHA-256, integrita důkazů, RealityKit Object Capture",
+   "offers": [
+    {
+     "@type": "Offer",
+     "price": "0",
+     "priceCurrency": "EUR",
+     "availability": "https://schema.org/InStock"
+    },
+    {
+     "@type": "Offer",
+     "name": "aPrehliadky Pro (volitelná licence v aplikaci)",
+     "price": "149.99",
+     "priceCurrency": "EUR",
+     "availability": "https://schema.org/InStock"
+    }
+   ],
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://forensika.eu/#autor"
+   },
+   "publisher": {
+    "@id": "https://forensika.eu/#forensika"
+   },
+   "image": "https://forensika.eu/img/og/aprehliadky.png",
+   "downloadUrl": "https://apps.apple.com/app/id6808879666",
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-photogrammetry",
+     "name": "forenzní fotogrammetrie s LiDARem",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-sha256",
+     "name": "integrita důkazů (SHA-256)",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://forensika.eu/#app-fotograme3ka",
+   "name": "Fotograme3ka 3D",
+   "url": "https://forensika.eu/fotograme3ka/",
+   "applicationCategory": "MedicalApplication",
+   "operatingSystem": "macOS 15+ (Apple Silicon)",
+   "inLanguage": [
+    "sk",
+    "en"
+   ],
+   "description": "Profesionální nástroj pro Mac s Apple Silicon: přepočítá balík .f3d z aPrehliadek na podrobný 3D model (forenzní preset 300 tis. trojúhelníků, textura 8K), umožní nálezy a měření s nejistotou a vydá protokol PDF/A-2b, certifikát třídy A až D a podepsaný balík s řetězcem důkazů. Aplikace je slovensky a anglicky.",
+   "keywords": "forenzní fotogrammetrie Mac, 3D model, PDF/A, řetězec důkazů, SHA-256, podepsaný balík, Apple Silicon",
+   "offers": [
+    {
+     "@type": "Offer",
+     "price": "34.99",
+     "priceCurrency": "EUR",
+     "validThrough": "2026-12-31T23:59:59+01:00",
+     "priceValidUntil": "2026-12-31",
+     "availability": "https://schema.org/InStock"
+    },
+    {
+     "@type": "Offer",
+     "price": "299.99",
+     "priceCurrency": "EUR",
+     "validFrom": "2027-01-01T00:00:00+01:00",
+     "availability": "https://schema.org/InStock"
+    }
+   ],
+   "isAccessibleForFree": false,
+   "author": {
+    "@id": "https://forensika.eu/#autor"
+   },
+   "publisher": {
+    "@id": "https://forensika.eu/#forensika"
+   },
+   "image": "https://forensika.eu/img/og/fotograme3ka.png",
+   "downloadUrl": "https://apps.apple.com/app/id6809335678",
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-photogrammetry",
+     "name": "forenzní fotogrammetrie s LiDARem",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-sha256",
+     "name": "integrita důkazů (SHA-256)",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    }
+   ],
+   "isPartOf": {
+    "@id": "https://forensika.eu/#app-aprehliadky"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://forensika.eu/#app-littleye",
+   "name": "littlEye AI",
+   "url": "https://forensika.eu/littleye-ai/",
+   "applicationCategory": "MedicalApplication",
+   "operatingSystem": "iOS 17+, iPadOS 17+, macOS 14+",
+   "inLanguage": [
+    "sk",
+    "en"
+   ],
+   "description": "Histologie a umělá inteligence přímo v zařízení: trénink vlastního modelu Core ML na HE preparátech (27 orgánů a tkání), hodnocení od kolegů s auditní stopou, nezávislá testovací množina, matice záměn, senzitivita a preciznost pro každou třídu, šifrované modely .le3AI. Žádný snímek neopouští zařízení. Aplikace je slovensky a anglicky.",
+   "keywords": "histologie, patologie, HE preparát, Core ML, strojové učení v zařízení, matice záměn, auditní stopa, výuka histologie, digitální patologie, ochrana údajů",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock"
+   },
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://forensika.eu/#autor"
+   },
+   "publisher": {
+    "@id": "https://forensika.eu/#forensika"
+   },
+   "image": "https://forensika.eu/img/og/littleye-ai.png",
+   "downloadUrl": "https://apps.apple.com/app/id6799417580",
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-histology",
+     "name": "histologie (HE preparáty)",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://forensika.eu/#term-coreml",
+     "name": "strojové učení v zařízení (Core ML)",
+     "inDefinedTermSet": "https://forensika.eu/#odborne-pojmy"
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://forensika.eu/#app-congressa",
+   "name": "Congressa",
+   "url": "https://forensika.eu/congressa/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "iOS 17+, iPadOS 17+, macOS 14+, Android 9+",
+   "inLanguage": [
+    "sk",
+    "cs",
+    "en",
+    "de",
+    "fr",
+    "es",
+    "it",
+    "uk",
+    "pl",
+    "hu",
+    "zh-Hans",
+    "ja",
+    "ko"
+   ],
+   "description": "Program konference v telefonu i bez internetu: z QR kódu, webu konference nebo PDF, s připomínkami před přednáškami, vlastním plánem a sdílením mezi iPhonem a Androidem. Volitelný server organizátora pro oznámení a přihlášky. Aplikace je v češtině.",
+   "keywords": "program konference, kongres, offline, QR kód, připomínky přednášek, organizátor konference",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock"
+   },
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://forensika.eu/#autor"
+   },
+   "publisher": {
+    "@id": "https://forensika.eu/#forensika"
+   },
+   "image": "https://forensika.eu/img/og/congressa.png",
+   "downloadUrl": "https://apps.apple.com/app/id6809326421",
+   "installUrl": "https://play.google.com/store/apps/details?id=sk.sikuta.congressa",
+   "disambiguatingDescription": "Aplikace s programem odborných konferencí od autora Forensiky, nesouvisí s jinými projekty stejného jména."
+  }
+ ]
 }
 </script>
-<style>
-.obsah{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.obsah a{font-size:13.5px;font-weight:500;color:#d5e1ee!important;padding:8px 14px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.04)}.obsah a:hover{color:#fff!important;border-color:rgba(255,255,255,.32)}
-main section{scroll-margin-top:70px}
-table.tab{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.025);margin:4px 0 18px}
-table.tab th{text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:bottom}
-table.tab td{padding:13px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:14.5px;line-height:1.5;vertical-align:top}
-table.tab td:first-child{color:#fff;font-weight:600}table.tab td small{color:var(--muted);font-weight:400;font-size:13px}table.tab td b{color:#fff}table.tab td.cena{color:#fff;font-weight:600;white-space:nowrap}table.tab tr:last-child td{border-bottom:0}
-.step h3{margin-bottom:4px}.step p{margin:0}.step .n{margin-top:2px}
-ul.check li b{color:#fff}.pozn{font-size:14px}.note{max-width:none}.note+p,.note+h3,ul.check+h3,table.tab+h3{margin-top:22px}main h3{margin-top:22px}.step h3,.d h3{margin-top:0}
-.dalej{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-@media (max-width:760px){table.tab thead{display:none}table.tab,table.tab tbody,table.tab tr,table.tab td{display:block;width:100%}table.tab tr{padding:14px 16px;border-bottom:1px solid var(--line)}table.tab tr:last-child{border-bottom:0}table.tab td{border:0;padding:2px 0}table.tab td:first-child{font-size:16px;padding-bottom:4px}table.tab td[data-l]::before{content:attr(data-l) ": ";color:var(--gold);font-weight:500;font-size:13px}table.tab td.cena{white-space:normal}}
-</style><style>/* video na úvode (27. 12. 2026), okno otvára video.js */
-.video-vstup{display:inline-flex;align-items:center;gap:16px;margin:0 auto 26px;padding:10px 24px 10px 10px;border:1px solid var(--line-2);border-radius:20px;background:rgba(255,255,255,.045);color:#fff!important;text-align:left;text-decoration:none;transition:.2s}
-.video-vstup:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.34)}
-.video-vstup .nahlad{position:relative;flex:0 0 auto;display:block}
-.video-vstup img{display:block;width:108px;height:72px;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
-.video-vstup .nahlad::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(6,11,20,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M13.5 10.5v13l10.5-6.5z' fill='%23fff'/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}
-.video-vstup b{display:block;font-size:16.5px;font-weight:600;line-height:1.3}
-.video-vstup i{display:block;margin-top:3px;font-style:normal;font-size:14px;color:var(--gold)}
-.video-okno{margin:auto;padding:0;border:0;background:none;max-width:none;max-height:none;overflow:visible;color:#fff}
-.video-okno,.video-okno video{outline:none}
-.video-okno::backdrop{background:rgba(3,6,12,.88)}
-.video-okno video{display:block;width:min(92vw,calc((100vh - 110px)*.5625));width:min(92vw,calc((100dvh - 110px)*.5625));aspect-ratio:9/16;border-radius:22px;background:#060b14;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 100px rgba(0,0,0,.7)}
-.video-okno button{position:absolute;right:0;top:-46px;width:40px;height:40px;border:1px solid var(--line-2);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:24px;line-height:1;cursor:pointer}
-.video-okno button:hover{background:rgba(255,255,255,.18)}
-@media (max-width:560px){.video-vstup{gap:13px;padding-right:18px}.video-vstup img{width:96px;height:64px}.video-vstup b{font-size:15.5px}.video-vstup i{font-size:13px}}</style>
-
-<style>.appky{display:grid;grid-template-columns:1fr 1fr;gap:16px}.appka{display:block;padding:20px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03)}.appka:hover{border-color:rgba(255,255,255,.3)}.appka .hl{display:flex;gap:14px;align-items:center;margin-bottom:10px}.appka img{width:46px;height:46px;border-radius:24%}.appka h3{margin:0;font-size:19px}.appka .sub{font-size:13.5px;color:var(--gold)}.appka p{margin:0 0 8px;font-size:14.5px}.appka .info{font-size:13.5px;margin:0}.appka .info b{color:#fff}
-.autor-cs{display:grid;grid-template-columns:110px 1fr;gap:24px;align-items:center}.autor-cs img{width:110px;height:110px;border-radius:50%}@media (max-width:700px){.appky,.autor-cs{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-<linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#2A4E70"/><stop offset="1" stop-color="#132A3D"/></linearGradient>
-<radialGradient id="glassI" cx="36%" cy="26%" r="85%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.52" stop-color="#EDF2F8"/><stop offset="1" stop-color="#C9D7E5"/></radialGradient>
-<linearGradient id="pc" gradientUnits="userSpaceOnUse" x1="-80" y1="0" x2="6" y2="0"><stop offset="0" stop-color="#3FB4AC"/><stop offset="1" stop-color="#4C8CCF"/></linearGradient>
-<filter id="blurC" x="-40%" y="-70%" width="180%" height="240%"><feGaussianBlur stdDeviation="3.4"/></filter>
-<clipPath id="lensI"><circle cx="0" cy="0" r="92"/></clipPath>
-<symbol id="forensika-icon" viewBox="0 0 512 512">
-<rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bg)"/>
-<g transform="translate(256,248)">
-<circle cx="0" cy="6" r="118" fill="#0C1E2E" opacity="0.28"/>
-<circle cx="0" cy="0" r="92" fill="url(#glassI)"/>
-<circle cx="0" cy="0" r="90" fill="none" stroke="#16324A" stroke-width="2.5" opacity="0.10"/>
-<g clip-path="url(#lensI)">
-<ellipse cx="-40" cy="-46" rx="44" ry="25" fill="#FFFFFF" opacity="0.5" transform="rotate(-28 -40 -46)"/>
-<path d="M -84 18 L -68 18 L -61 5 L -54 18 L -42 18 L -35 31 L -26 -56 L -17 41 L -9 18 L 2 18" fill="none" stroke="url(#pc)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#blurC)"/>
-<path d="M 8 18 H 86" fill="none" stroke="#5C7EA3" stroke-width="11" stroke-linecap="round" stroke-dasharray="0.5 20"/>
-</g>
-<circle cx="0" cy="0" r="118" fill="none" stroke="#F4F8FC" stroke-width="15"/>
-<rect x="80" y="80" width="64" height="21" rx="10.5" transform="rotate(45 80 80)" fill="#F4F8FC"/>
-</g>
-</symbol>
-</defs>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#2A4E70"/><stop offset="1" stop-color="#132A3D"/>
+    </linearGradient>
+    <radialGradient id="glassI" cx="36%" cy="26%" r="85%">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.52" stop-color="#EDF2F8"/><stop offset="1" stop-color="#C9D7E5"/>
+    </radialGradient>
+    <linearGradient id="pc" gradientUnits="userSpaceOnUse" x1="-80" y1="0" x2="6" y2="0">
+      <stop offset="0" stop-color="#3FB4AC"/><stop offset="1" stop-color="#4C8CCF"/>
+    </linearGradient>
+    <filter id="blurC" x="-40%" y="-70%" width="180%" height="240%"><feGaussianBlur stdDeviation="3.4"/></filter>
+    <clipPath id="lensI"><circle cx="0" cy="0" r="92"/></clipPath>
+    <symbol id="forensika-icon" viewBox="0 0 512 512">
+      <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bg)"/>
+      <g transform="translate(256,248)">
+        <circle cx="0" cy="6" r="118" fill="#0C1E2E" opacity="0.28"/>
+        <circle cx="0" cy="0" r="92" fill="url(#glassI)"/>
+        <circle cx="0" cy="0" r="90" fill="none" stroke="#16324A" stroke-width="2.5" opacity="0.10"/>
+        <g clip-path="url(#lensI)">
+          <ellipse cx="-40" cy="-46" rx="44" ry="25" fill="#FFFFFF" opacity="0.5" transform="rotate(-28 -40 -46)"/>
+          <path d="M -84 18 L -68 18 L -61 5 L -54 18 L -42 18 L -35 31 L -26 -56 L -17 41 L -9 18 L 2 18"
+                fill="none" stroke="url(#pc)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#blurC)"/>
+          <path d="M 8 18 H 86" fill="none" stroke="#5C7EA3" stroke-width="11" stroke-linecap="round" stroke-dasharray="0.5 20"/>
+        </g>
+        <circle cx="0" cy="0" r="118" fill="none" stroke="#F4F8FC" stroke-width="15"/>
+        <rect x="80" y="80" width="64" height="21" rx="10.5" transform="rotate(45 80 80)" fill="#F4F8FC"/>
+      </g>
+    </symbol>
+  </defs>
 </svg>
 <header>
-<div class="wrap nav">
-<a class="brand" href="/"><svg width="34" height="34"><use href="#forensika-icon"/></svg><span><b>Forens</b><span class="accent">ika</span></span></a>
-<div class="navwrap">
-<a class="cta" href="/clanky/">Odborné články</a>
-<span class="langs"><a href="/" hreflang="sk">SK</a><a class="on" href="/cs/" hreflang="cs">CS</a><a href="/en/" hreflang="en">EN</a><a href="/de/" hreflang="de">DE</a></span>
-</div>
-</div>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><svg class="mark"><use href="#forensika-icon"/></svg><span><b>Forens</b><span class="accent">ika</span></span></a>
+    <div class="navwrap">
+      <a class="cta navlink" href="#aplikacie">Aplikace</a>
+      <a class="cta navlink" href="/clanky/" hreflang="sk">Články</a>
+      <a class="cta navlink" href="/ceny/" hreflang="sk">Ceny</a>
+<a class="cta navlink navapp" href="/aprehliadky/" hreflang="sk">aPrehliadky</a>
+<a class="cta navlink navapp" href="/littleye-ai/" hreflang="sk">littlEye AI</a>
+<a class="cta navlink navapp" href="/colorime3ka/" hreflang="sk">Colorime3ka</a>
+<a class="cta navlink navapp" href="/4n6/" hreflang="sk">4n6 Tools</a>
+<a class="cta navlink navapp" href="/congressa/" hreflang="sk">Congressa</a>
+      <span class="langs"><a href="/" hreflang="sk">SK</a><a class="on" href="/cs/" hreflang="cs">CS</a><a href="/en/" hreflang="en">EN</a><a href="/de/" hreflang="de">DE</a></span>
+    </div>
+  </div>
 </header>
-<main>
-<div class="wrap"><section class="hero"><div class="kicker">Aplikace pro soudní lékařství a patologii</div><h1>Forensika</h1>
-<p class="lede">Odborné aplikace pro soudní lékaře, patology, znalce a studenty medicíny: od prohlídky těla na místě činu po znalecký posudek. Fungují offline a u každé metody uvádějí zdroj.</p>
-<a class="video-vstup" href="/video/forensika-sk.mp4" hreflang="sk" data-zavriet="Zavřít video" data-pf="/video/forensika-sk-pf2027.mp4" data-pf-info="Novoroční verze ve slovenštině, 57 sekund, se zvukem"><span class="nahlad"><img src="/video/nahlad-sk.webp" width="108" height="72" alt=""></span><span><b>Podívejte se na video o Forensice</b><i>ve slovenštině, 42 sekund, se zvukem</i></span></a>
-<div class="btns"><a class="btn-primary" href="/4n6/#vyskusajte" hreflang="sk">Vyzkoušet výpočet na webu</a><a class="btn-ghost" href="#aplikace">Aplikace a ceny</a></div></section></div>
-<section class="alt" id="aplikace"><div class="wrap"><h2>Aplikace a ceny</h2><div class="appky"><a class="appka" href="/4n6/" hreflang="sk"><span class="hl"><img src="/img/apps/4n6-tools.png" width="46" height="46" alt="" loading="lazy"><span><b class="nz" role="heading" aria-level="3" style="font-size:19px;color:#fff;display:block">4n6 Tools</b><span class="sub">Kapesní kalkulačky pro soudní lékařství</span></span></span><p>Doba smrti (Henssgeho nomogram, posmrtné změny, draslík ve sklivci), alkohol a toxikologie, identifikace, DVI a antropologie. U každé metody je citace, u výsledku rozptyl nebo výhrada.</p><p class="info">iPhone, iPad, Android · česky<br><b>Lite zdarma, Pro 104,99 € jednorázově</b></p></a><a class="appka" href="/colorime3ka/" hreflang="sk"><span class="hl"><img src="/img/apps/colorime3ka.png" width="46" height="46" alt="" loading="lazy"><span><b class="nz" role="heading" aria-level="3" style="font-size:19px;color:#fff;display:block">Colorime3ka</b><span class="sub">Barva kožního nálezu změřená z fotografie</span></span></span><p>Měření v CIELAB, kalibrace šedou kartou, měřítko v milimetrech a atlas 68 nálezů. Stáří podlitiny záměrně neurčuje.</p><p class="info">iPhone, iPad · slovensky, anglicky, německy<br><b>17,99 € jednorázově</b></p></a><a class="appka" href="/aprehliadky/" hreflang="sk"><span class="hl"><img src="/img/apps/aprehliadky.png" width="46" height="46" alt="" loading="lazy"><span><b class="nz" role="heading" aria-level="3" style="font-size:19px;color:#fff;display:block">aPrehliadky</b><span class="sub">3D dokumentace prohlídky těla a místa</span></span></span><p>Snímání iPhonem s LiDARem, měření s uvedenou nejistotou, protokol a certifikát dokumentace třídy A až D.</p><p class="info">iPhone, iPad · slovensky, anglicky<br><b>zdarma, volitelná licence Pro 149,99 €</b></p></a><a class="appka" href="/fotograme3ka/" hreflang="sk"><span class="hl"><img src="/img/bundle/fotograme3ka3d.png" width="46" height="46" alt="" loading="lazy"><span><b class="nz" role="heading" aria-level="3" style="font-size:19px;color:#fff;display:block">Fotograme3ka 3D</b><span class="sub">Podrobnější 3D model na Macu</span></span></span><p>Ze snímků z aPrehliadek vypočítá jemnější model, měří s nejistotou, označí nálezy a vydá protokol PDF/A s otiskem SHA-256 každého souboru.</p><p class="info">Mac s Apple Silicon · slovensky, anglicky<br><b><span data-c27="off" style="font:inherit">34,99 € do 31. 12. 2026, od 1. 1. 2027 </span>299,99 € jednorázově</b></p></a><a class="appka" href="/littleye-ai/" hreflang="sk"><span class="hl"><img src="/img/apps/littleye-ai.png" width="46" height="46" alt="" loading="lazy"><span><b class="nz" role="heading" aria-level="3" style="font-size:19px;color:#fff;display:block">littlEye AI</b><span class="sub">Vlastní AI model pro histologii</span></span></span><p>Model natrénujete na svých preparátech přímo v zařízení. Hotové diagnostické modely aplikace neobsahuje.</p><p class="info">iPhone, iPad, Mac · slovensky, anglicky<br><b>zdarma</b></p></a><a class="appka" href="/congressa/" hreflang="sk"><span class="hl"><img src="/img/apps/congressa.png" width="46" height="46" alt="" loading="lazy"><span><b class="nz" role="heading" aria-level="3" style="font-size:19px;color:#fff;display:block">Congressa</b><span class="sub">Program konference v telefonu, i offline · komunitní nástroj</span></span></span><p>Program z QR kódu, webu nebo PDF, s připomínkami přednášek a vlastním plánem. S případy ani nálezy nepracuje.</p><p class="info">iPhone, iPad, Mac, Android · česky<br><b>zdarma</b></p></a></div>
-<p class="pozn" style="margin-top:16px">Ceny podle slovenského App Store v eurech, v Česku platí cena, kterou ukáže obchod. Podrobný <a href="/ceny/" hreflang="sk">ceník a licence</a> jsou ve slovenštině.</p></div></section>
-<section id="clanky"><div class="wrap"><h2>Odborné články</h2><p>Články jsou ve slovenštině, s literaturou a citacemi.</p><ul class="check"><li><a href="/clanky/henssgeho-nomogram/" hreflang="sk">Odhad doby smrti z rektální teploty</a></li><li><a href="/clanky/draslik-v-sklovci/" hreflang="sk">Draslík ve sklivci a doba smrti</a></li><li><a href="/clanky/widmarkov-vypocet/" hreflang="sk">Widmarkův výpočet v praxi</a></li><li><a href="/clanky/farba-podliatiny/" hreflang="sk">Barva podlitiny z fotografie</a></li><li><a href="/clanky/3d-dokumentacia-obhliadky/" hreflang="sk">3D dokumentace prohlídky iPhonem</a></li><li><a href="/clanky/model-povedal-srdce/" hreflang="sk">Omyly AI modelu v histologii</a></li></ul></div></section>
-<section class="alt" id="hranice"><div class="wrap"><h2>Přesnost, data a hranice použití</h2><ul class="check"><li><b>Metody a jejich ověření:</b> z čeho výsledky vycházejí a co ještě ověřeno není, popisuje stránka <a href="/overenie/" hreflang="sk">Overenie a metodika</a>.</li><li><b>Data z případů:</b> zůstávají v zařízení. Podrobnosti jsou na stránce <a href="/bezpecnost-udajov/" hreflang="sk">Bezpečnosť údajov</a>.</li><li><b>Ústavy a fakulty:</b> hromadný nákup a zavedení popisuje stránka <a href="/pracoviska/" hreflang="sk">Pre pracoviská</a>.</li><li><b>Nejsou to zdravotnické prostředky ani certifikovaná měřidla.</b> Výsledek vždy posuzuje odborník.</li></ul></div></section>
-<section id="otazky"><div class="wrap"><h2>Časté otázky</h2><details><summary>Které aplikace jsou v češtině?</summary><p>4n6 Tools a Congressa. Colorime3ka, aPrehliadky, Fotograme3ka 3D a littlEye AI jsou ve slovenštině a angličtině, Colorime3ka také v němčině.</p></details><details><summary>Odesílají aplikace data z případů?</summary><p>Ne. Výpočty i analýza běží přímo v zařízení, bez účtu a bez analytiky. Data opustí zařízení, jen když je sami exportujete nebo sdílíte. Congressa s případy nepracuje.</p></details><details><summary>Jsou to zdravotnické prostředky?</summary><p>Ne. Jsou to podpůrné nástroje pro kvalifikované odborníky. Neurčují diagnózu a za závěr vždy odpovídá znalec.</p></details><details><summary>Je potřeba předplatné?</summary><p>Ne. Placené aplikace jsou jednorázový nákup a aktualizace jsou v ceně.</p></details></div></section>
-<section class="alt" id="autor"><div class="wrap autor-cs"><img src="/img/autor/jan-sikuta-320.webp" width="110" height="110" alt="Ján Šikuta" loading="lazy"><div><h2>MUDr. Ján Šikuta, PhD.</h2><p>Soudní lékař a vysokoškolský učitel, Lékařská fakulta Univerzity Komenského v Bratislavě. Aplikace vyvíjí vlastním jménem, nejsou produktem jeho zaměstnavatele.</p><div class="btns"><a class="btn-primary" href="mailto:admin@forensika.eu">admin@forensika.eu</a></div></div></div></section>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <svg class="logo"><use href="#forensika-icon"/></svg>
+      <div class="kicker">Aplikace pro soudní lékařství a patologii</div>
+      <h1><span>Forens</span><span class="accent">ika</span></h1>
+      <p class="lede">Odborné aplikace pro soudní lékaře, patology, znalce a studenty medicíny: od prohlídky těla na místě činu až po znalecký posudek. Když okolnosti nejsou jasné, forenzní vědy vnášejí světlo a ostrost.</p>
+      <a class="video-vstup" href="/video/forensika-sk.mp4" data-zavriet="Zavřít video" data-pf="/video/forensika-sk-pf2027.mp4" data-pf-info="Novoroční verze ve slovenštině, 57 sekund, se zvukem" hreflang="sk"><span class="nahlad"><img src="/video/nahlad-sk.webp" width="108" height="72" alt=""></span><span><b>Podívejte se na video o Forensice</b><i>ve slovenštině, 42 sekund, se zvukem</i></span></a>
+      <div class="btns">
+        <a class="btn-primary" href="/4n6/#vyskusajte" hreflang="sk">Vyzkoušet 4n6 Tools na webu</a>
+        <a class="btn-ghost" href="#aplikacie">Aplikace a ceny</a>
+        <a class="btn-ghost" href="/pracoviska/" hreflang="sk">Pro pracoviště</a>
+      </div>
+      <p class="hero-autor" style="max-width:46ch;margin:26px auto 0;font-size:15px;line-height:1.5"><img class="hero-autor-foto" src="/img/autor/jan-sikuta-320.webp" width="56" height="56" alt="Ján Šikuta"><span>Autor: <a href="#autor">MUDr. Ján Šikuta, PhD.</a>, soudní lékař a vysokoškolský učitel. Nezávislý projekt, ne produkt zaměstnavatele.</span></p>
+    </div>
+  </section>
+  <div class="wave"></div>
+<section class="pribeh" id="pripad">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="tag">Jak se aplikace doplňují</div>
+        <h2>Jeden případ, od místa nálezu po posudek</h2>
+        <p>Za každým případem je člověk a jeho blízcí, kteří čekají na odpověď. Proto má být dokumentace přesná, šetrná a ověřitelná.</p>
+      </div>
+      <ol class="cesta">
+        <li><span class="uzol"><img src="/img/apps/aprehliadky.png" alt="" width="48" height="48" loading="lazy"></span><div><span class="kde">Na místě</span><h3>Zachytit, co se už nezopakuje</h3><p>3D model místa a polohy těla s uvedenou nejistotou měření. K rozměrům se lze vrátit i později, v klidu a bez další manipulace s tělem.</p><p class="kam"><a href="/aprehliadky/" hreflang="sk">aPrehliadky ›</a></p></div></li>
+        <li><span class="uzol"><img src="/img/apps/colorime3ka.png" alt="" width="48" height="48" loading="lazy"></span><div><span class="kde">Při prohlídce</span><h3>Popsat barvu číslem, ne dojmem</h3><p>Barva kožního nálezu změřená z fotografie, s kalibrací a měřítkem. Stáří podlitiny aplikace neurčuje a říká to otevřeně.</p><p class="kam"><a href="/colorime3ka/" hreflang="sk">Colorime3ka ›</a></p></div></li>
+        <li><span class="uzol"><img src="/img/apps/4n6-tools.png" alt="" width="48" height="48" loading="lazy"></span><div><span class="kde">Při výpočtech</span><h3>Uvést rozsah, ne jedno číslo</h3><p>Doba smrti z více metod na jedné ose, toxikologie, identifikace. U metody citace, u výsledku rozptyl nebo výhrada.</p><p class="kam"><a href="/4n6/" hreflang="sk">4n6 Tools ›</a></p></div></li>
+        <li><span class="uzol"><img src="/img/apps/littleye-ai.png" alt="" width="48" height="48" loading="lazy"></span><div><span class="kde">U mikroskopu</span><h3>Druhý pohled na preparát</h3><p>Model natrénovaný na vlastních preparátech navrhne zařazení a ukáže i přehled svých chyb. Rozhoduje lékař.</p><p class="kam"><a href="/littleye-ai/" hreflang="sk">littlEye AI ›</a></p></div></li>
+        <li><span class="uzol pero"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><div><span class="kde">V posudku</span><h3>Závěr patří znalci</h3><p>Protokoly, měření a citace jsou podklad, který lze zkontrolovat. Posudek píše a odpovídá za něj člověk, ne aplikace.</p></div></li>
+      </ol>
+      <p class="pozn">Ilustrační postup, ne skutečný případ. Aplikace fungují samostatně a data mezi nimi přenášíte sami. <a href="/congressa/" hreflang="sk">Congressa</a> s případy nepracuje: je to program konference, na které si odborníci předávají zkušenosti.</p>
+    </div>
+  </section>
+<section class="apps" id="aplikacie">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="tag">Aplikace a nástroje</div>
+        <h2>Forenzní aplikace do kapsy</h2>
+        <p>Nástroje, které využijete při prohlídce těla na místě činu, při pitvě i při psaní znaleckého posudku. Vznikly z praxe soudního lékaře, fungují offline a u každé metody uvádějí zdroj.</p>
+        <div class="ulohy-vstup"><b>Co řešíte?</b><a href="/clanky/henssgeho-nomogram/" hreflang="sk">Doba smrti z teploty</a><a href="/clanky/draslik-v-sklovci/" hreflang="sk">Draslík ve sklivci</a><a href="/clanky/widmarkov-vypocet/" hreflang="sk">Alkohol v krvi</a><a href="/clanky/farba-podliatiny/" hreflang="sk">Barva podlitiny</a><a href="/clanky/3d-dokumentacia-obhliadky/" hreflang="sk">3D dokumentace</a><a href="/clanky/model-povedal-srdce/" hreflang="sk">Histologie a AI</a></div>
+      </div>
+<div class="grid">
+<div class="card wide">
+          <div class="top">
+            <div class="icon"><img src="/img/apps/4n6-tools.png" alt="4n6 Tools" width="60" height="60" loading="lazy"></div>
+            <div>
+              <h3><a href="/4n6/" style="color:inherit;" hreflang="sk">4n6 Tools</a></h3>
+              <div class="sub">Kapesní forenzní kalkulačky</div>
+            </div>
+          </div>
+          <div class="body2"><div class="txt"><p class="desc">Kalkulačky a referenční tabulky pro soudní lékařství: doba smrti (Henssge, posmrtné změny, K⁺ ve sklivci), toxikologie a etanol, identifikace, DVI a antropologie. Každý výsledek má rozptyl nebo výhradu a u každé metody je citace. Lite je zdarma se sedmi plnými nástroji a ukázkou ostatních.</p><p class="more"><a href="/4n6/#vyskusajte" hreflang="sk">Vyzkoušejte přímo na webu ›</a><a href="/4n6/" hreflang="sk">Více o aplikaci ›</a></p></div><img class="shot" src="/img/apps/screens/4n6-cs.jpg" alt="Ukázka obrazovky aplikace 4n6 Tools" width="132" height="287" loading="lazy"></div>
+          <div class="pills">
+            <span class="pill">Doba smrti z teploty (Henssge)</span>
+            <span class="pill">Posmrtná ztuhlost a skvrny</span>
+            <span class="pill">Draslík ve sklivci</span>
+            <span class="pill">Etanol · Widmark</span>
+            <span class="pill">Referenční hladiny látek</span>
+          </div>
+<div class="tier">
+            <div class="tier-name">Lite <span class="price free">Zdarma</span></div>
+            <div class="stores">
+              <a class="store" href="https://apps.apple.com/app/id6783425913" target="_blank" rel="noopener">
+                <svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                <span class="lbl"><small>Stáhnout v</small><span>App Store</span></span>
+              </a>
+              <a class="store" href="https://play.google.com/store/apps/details?id=com.sikuta.n6toolslite&hl=en-US" target="_blank" rel="noopener">
+                <svg viewBox="0 0 512 512"><path fill="#00d3ff" d="M47 30C40 34 36 42 36 53v406c0 11 4 19 11 23l236-229z"/><path fill="#00f076" d="M47 30c5-3 12-3 20 1l301 173-72 70z"/><path fill="#ffce00" d="M368 204l72 41c19 11 19 33 0 44l-72 41-73-83z"/><path fill="#ff3a44" d="M47 482c5 3 12 3 20-1l301-173-72-70z"/></svg>
+                <span class="lbl"><small>K dispozici na</small><span>Google Play</span></span>
+              </a>
+            </div>
+          </div>
+<div class="tier">
+            <div class="tier-name">Pro <span class="price paid">Plná verze</span></div>
+            <div class="stores">
+              <a class="store" href="https://apps.apple.com/app/id6785259219" target="_blank" rel="noopener">
+                <svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                <span class="lbl"><small>Stáhnout v</small><span>App Store</span></span>
+              </a>
+              <a class="store" href="https://play.google.com/store/apps/details?id=sk.sikuta.forn4n6.pro&hl=en-US" target="_blank" rel="noopener">
+                <svg viewBox="0 0 512 512"><path fill="#00d3ff" d="M47 30C40 34 36 42 36 53v406c0 11 4 19 11 23l236-229z"/><path fill="#00f076" d="M47 30c5-3 12-3 20 1l301 173-72 70z"/><path fill="#ffce00" d="M368 204l72 41c19 11 19 33 0 44l-72 41-73-83z"/><path fill="#ff3a44" d="M47 482c5 3 12 3 20-1l301-173-72-70z"/></svg>
+                <span class="lbl"><small>K dispozici na</small><span>Google Play</span></span>
+              </a>
+              <a class="store" href="/pomoc/4n6/privacy.html" target="_blank" rel="noopener" hreflang="sk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 9 7 10 4-1 7-5 7-10V6z"/></svg>
+                <span class="lbl"><small>Ochrana soukromí</small><span>4n6 Tools</span></span>
+              </a>
+              <a class="store" href="/pomoc/4n6/support.html" target="_blank" rel="noopener" hreflang="sk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.8 2.8 0 1 1 3.8 2.6c-.8.4-1 .9-1 1.6"/><path d="M12 17h.01"/></svg>
+                <span class="lbl"><small>Podpora</small><span>4n6 Tools</span></span>
+              </a>
+              <a class="store" href="/pomoc/4n6/4n6-Tools-Pro-navod.pdf" target="_blank" rel="noopener" hreflang="sk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
+                <span class="lbl"><small>Návod (PDF, SK/EN)</small><span>4n6 Tools Pro</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+<div class="card">
+          <div class="top">
+            <div class="icon"><img src="/img/apps/colorime3ka.png" alt="Colorime3ka" width="60" height="60" loading="lazy"></div>
+            <div>
+              <h3><a href="/colorime3ka/" style="color:inherit;" hreflang="sk">Colorime3ka</a></h3>
+              <div class="sub">Forenzní hodnocení barvy</div>
+            </div>
+          </div>
+          <div class="body2"><div class="txt"><p class="desc">Změří a pojmenuje barvu kožního nálezu z fotografie nebo živé kamery (CIELAB, ΔE podle CIEDE2000) a ukáže, která látka ji způsobuje. Kalibrace šedou kartou, měřítko v milimetrech, forenzní i dermatologický režim a atlas 68 nálezů. Stáří podlitiny záměrně neurčuje: barevné tabulky dnů se v novějších pracích nepotvrdily.</p><p class="more"><a href="/colorime3ka/" hreflang="sk">Více o aplikaci ›</a></p></div><img class="shot" src="/img/apps/screens/colorime3ka-sk.jpg" alt="Ukázka obrazovky aplikace Colorime3ka" width="132" height="287" loading="lazy"></div>
+          <div class="pills">
+            <span class="pill">Barva v číslech (CIELAB)</span>
+            <span class="pill">Atlas 68 nálezů</span>
+            <span class="pill">Expertní režim</span>
+            <span class="pill">Příručka PDF (SK/EN/DE)</span>
+            <span class="pill">Fotografie i živá kamera</span>
+          </div>
+          <div class="tier">
+            <div class="tier-name">iOS / iPadOS <span class="price paid">App Store</span></div>
+            <div class="stores">
+              <a class="store" href="https://apps.apple.com/app/id6793206733" target="_blank" rel="noopener">
+                <svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                <span class="lbl"><small>Stáhnout v</small><span>App Store</span></span>
+              </a>
+              <a class="store web" href="/pomoc/colorime3ka/support.html" target="_blank" rel="noopener" hreflang="sk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.8 3.8 9S14.5 18.4 12 21C9.5 18.4 8.2 15.2 8.2 12S9.5 5.6 12 3z"/></svg>
+                <span class="lbl"><small>Příručka a podpora</small><span>Colorime3ka</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+<div class="card">
+          <div class="top">
+            <div class="icon"><img src="/img/apps/littleye-ai.png" alt="littlEye AI" width="60" height="60" loading="lazy"></div>
+            <div>
+              <h3><a href="/littleye-ai/" style="color:inherit;" hreflang="sk">littlEye AI</a></h3>
+              <div class="sub">Histologie a AI</div>
+            </div>
+          </div>
+          <div class="body2"><div class="txt"><p class="desc">Natrénujete si vlastní AI model pro rozpoznávání histologických preparátů přímo v iPhonu, iPadu nebo Macu, bez internetu a bez odeslání jediného pixelu. Obsahuje atlas 102 diagnóz, hodnocení sklíček od kolegů s auditní stopou a kvantifikaci obrazu. Aplikace je zdarma.</p><p class="more"><a href="/littleye-ai/" hreflang="sk">Více o aplikaci ›</a></p></div><img class="shot" src="/img/apps/screens/littleye-sk.jpg" alt="Ukázka obrazovky aplikace littlEye AI" width="132" height="287" loading="lazy"></div>
+          <div class="pills">
+            <span class="pill">Výpočet přímo v zařízení</span>
+            <span class="pill">27 orgánů a tkání</span>
+            <span class="pill">Atlas 102 diagnóz</span>
+            <span class="pill">Přehled chyb modelu</span>
+            <span class="pill">Šifrované sdílení modelů</span>
+          </div>
+          <div class="tier">
+            <div class="tier-name">iPhone · iPad · Mac <span class="price free">Zdarma</span></div>
+            <div class="stores">
+              <a class="store" href="https://apps.apple.com/app/id6799417580" target="_blank" rel="noopener">
+                <svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                <span class="lbl"><small>Stáhnout v</small><span>App Store</span></span>
+              </a>
+              <a class="store web" href="/pomoc/#littleye-ai" hreflang="sk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.8 3.8 9S14.5 18.4 12 21C9.5 18.4 8.2 15.2 8.2 12S9.5 5.6 12 3z"/></svg>
+                <span class="lbl"><small>Návody a podpora</small><span>littlEye AI</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+<div class="card wide">
+          <div class="top">
+            <div class="icon"><img src="/img/apps/aprehliadky.png" alt="aPrehliadky" width="60" height="60" loading="lazy"></div>
+            <div>
+              <h3><a href="/aprehliadky/" style="color:inherit;" hreflang="sk">aPrehliadky</a></h3>
+              <div class="sub">3D dokumentace prohlídky</div>
+            </div>
+          </div>
+          <div class="body2"><div class="txt"><p class="desc">Forenzní 3D dokumentace prohlídky iPhonem s LiDARem: fotogrammetrický model těla nebo místa, měření v milimetrech s uvedenou nejistotou a číslované nálezy. Výstupem je PDF protokol s certifikátem 3D dokumentace třídy A až D a balík .f3d se SHA-256. Bez cloudu a bez účtu; doplněk Fotograme3ka 3D přepočítá model na Macu ve vyšším detailu.</p><p class="more"><a href="/aprehliadky/" hreflang="sk">Více o aplikaci ›</a></p></div><img class="shot" src="/img/apps/screens/aprehliadky-sk.jpg" alt="Ukázka obrazovky aplikace aPrehliadky" width="132" height="287" loading="lazy"></div>
+          <div class="pills">
+            <span class="pill">LiDAR + fotogrammetrie</span>
+            <span class="pill">Vzdálenost · dráha · plocha · objem</span>
+            <span class="pill">Certifikát třídy A–D</span>
+            <span class="pill">Kalibrační terč T3</span>
+            <span class="pill">Okolí z LiDARu</span>
+          </div>
+          <div class="tier">
+            <div class="tier-name">iPhone · iPad · iOS 18+ (LiDAR doporučený) <span class="price free">Zdarma</span> · Mac <span class="price paid"></span></div>
+            <div class="stores">
+              <a class="store" href="https://apps.apple.com/app/id6808879666" target="_blank" rel="noopener">
+                <svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                <span class="lbl"><small>Stáhnout v</small><span>App Store</span></span>
+              </a>
+              <a class="store" href="https://apps.apple.com/app/id6809335678" target="_blank" rel="noopener">
+                <svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                <span class="lbl"><small>Pro Mac · <span data-c27="off" style="font:inherit">34,99 € do 31. 12.</span><span hidden style="font:inherit"> 2026, od 1. 1. 2027 </span><span data-c27="on" hidden style="font:inherit">299,99 €</span></small> <span>Fotograme3ka 3D</span></span>
+              </a>
+              <a class="store web" href="/pomoc/#aprehliadky" hreflang="sk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.8 3.8 9S14.5 18.4 12 21C9.5 18.4 8.2 15.2 8.2 12S9.5 5.6 12 3z"/></svg>
+                <span class="lbl"><small>Návody a podpora</small><span>aPrehliadky</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+<div class="card wide">
+          <div class="top">
+            <div class="icon"><img src="/img/apps/congressa.png" alt="Congressa" width="60" height="60" loading="lazy"></div>
+            <div>
+              <h3><a href="/congressa/" style="color:inherit;" hreflang="sk">Congressa</a></h3>
+              <div class="sub">Program konference v kapse <span class="pill" style="margin-left:8px">Komunitní nástroj</span></div>
+            </div>
+          </div>
+          <div class="body2"><div class="txt"><p class="desc">Program konference v kapse, i tam, kde v sále není signál: načtete ho z QR kódu, webu nebo PDF a aplikace ukáže, co právě probíhá, co následuje a kam jít. Připomínky před přednáškami, Můj plán a 13 jazyků. Zdarma a bez účtu; organizátor připraví program na Macu. S případy ani nálezy nepracuje.</p><p class="more"><a href="/congressa/" hreflang="sk">Více o aplikaci ›</a></p></div><img class="shot" src="/img/apps/screens/congressa-sk.jpg" alt="Ukázka obrazovky aplikace Congressa" width="132" height="287" loading="lazy"></div>
+          <div class="pills">
+            <span class="pill">Offline program</span>
+            <span class="pill">Teď · Můj plán · upozornění</span>
+            <span class="pill">Import z webu / PDF</span>
+            <span class="pill">Přihlašování s kapacitou</span>
+            <span class="pill">Sdílení QR kódem</span>
+          </div>
+          <div class="tier">
+            <div class="tier-name">iPhone · iPad · Mac · Android <span class="price free">Zdarma</span></div>
+            <div class="stores">
+              <a class="store" href="https://apps.apple.com/app/id6809326421" target="_blank" rel="noopener">
+                <svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                <span class="lbl"><small>Stáhnout v</small><span>App Store</span></span>
+              </a>
+              <a class="store" href="https://play.google.com/store/apps/details?id=sk.sikuta.congressa" target="_blank" rel="noopener">
+                <svg viewBox="0 0 512 512"><path fill="#00d3ff" d="M47 30C40 34 36 42 36 53v406c0 11 4 19 11 23l236-229z"/><path fill="#00f076" d="M47 30c5-3 12-3 20 1l301 173-72 70z"/><path fill="#ffce00" d="M368 204l72 41c19 11 19 33 0 44l-72 41-73-83z"/><path fill="#ff3a44" d="M47 482c5 3 12 3 20-1l301-173-72-70z"/></svg>
+                <span class="lbl"><small>K dispozici na</small><span>Google Play</span></span>
+              </a>
+              <a class="store web" href="/pomoc/#congressa" hreflang="sk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.8 3.8 9S14.5 18.4 12 21C9.5 18.4 8.2 15.2 8.2 12S9.5 5.6 12 3z"/></svg>
+                <span class="lbl"><small>Návody a podpora</small><span>Congressa</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+</div>
+<div class="compare-wrap" id="prehlad">
+        <h3>Přehled a ceny</h3>
+        <table class="compare">
+          <thead><tr><th>Aplikace</th><th>K čemu slouží</th><th>Platforma</th><th>Cena</th></tr></thead>
+          <tbody>
+          <tr><td data-l="Aplikace"><a href="/4n6/" hreflang="sk"><img src="/img/apps/4n6-tools.png" alt="" width="28" height="28" loading="lazy">4n6 Tools</a></td><td data-l="K čemu slouží">Kalkulačky a tabulky pro soudní lékařství</td><td data-l="Platforma">iPhone · iPad · Android</td><td data-l="Cena">Lite zdarma · Pro 104,99 €</td></tr>
+          <tr><td data-l="Aplikace"><a href="/colorime3ka/" hreflang="sk"><img src="/img/apps/colorime3ka.png" alt="" width="28" height="28" loading="lazy">Colorime3ka</a></td><td data-l="K čemu slouží">Barva kožního nálezu změřená z fotografie</td><td data-l="Platforma">iPhone · iPad</td><td data-l="Cena">17,99 €</td></tr>
+          <tr><td data-l="Aplikace"><a href="/littleye-ai/" hreflang="sk"><img src="/img/apps/littleye-ai.png" alt="" width="28" height="28" loading="lazy">littlEye AI</a></td><td data-l="K čemu slouží">Vlastní AI model pro histologii, v zařízení</td><td data-l="Platforma">iPhone · iPad · Mac</td><td data-l="Cena">Zdarma</td></tr>
+          <tr><td data-l="Aplikace"><a href="/aprehliadky/" hreflang="sk"><img src="/img/apps/aprehliadky.png" alt="" width="28" height="28" loading="lazy">aPrehliadky</a></td><td data-l="K čemu slouží">3D dokumentace prohlídky LiDARem</td><td data-l="Platforma">iPhone · iPad (LiDAR doporučený)</td><td data-l="Cena" style="white-space:normal">Zdarma · volitelná licence Pro 149,99 €</td></tr>
+          <tr><td data-l="Aplikace"><a href="/fotograme3ka/" hreflang="sk"><img src="/img/bundle/fotograme3ka3d.png" alt="" width="28" height="28" loading="lazy">Fotograme3ka 3D</a></td><td data-l="K čemu slouží">Podrobnější 3D model a protokol na Macu</td><td data-l="Platforma">Mac s Apple Silicon</td><td data-l="Cena" style="white-space:normal;min-width:15em"><span data-c27="off" style="font:inherit">34,99 € do 31. 12. 2026, od 1. 1. 2027 </span>299,99 € · v ceně i aPrehliadky Pro</td></tr>
+          <tr><td data-l="Aplikace"><a href="/congressa/" hreflang="sk"><img src="/img/apps/congressa.png" alt="" width="28" height="28" loading="lazy">Congressa</a></td><td data-l="K čemu slouží">Program konference v kapse, i offline</td><td data-l="Platforma">iPhone · iPad · Mac · Android</td><td data-l="Cena">Zdarma</td></tr>
+          </tbody>
+        </table>
+<p class="note" style="margin:16px 0 0;padding:14px 18px;border-radius:14px;font-size:15px;line-height:1.5">Česky jsou <b>4n6 Tools</b> a <b>Congressa</b>. Colorime3ka je slovensky, anglicky a německy, aPrehliadky, Fotograme3ka 3D a littlEye AI slovensky a anglicky.<br>Ceny v eurech jsou podle slovenského App Store. V českém App Store platíte v korunách, například 4n6 Tools Pro stojí 2 790 Kč a Colorime3ka 399 Kč (stav k 27. 12. 2026). Platí vždy cena, kterou ukáže obchod. Podrobné stránky aplikací a články jsou ve slovenštině.</p>
+<div id="za-cenu" class="rozhodnutie" aria-label="Než se rozhodnete"><a href="/ceny/" hreflang="sk"><b>Ceny a licence</b>Podrobný ceník, co je v ceně a komu licence patří.</a><a href="/overenie/" hreflang="sk"><b>Ověření a metodika</b>Z čeho výsledky vycházejí a co ještě ověřeno není.</a><a href="/bezpecnost-udajov/" hreflang="sk"><b>Bezpečnost údajů</b>Zámek, zálohy, mazání, export a ztráta zařízení.</a><a href="/pracoviska/" hreflang="sk"><b>Pro pracoviště</b>Nákup, zavedení a odpovědi pro ústavy a fakulty.</a></div>
+<p class="note" data-c27="off" style="margin:16px 0 0;padding:14px 18px;border-radius:14px;font-size:15px;line-height:1.5;border-color:rgba(232,211,166,.55)!important"><b>Kupte si Fotograme3ku 3D do 31. 12. 2026 za 34,99 €</b> a licenci aPrehliadky Pro (149,99 €) dostanete v ceně i vy, stejně jako dosavadní kupující. Od 1. 1. 2027 stojí Fotograme3ka 3D 299,99 €. <a href="/fotograme3ka/" hreflang="sk">Více o Fotograme3ce 3D ›</a></p>
+      </div>
+<div class="card wide" id="podpora" style="margin-top:28px">
+<div class="sub" style="margin-bottom:8px">Jak je projekt financován</div>
+<h3 style="margin-bottom:12px">Nezávislý výzkum, který financují autor a uživatelé</h3>
+<p class="desc">Forensika nemá reklamy, investory ani předplatné a neprodává žádná data. Vývoj i výzkum, ze kterého aplikace vycházejí (ověřování metod, testy přesnosti, validační studie), zatím financuje autor sám, vedle praxe soudního lékaře. Aplikace 4n6 Tools Lite, aPrehliadky, littlEye AI a Congressa zůstávají zdarma pro každého. Náklady pomáhají pokrýt jednorázové nákupy profesionálních nástrojů: <b>4n6 Tools Pro</b>, <b>Colorime3ka</b> a <b>Fotograme3ka 3D</b> pro Mac, volitelná licence <b>aPrehliadky Pro</b> pro pracoviště, která chtějí balíky a protokoly kryptograficky podepisovat, a dobrovolné příspěvky v aplikacích.</p>
+<p class="desc">Každý nákup znamená aktualizace pro nové verze iOS a macOS, nové nástroje, revize metod a odpovědi přímo od autora. Pokud vám aplikace pomáhají v praxi, nákup je nejlepší způsob, jak zajistit, že budou pokračovat. Děkujeme.</p>
+<p class="desc" id="pracoviska" style="scroll-margin-top:40px"><b>Pro pracoviště, ústavy a fakulty:</b> 4n6 Tools Pro, Colorime3ka a Fotograme3ka 3D lze koupit hromadně přes Apple Business nebo Apple School Manager a licence spravuje pracoviště. Postup nákupu, ochrana údajů, ověření přesnosti a hranice použití jsou na stránce <a href="/pracoviska/" hreflang="sk">Pro pracoviště ›</a></p>
+<div class="stores">
+<a class="store" href="https://apps.apple.com/app/id6785259219" target="_blank" rel="noopener">
+<svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+<span class="lbl"><small>4n6 Tools Pro · 104,99 €</small><span>App Store</span></span>
+</a>
+<a class="store" href="https://apps.apple.com/app/id6793206733" target="_blank" rel="noopener">
+<svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+<span class="lbl"><small>Colorime3ka · 17,99 €</small><span>App Store</span></span>
+</a>
+<a class="store" href="https://apps.apple.com/app/id6809335678" target="_blank" rel="noopener">
+<svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+<span class="lbl"><small>Fotograme3ka 3D · <span data-c27="off" style="font:inherit">34,99 € do 31. 12.</span><span hidden style="font:inherit"> 2026, od 1. 1. 2027 </span><span data-c27="on" hidden style="font:inherit">299,99 €</span></small> <span>Mac App Store</span></span>
+</a>
+</div>
+</div>
+<p class="closing">Všechny aplikace jsou <b>výzkumné a podpůrné nástroje pro kvalifikované odborníky</b>: nejsou zdravotnickými prostředky a neurčují diagnózu. Podporují odborný úsudek, nenahrazují ho: konečné posouzení vždy patří soudnímu lékaři či patologovi.</p>
+    </div>
+  </section>
+<section class="bundle" id="bundle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="tag">Balíček v App Store</div>
+        <h2>4n6 Pro + Colorime3ka + 3D</h2>
+        <p>Tři aplikace od stejného autora v jednom balíčku: výpočty u pitevního stolu, objektivní měření barvy nálezů a 3D model z fotografií na Macu.</p>
+      </div>
+<a class="bundle-banner" href="https://apps.apple.com/app-bundle/id6824160695" target="_blank" rel="noopener">
+        <picture data-bf="off" data-hw="off" data-c27="off"><source media="(max-width:700px)" srcset="/img/bundle/f_bezne_stvorec_cs.jpg"><img src="/img/bundle/f_bezne_web_cs.jpg" width="1600" height="600" loading="lazy" alt="Ikony aplikací 4n6 Tools Pro, Colorime3ka a Fotograme3ka 3D, balíček v App Store za 119,99 € do 31. 12. 2026, ušetříte 37,98 € oproti samostatnému nákupu"></picture>
+        <picture data-bf="off" data-hw="off" data-c27="on" hidden><source media="(max-width:700px)" srcset="/img/bundle/f_od2027_stvorec_cs.jpg"><img src="/img/bundle/f_od2027_web_cs.jpg" width="1600" height="600" loading="lazy" alt="Ikony aplikací 4n6 Tools Pro, Colorime3ka a Fotograme3ka 3D, balíček v App Store za 339,99 € od 1. 1. 2027, ušetříte 82,98 € oproti samostatnému nákupu"></picture>
+      </a>
+<div class="card bundle-card">
+        <div class="bundle-apps">
+          <div class="bundle-app"><img src="/img/bundle/4n6pro.png" width="56" height="56" alt="" loading="lazy"><div><h3><a href="/4n6/" hreflang="sk">4n6 Tools Pro</a><small>iOS</small></h3><p>27 odborných nástrojů: doba smrti (Henssgeho nomogram, posmrtné změny, draslík ve sklivci, entomologie), toxikologie, popáleniny, identifikace a DVI. Offline, u každé metody zdroj.</p></div></div>
+          <div class="bundle-app"><img src="/img/bundle/colorime3ka.png" width="56" height="56" alt="" loading="lazy"><div><h3><a href="/colorime3ka/" hreflang="sk">Colorime3ka</a><small>iOS</small></h3><p>Změří barvu kožního nálezu z fotografie, pojmenuje nejbližší referenční barvu a ukáže chromofor, který za ní stojí.</p></div></div>
+          <div class="bundle-app"><img src="/img/bundle/fotograme3ka3d.png" width="56" height="56" alt="" loading="lazy"><div><h3><a href="/fotograme3ka/" hreflang="sk">Fotograme3ka 3D</a><small>Mac</small></h3><p>Přepočítá balík fotografií z aplikace aPrehliadky na 3D model v Macu a pošle ho zpět do iPhonu. Bez cloudu, vyžaduje Mac s Apple Silicon a macOS 15.</p></div></div>
+        </div>
+        <div class="bundle-buy">
+          <div class="bundle-price">
+            <span class="bp-lbl">Všechny tři spolu</span>
+            <b><span data-c27="off" style="font:inherit">119,99 €</span><span hidden style="font:inherit"> do 31. 12. 2026 · od 1. 1. 2027 </span><span data-c27="on" hidden style="font:inherit">339,99 €</span></b>
+            <span class="bp-save" data-bf="off" data-c27="off">do 31. 12. 2026, ušetříte 37,98 € oproti běžným cenám jednotlivých aplikací</span><span hidden style="font:inherit"> · od 1. 1. 2027 </span>
+            <span class="bp-save" data-bf="off" data-c27="on" hidden>ušetříte 82,98 € oproti cenám jednotlivých aplikací</span>
+          </div>
+          <div class="stores">
+            <a class="store" href="https://apps.apple.com/app-bundle/id6824160695" target="_blank" rel="noopener">
+              <svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+              <span class="lbl"><small>Stáhnout v</small><span>App Store · balíček</span></span>
+            </a>
+          </div>
+        </div>
+        <p class="bundle-sep" data-bf="off" data-c27="off">Samostatně do 31. 12. 2026: 4n6 Tools Pro 104,99 € · Colorime3ka 17,99 € · Fotograme3ka 3D 34,99 € (v ceně aPrehliadky Pro na iPhonu a iPadu). <b>Od 1. 1. 2027:</b> balíček 339,99 €, Fotograme3ka 3D 299,99 € a aPrehliadky Pro zůstává v její ceně.</p>
+        <p class="bundle-sep" data-bf="off" data-c27="on" hidden>Samostatně od 1. 1. 2027: 4n6 Tools Pro 104,99 € · Colorime3ka 17,99 € · Fotograme3ka 3D 299,99 € (v ceně aPrehliadky Pro na iPhonu a iPadu), celkem 422,97 €.</p>
+        <p class="bundle-note">Balíček je jen v App Store. Pokud už některou z aplikací máte, App Store vám u balíčku započítá, co jste už zaplatili. Ceny jsou podle App Store pro Slovensko, v Česku a jiných zemích se mohou lišit. Nástroje podporují odborný úsudek, nenahrazují ho.</p>
+      </div>
+    </div>
+  </section>
+<section class="apps" id="clanky">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="tag">Odborné články</div>
+        <h2>Metody, se kterými aplikace pracují</h2>
+        <p>Přehledy pro soudní lékaře a studenty: jak metoda funguje, jaké má limity a z jaké literatury vychází. Články jsou ve slovenštině.</p>
+      </div>
+      <div class="grid">
+        <a class="card" href="/clanky/fotograme3ka-3d/" style="display:block;text-decoration:none;color:inherit" hreflang="sk"><div class="tag" style="margin-bottom:8px">Forenzní 3D dokumentace · Mac</div><h3 style="margin:0 0 8px">Fotograme3ka 3D: měřitelný 3D model z iPhonu, vypočítaný na Macu</h3><p class="desc">K čemu je Fotograme3ka 3D, co dokáže, příklad měření na testovacím předmětu s terčem, cena od 1. 1. 2027 ve srovnání s jinými řešeními a stav validační studie.</p></a>
+        <a class="card" href="/clanky/draslik-v-sklovci/" style="display:block;text-decoration:none;color:inherit" hreflang="sk"><div class="tag" style="margin-bottom:8px">Soudní lékařství · doba smrti</div><h3 style="margin:0 0 8px">Draslík ve sklivci a doba smrti: lineární vzorce, vliv věku a teploty, hypoxantin</h3><p class="desc">Proč stoupá draslík ve sklivci po smrti, jak se liší vzorce Sturnera, Madey a Jamese, co přináší model zohledňující věk a teplotu a kdy pomůže hypoxantin.</p></a>
+        <a class="card" href="/clanky/model-povedal-srdce/" style="display:block;text-decoration:none;color:inherit" hreflang="sk"><div class="tag" style="margin-bottom:8px">Histologie · umělá inteligence</div><h3 style="margin:0 0 8px">Model řekl „srdce, 100 %“. Byly to normální plíce.</h3><p class="desc">Co mě při vývoji littlEye AI naučily omyly modelů: zvětšení, počet případů, poctivý test a licence dat. Proč vysoké procento ještě není jistota a kde jsou hranice takového nástroje.</p></a>
+        <a class="card" href="/clanky/widmarkov-vypocet/" style="display:block;text-decoration:none;color:inherit" hreflang="sk"><div class="tag" style="margin-bottom:8px">Soudní lékařství · alkohologie</div><h3 style="margin:0 0 8px">Widmarkův výpočet v praxi: zpětný propočet, bilance a dech</h3><p class="desc">Jak počítat koncentraci alkoholu podle Widmarka, kdy použít individuální faktor r podle Seidla, jak uvést rozsah a co říká stanovisko Slovenské soudnělékařské společnosti (SSLS) z roku 2025.</p></a>
+        <a class="card" href="/clanky/henssgeho-nomogram/" style="display:block;text-decoration:none;color:inherit" hreflang="sk"><div class="tag" style="margin-bottom:8px">Soudní lékařství · doba smrti</div><h3 style="margin:0 0 8px">Odhad doby smrti z rektální teploty: Henssgeho nomogram v praxi</h3><p class="desc">Jak funguje Henssgeho nomogram, jak zvolit korekční faktor, jak široký je 95% interval a kdy výsledek neplatí. Přehled pro soudní lékaře a studenty.</p></a>
+        <a class="card" href="/clanky/farba-podliatiny/" style="display:block;text-decoration:none;color:inherit" hreflang="sk"><div class="tag" style="margin-bottom:8px">Dokumentace poranění · kolorimetrie</div><h3 style="margin:0 0 8px">Barva podlitiny z fotografie: co lze změřit a co ne</h3><p class="desc">Jak objektivně zdokumentovat barvu podlitiny, oděrky nebo jizvy: CIELAB, ΔE (CIEDE2000), kalibrace šedou kartou a proč stáří podlitiny z barvy spolehlivě určit nelze.</p></a>
+      </div>
+      <p style="margin-top:18px"><a href="/clanky/" hreflang="sk">Všechny články ›</a></p>
+    </div>
+  </section>
+<section class="field" id="odbor">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="tag">O oboru</div>
+        <h2>Co jsou forenzní vědy</h2>
+      </div>
+<div class="intro">
+        <p>Forenzní vědy spojují právo s přírodními vědami. Místo dohadů přinášejí měření, definovanou metodu a ověřitelný důkaz: při objasňování trestných činů, dopravních nehod i při zjišťování příčiny smrti.</p>
+        <p>Patří k nim soudní lékařství a toxikologie, genetika a biologie, daktyloskopie, balistika, digitální forenzika i forenzní chemie a fyzika. Aplikace na tomto webu slouží soudnímu lékařství, toxikologii, histologii a 3D dokumentaci.</p>
+      </div>
+<p class="closing">Žádná z těchto disciplín nestojí osamoceně: nejvíc vypovídají, když se jejich zjištění sejdou u jednoho případu, <b>proto je důležité poznatky sdílet, sjednocovat metody a spolupracovat mezi pracovišti.</b></p>
+    </div>
+  </section>
+  <section class="mission">
+    <div class="wrap">
+      <div class="box">
+        <h2>Poslední objektivní svědectví</h2>
+        <p>Soudní lékařství objektivně zjišťuje příčinu a mechanismus úmrtí, přispívá ke spravedlnosti a chrání veřejné zdraví: tam, kde zůstává nejistota, přináší ověřitelné důkazy a jasno.</p>
+        <div class="words">Objasňujeme · Spojujeme · Posouváme</div>
+      </div>
+    </div>
+  </section>
+<section class="otazky" id="otazky">
+    <div class="wrap">
+      <h2>Časté otázky</h2>
+      <details><summary>Které aplikace jsou v češtině?</summary><p>4n6 Tools a Congressa. Colorime3ka, aPrehliadky, Fotograme3ka 3D a littlEye AI jsou ve slovenštině a angličtině, Colorime3ka také v němčině.</p></details>
+      <details><summary>Jsou to zdravotnické prostředky nebo certifikovaná měřidla?</summary><p>Ne. Jsou to odborné pomůcky pro kvalifikované odborníky, ne zdravotnické prostředky ani ověřená měřidla. Výsledek je orientační, má uvedený rozptyl nebo výhradu a konečné posouzení patří lékaři nebo znalci.</p></details>
+      <details><summary>Mohu výsledky použít ve znaleckém posudku?</summary><p>Jako podklad ano, pokud za závěr odpovídá znalec. U každé metody je citace původního zdroje, takže postup lze v posudku uvést a obhájit. Výstup aplikace nenahrazuje úsudek znalce ani ověřené měření.</p></details>
+      <details><summary>Odesílají aplikace někam údaje?</summary><p>Výpočty a analýzy běží v zařízení, bez účtu a bez analytiky. Data opustí zařízení jen tehdy, když o to sami požádáte, například exportem nebo sdílením programu konference. Podrobnosti jsou v zásadách ochrany soukromí každé aplikace.</p></details>
+      <details><summary>Proč jsou některé aplikace placené?</summary><p>Vývoj nefinancuje reklama, investoři ani prodej dat. Vývoj zatím financuje autor; pomáhají jednorázové nákupy profesionálních nástrojů (4n6 Tools Pro, Colorime3ka, Fotograme3ka 3D), volitelná licence aPrehliadky Pro a dobrovolné příspěvky. Ostatní aplikace a 4n6 Tools Lite jsou zdarma a bez předplatného.</p></details>
+    </div>
+  </section>
+<section class="apps" id="autor">
+    <div class="wrap">
+      <div class="autor">
+        <img src="/img/autor/jan-sikuta-320.webp" srcset="/img/autor/jan-sikuta-320.webp 320w, /img/autor/jan-sikuta-640.webp 640w" sizes="(max-width:760px) 168px, 232px" width="232" height="232" alt="Ján Šikuta" loading="lazy">
+        <div>
+          <div class="tag">O autorovi</div>
+          <h2>MUDr. Ján Šikuta, PhD.</h2>
+          <p class="rola">Soudní lékař a vysokoškolský učitel</p>
+          <p>Působí na Lékařské fakultě Univerzity Komenského v Bratislavě. Aplikace na tomto webu vyvíjí vlastním jménem, nejsou produkty jeho zaměstnavatelů.</p>
+          <p>Nástroje vznikly z praxe soudního lékaře: co lze změřit, má být změřeno, uvedeno s nejistotou a doloženo zdrojem.</p>
+          <p class="pub"><b>Z publikací:</b> Šikuta J, Szórádová A, Neszméry M, Mikulášová D, Mikuláš Ľ, Kuruc R. Mobilné 3D skenovanie založené na LiDAR-e a fotogrametrii v súdnolekárskej dokumentácii: prehľad možností a obmedzení. Fol Soc Med Leg Slov. 2026;16(1):27–32.</p>
+          <p class="kam"><a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank">Publikace v profilu ORCID ›</a><a href="mailto:admin@forensika.eu">Napsat autorovi ›</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 <footer>
-<div class="wrap">
-<div class="site"><a href="/"><b>Forens</b><span class="accent" style="background:linear-gradient(90deg,#4FCBBB,#66B0E8 55%,#8E86EC);-webkit-background-clip:text;background-clip:text;color:transparent;">ika</span></a></div>
-<div class="copy"><span data-fz>©</span> 2026 MUDr. Ján Šikuta, PhD. · <a href="mailto:admin@forensika.eu">admin@forensika.eu</a> · <a href="/pomoc/">Podpora</a><span class="podstranky"> · <a href="/ceny/">Ceny</a> · <a href="/overenie/">Ověření</a> · <a href="/bezpecnost-udajov/">Bezpečnost údajů</a> · <a href="/pracoviska/">Pro pracoviště</a></span> · <a href="/">forensika.eu</a></div>
-</div>
+  <div class="wrap foot">
+    <div><a href="#top"><b>Forens</b><span style="color:#66B0E8">ika</span></a> : věda na pomezí medicíny, chemie, biologie a antropologie: zkoumá, sdílí a spojuje poznatky pro rozvoj oboru.</div>
+    <div><span data-fz>©</span> 2026 MUDr. Ján Šikuta, PhD. · <a href="mailto:admin@forensika.eu">admin@forensika.eu</a> · <a href="/pomoc/">Podpora</a><span class="podstranky"> · <a href="/ceny/">Ceny</a> · <a href="/overenie/">Ověření</a> · <a href="/bezpecnost-udajov/">Bezpečnost údajů</a> · <a href="/pracoviska/">Pro pracoviště</a></span> · <a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank" title="ORCID iD 0000-0002-4690-0317"><svg width="14" height="14" viewBox="0 0 256 256" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg>ORCID</a></div>
+  </div>
 </footer>
 <script src="/site.js" defer></script>
 <script src="/bundle-akcia.js" defer></script>
