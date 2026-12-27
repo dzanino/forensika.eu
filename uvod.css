@@ -75,3 +75,17 @@ section.pribeh{padding:96px 0 88px}
 .autor p.pub{font-size:14px}
 .autor .kam a{font-weight:600;margin-right:22px;white-space:nowrap}
 @media (max-width:760px){.autor{grid-template-columns:1fr;gap:26px}.autor img{width:168px;height:168px}}
+
+/* autor hore, vstup podľa úlohy, odkazy pred rozhodnutím (27. 12. 2026) */
+.hero-autor{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left;max-width:520px!important}
+.hero-autor img{flex:0 0 auto;width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 1px var(--line-2),0 0 0 5px rgba(255,255,255,.04)}
+.ulohy-vstup{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:20px 0 0}
+.ulohy-vstup b{color:var(--gold);font-weight:500;font-size:14px;margin-right:4px}
+.ulohy-vstup a{font-size:14px;font-weight:500;color:#d5e1ee!important;padding:8px 14px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.04);text-decoration:none}
+.ulohy-vstup a:hover{color:#fff!important;border-color:rgba(255,255,255,.32)}
+.rozhodnutie{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 0}
+.rozhodnutie a{display:block;padding:18px 18px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);color:var(--muted)!important;font-size:14px;line-height:1.5;text-decoration:none}
+.rozhodnutie a:hover{border-color:rgba(255,255,255,.3)}
+.rozhodnutie b{display:block;color:#fff;font-size:16px;margin-bottom:4px}
+@media (max-width:900px){.rozhodnutie{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.rozhodnutie{grid-template-columns:1fr}.hero-autor{font-size:14px!important}}

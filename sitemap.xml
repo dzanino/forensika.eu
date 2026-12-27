@@ -5,6 +5,16 @@
     <loc>https://forensika.eu/</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://forensika.eu/cs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/"/>
+  </url>
+  <url>
+    <loc>https://forensika.eu/cs/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://forensika.eu/cs/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/"/>
@@ -13,6 +23,7 @@
     <loc>https://forensika.eu/en/</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://forensika.eu/cs/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/"/>
@@ -21,13 +32,14 @@
     <loc>https://forensika.eu/de/</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://forensika.eu/cs/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/"/>
   </url>
   <url>
     <loc>https://forensika.eu/4n6/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/4n6/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/4n6/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/4n6/"/>
@@ -38,7 +50,7 @@
   </url>
   <url>
     <loc>https://forensika.eu/en/4n6/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/4n6/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/4n6/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/4n6/"/>
@@ -49,7 +61,7 @@
   </url>
   <url>
     <loc>https://forensika.eu/de/4n6/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/4n6/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/4n6/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/4n6/"/>
@@ -60,7 +72,7 @@
   </url>
   <url>
     <loc>https://forensika.eu/es/4n6/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/4n6/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/4n6/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/4n6/"/>
@@ -71,7 +83,7 @@
   </url>
   <url>
     <loc>https://forensika.eu/pt/4n6/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/4n6/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/4n6/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/4n6/"/>
@@ -82,7 +94,7 @@
   </url>
   <url>
     <loc>https://forensika.eu/pl/4n6/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/4n6/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/4n6/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/4n6/"/>
@@ -93,7 +105,7 @@
   </url>
   <url>
     <loc>https://forensika.eu/colorime3ka/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/colorime3ka/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/colorime3ka/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/colorime3ka/"/>
@@ -101,7 +113,7 @@
   </url>
   <url>
     <loc>https://forensika.eu/en/colorime3ka/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/colorime3ka/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/colorime3ka/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/colorime3ka/"/>
@@ -133,7 +145,7 @@
   </url>
   <url>
     <loc>https://forensika.eu/de/aprehliadky/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/aprehliadky/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/aprehliadky/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/aprehliadky/"/>
@@ -165,7 +177,7 @@
   </url>
   <url>
     <loc>https://forensika.eu/littleye-ai/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/littleye-ai/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/littleye-ai/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/littleye-ai/"/>
@@ -173,7 +185,7 @@
   </url>
   <url>
     <loc>https://forensika.eu/en/littleye-ai/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/littleye-ai/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/littleye-ai/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/littleye-ai/"/>
@@ -181,7 +193,7 @@
   </url>
   <url>
     <loc>https://forensika.eu/de/littleye-ai/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/littleye-ai/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/littleye-ai/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/littleye-ai/"/>
@@ -189,7 +201,7 @@
   </url>
   <url>
     <loc>https://forensika.eu/congressa/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/congressa/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/congressa/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/congressa/"/>
@@ -197,7 +209,7 @@
   </url>
   <url>
     <loc>https://forensika.eu/en/congressa/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/congressa/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/congressa/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/congressa/"/>
@@ -213,7 +225,7 @@
   </url>
   <url>
     <loc>https://forensika.eu/clanky/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/clanky/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/articles/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/artikel/"/>
@@ -221,7 +233,7 @@
   </url>
   <url>
     <loc>https://forensika.eu/en/articles/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/clanky/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/articles/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forensika.eu/de/artikel/"/>
@@ -440,6 +452,48 @@
     <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/pracoviska/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/institutions/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/institutions/"/>
+  </url>
+  <url>
+    <loc>https://forensika.eu/ceny/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/ceny/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/pricing/"/>
+  </url>
+  <url>
+    <loc>https://forensika.eu/en/pricing/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/ceny/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/pricing/"/>
+  </url>
+  <url>
+    <loc>https://forensika.eu/overenie/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/overenie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/validation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/validation/"/>
+  </url>
+  <url>
+    <loc>https://forensika.eu/en/validation/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/overenie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/validation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/validation/"/>
+  </url>
+  <url>
+    <loc>https://forensika.eu/bezpecnost-udajov/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/bezpecnost-udajov/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/data-security/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/data-security/"/>
+  </url>
+  <url>
+    <loc>https://forensika.eu/en/data-security/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://forensika.eu/bezpecnost-udajov/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://forensika.eu/en/data-security/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/data-security/"/>
   </url>
   <url>
     <loc>https://forensika.eu/pomoc/4n6/privacy.html</loc>

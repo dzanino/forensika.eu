@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://forensika.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Bezpečnosť údajov prípadu: zálohy, mazanie, export · Forensika</title>
+<meta name="description" content="Kde aplikácie Forensika ukladajú údaje o prípadoch, čo ide do zálohy telefónu, ako ich zmazať, bezpečne odovzdať a čo robiť pri strate zariadenia.">
+<link rel="canonical" href="https://forensika.eu/bezpecnost-udajov/">
+<link rel="alternate" hreflang="sk" href="https://forensika.eu/bezpecnost-udajov/">
+<link rel="alternate" hreflang="en" href="https://forensika.eu/en/data-security/">
+<link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/data-security/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bezpečnosť údajov prípadu: zálohy, mazanie, export · Forensika">
+<meta property="og:description" content="Kde aplikácie Forensika ukladajú údaje o prípadoch, čo ide do zálohy telefónu, ako ich zmazať, bezpečne odovzdať a čo robiť pri strate zariadenia.">
+<meta property="og:url" content="https://forensika.eu/bezpecnost-udajov/">
+<meta property="og:image" content="https://forensika.eu/img/og/forensika.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:site_name" content="Forensika">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://forensika.eu/img/og/forensika.png">
+<style>
+  :root{--ink:#274863;--ink-2:#22415C;--ink-3:#132A3D;--muted:#6b7f93;--paper:#f5f8fc;--paper-2:#eaf1f8;--card:#ffffff;--line:#e2eaf2;--teal:#4FCBBB;--blue:#66B0E8;--violet:#8E86EC;--lila:#C79BE2;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.6;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+  header{position:sticky;top:0;z-index:50;background:rgba(245,248,252,.88);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:.3px;}
+  .brand b{font-weight:600;color:var(--ink);}
+  .brand .accent{background:linear-gradient(90deg,var(--teal),var(--blue) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .navwrap{display:flex;gap:10px;align-items:center;}
+  .nav a.cta{font-size:14px;font-weight:600;color:var(--ink);border:1px solid var(--line);padding:9px 16px;border-radius:999px;background:#fff;transition:.2s;}
+  .nav a.cta:hover{border-color:var(--blue);color:var(--blue);}
+  .crumbs{font-size:13px;color:var(--muted);padding:14px 0 0;}
+  .crumbs a{color:var(--blue);}
+  .hero{padding:26px 0 30px;}
+  .kicker{font-size:12px;letter-spacing:2.5px;font-weight:700;color:var(--blue);text-transform:uppercase;margin-bottom:10px;}
+  h1{font-size:clamp(28px,4.6vw,42px);font-weight:700;line-height:1.15;margin-bottom:16px;color:var(--ink);}
+  h1 .accent{background:linear-gradient(90deg,var(--teal),var(--blue) 55%,var(--lila));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .lede{font-size:18px;color:var(--muted);max-width:66ch;margin-bottom:22px;}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
+  .btn-primary{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--teal),var(--blue));padding:13px 24px;border-radius:999px;box-shadow:0 10px 26px rgba(79,203,187,.32);}
+  .btn-ghost{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:#fff;padding:12px 22px;border-radius:999px;}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+  .pill{font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line);padding:6px 12px;border-radius:999px;}
+  section{padding:38px 0;}
+  section.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  h2{font-size:clamp(23px,3.4vw,30px);font-weight:700;color:var(--ink);margin-bottom:16px;}
+  h3{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+  p{color:var(--muted);font-size:15.5px;margin-bottom:14px;max-width:74ch;}
+  ul.check{list-style:none;margin:14px 0;}
+  ul.check li{position:relative;padding-left:26px;margin-bottom:10px;color:var(--muted);font-size:15.5px;}
+  ul.check li::before{content:"✓";position:absolute;left:0;top:0;color:var(--teal);font-weight:700;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:8px;}
+  .d{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;}
+  .d h3{margin-bottom:7px;}
+  .d p{margin:0;font-size:14.5px;}
+  .steps{counter-reset:s;margin-top:8px;}
+  .step{display:flex;gap:16px;margin-bottom:18px;}
+  .step .n{counter-increment:s;flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;}
+  .step .n::before{content:counter(s);}
+  table.specs{width:100%;border-collapse:collapse;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  table.specs td{padding:10px 14px;font-size:14.5px;border-bottom:1px solid var(--line);color:var(--ink);}
+  table.specs td:first-child{color:var(--muted);width:42%;}
+  table.specs tr:last-child td{border-bottom:none;}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;}
+  details summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:15.5px;}
+  details p{margin:10px 0 0;}
+  .note{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:14px;color:var(--ink-2);}
+  footer{margin-top:20px;padding:34px 0 40px;background:#fff;border-top:1px solid var(--line);text-align:center;}
+  footer .site{font-size:15px;font-weight:700;}
+  footer .copy{margin-top:8px;font-size:13.5px;color:var(--muted);}
+  footer .copy a{color:var(--blue);font-weight:600;}
+</style>
+<style>article h1,article h2{hyphens:manual;-webkit-hyphens:manual} article .body h2{margin-top:30px} article .body p{max-width:72ch} .meta{color:var(--muted);font-size:14px;margin:6px 0 18px} ol.refs li{font-size:14px;color:var(--muted);margin-bottom:8px;overflow-wrap:anywhere}</style>
+<link rel="stylesheet" href="/glam.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://forensika.eu/bezpecnost-udajov/#stranka",
+      "name": "Bezpečnosť údajov prípadu",
+      "url": "https://forensika.eu/bezpecnost-udajov/",
+      "inLanguage": "sk",
+      "description": "Kde aplikácie Forensika ukladajú údaje o prípadoch, čo ide do zálohy telefónu, ako ich zmazať, bezpečne odovzdať a čo robiť pri strate zariadenia.",
+      "isPartOf": {
+        "@id": "https://forensika.eu/#web"
+      },
+      "author": {
+        "@id": "https://forensika.eu/#autor"
+      },
+      "dateModified": "2026-12-27"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "sk",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Vidí autor aplikácií moje prípady?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nie. Aplikácie s prípadmi nemajú server, na ktorý by ich posielali. K údajom sa dostanem len vtedy, keď mi ich sami pošlete, a o to vás prosím, aby ste to nerobili."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kto zodpovedá za údaje podľa GDPR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prevádzkovateľom je pracovisko alebo znalec, ktorý prípad vedie. Lehoty uchovávania a prístup určujú jeho pravidlá. Záver si potvrďte so svojou zodpovednou osobou."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Prečo Android pri 4n6 Tools uvádza prístup k sieti?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Povolenie je súčasťou aplikácie, ale výpočty ho nepotrebujú a údaje prípadov sa cez sieť neposielajú. Aplikácia funguje aj v režime lietadlo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Našiel som bezpečnostný problém. Kam ho nahlásiť?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Napíšte na admin@forensika.eu, ideálne s popisom postupu a bez údajov z prípadu."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forensika",
+          "item": "https://forensika.eu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bezpečnosť údajov prípadu",
+          "item": "https://forensika.eu/bezpecnost-udajov/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+.obsah{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.obsah a{font-size:13.5px;font-weight:500;color:#d5e1ee!important;padding:8px 14px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.04)}.obsah a:hover{color:#fff!important;border-color:rgba(255,255,255,.32)}
+main section{scroll-margin-top:70px}
+table.tab{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.025);margin:4px 0 18px}
+table.tab th{text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:bottom}
+table.tab td{padding:13px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:14.5px;line-height:1.5;vertical-align:top}
+table.tab td:first-child{color:#fff;font-weight:600}table.tab td b{color:#fff}table.tab td.cena{color:#fff;font-weight:600;white-space:nowrap}table.tab tr:last-child td{border-bottom:0}
+.step h3{margin-bottom:4px}.step p{margin:0}.step .n{margin-top:2px}
+ul.check li b{color:#fff}.pozn{font-size:14px}.note{max-width:none}.note+p,.note+h3,ul.check+h3,table.tab+h3{margin-top:22px}main h3{margin-top:22px}.step h3,.d h3{margin-top:0}
+.dalej{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+@media (max-width:760px){table.tab thead{display:none}table.tab,table.tab tbody,table.tab tr,table.tab td{display:block;width:100%}table.tab tr{padding:14px 16px;border-bottom:1px solid var(--line)}table.tab tr:last-child{border-bottom:0}table.tab td{border:0;padding:2px 0}table.tab td:first-child{font-size:16px;padding-bottom:4px}table.tab td[data-l]::before{content:attr(data-l) ": ";color:var(--gold);font-weight:500;font-size:13px}table.tab td.cena{white-space:normal}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#2A4E70"/><stop offset="1" stop-color="#132A3D"/></linearGradient>
+<radialGradient id="glassI" cx="36%" cy="26%" r="85%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.52" stop-color="#EDF2F8"/><stop offset="1" stop-color="#C9D7E5"/></radialGradient>
+<linearGradient id="pc" gradientUnits="userSpaceOnUse" x1="-80" y1="0" x2="6" y2="0"><stop offset="0" stop-color="#3FB4AC"/><stop offset="1" stop-color="#4C8CCF"/></linearGradient>
+<filter id="blurC" x="-40%" y="-70%" width="180%" height="240%"><feGaussianBlur stdDeviation="3.4"/></filter>
+<clipPath id="lensI"><circle cx="0" cy="0" r="92"/></clipPath>
+<symbol id="forensika-icon" viewBox="0 0 512 512">
+<rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bg)"/>
+<g transform="translate(256,248)">
+<circle cx="0" cy="6" r="118" fill="#0C1E2E" opacity="0.28"/>
+<circle cx="0" cy="0" r="92" fill="url(#glassI)"/>
+<circle cx="0" cy="0" r="90" fill="none" stroke="#16324A" stroke-width="2.5" opacity="0.10"/>
+<g clip-path="url(#lensI)">
+<ellipse cx="-40" cy="-46" rx="44" ry="25" fill="#FFFFFF" opacity="0.5" transform="rotate(-28 -40 -46)"/>
+<path d="M -84 18 L -68 18 L -61 5 L -54 18 L -42 18 L -35 31 L -26 -56 L -17 41 L -9 18 L 2 18" fill="none" stroke="url(#pc)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#blurC)"/>
+<path d="M 8 18 H 86" fill="none" stroke="#5C7EA3" stroke-width="11" stroke-linecap="round" stroke-dasharray="0.5 20"/>
+</g>
+<circle cx="0" cy="0" r="118" fill="none" stroke="#F4F8FC" stroke-width="15"/>
+<rect x="80" y="80" width="64" height="21" rx="10.5" transform="rotate(45 80 80)" fill="#F4F8FC"/>
+</g>
+</symbol>
+</defs>
+</svg>
+<header>
+<div class="wrap nav">
+<a class="brand" href="/"><svg width="34" height="34"><use href="#forensika-icon"/></svg><span><b>Forens</b><span class="accent">ika</span></span></a>
+<div class="navwrap">
+<a class="cta" href="/clanky/">Odborné články</a>
+<span class="langs"><a class="on" href="/bezpecnost-udajov/" hreflang="sk">SK</a><a href="/en/data-security/" hreflang="en">EN</a></span>
+</div>
+</div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">Forensika</a> › Bezpečnosť údajov prípadu</p>
+<section class="hero"><div class="kicker">Pre lekárov, znalcov a pracoviská</div><h1>Bezpečnosť údajov prípadu</h1><p class="lede">Údaje o prípadoch ostávajú v zariadení. Táto stránka hovorí, kde presne sú, čo chráni samo zariadenie a čo musí zariadiť pracovisko.</p>
+<div class="btns"><a class="btn-primary" href="#kde">Kde sú údaje</a><a class="btn-ghost" href="#strata">Strata zariadenia</a></div>
+<nav class="obsah" aria-label="Bezpečnosť údajov prípadu"><a href="#kde">Kde sú údaje</a><a href="#ochrana">Ochrana zariadenia</a><a href="#priebeh">Od prípadu po archív</a><a href="#prenos">Prenos</a><a href="#strata">Strata a výmena</a><a href="#formaty">Archív</a><a href="#verzie">Verzia výpočtu</a><a href="#koniec">Ukončenie</a><a href="#otazky">Otázky</a></nav></section>
+</div>
+<section class="alt" id="kde"><div class="wrap"><h2>Kde údaje sú a ako ich zmazať</h2><p>Výpočty a analýzy bežia priamo v zariadení. Aplikácie v tabuľke nemajú účet, vlastný server ani analytiku a autor sa k údajom nedostane.</p><table class="tab"><thead><tr><th>Aplikácia</th><th>Čo si ukladá</th><th>Ide do zálohy zariadenia?</th><th>Ako údaje zmazať</th></tr></thead><tbody><tr><td>4n6 Tools Pro</td><td data-l="Čo si ukladá">prípady a zápisnice; Android dočasne aj poslednú odfotenú snímku a poslednú odoslanú zápisnicu</td><td data-l="Ide do zálohy zariadenia">nie (od verzie 5.9, v Androide od zostavy 28)</td><td data-l="Ako údaje zmazať">Zmazať prípad v aplikácii</td></tr><tr><td>Colorime3ka</td><td data-l="Čo si ukladá">žiadne prípady, len farebné odtlačky, ktoré si sami uložíte, bez fotografií</td><td data-l="Ide do zálohy zariadenia">odtlačky áno</td><td data-l="Ako údaje zmazať">odtlačok v aplikácii, odfotenú snímku vo Fotkách</td></tr><tr><td>aPrehliadky</td><td data-l="Čo si ukladá">skeny, snímky, modely a protokoly</td><td data-l="Ide do zálohy zariadenia">áno, ak je záloha zapnutá</td><td data-l="Ako údaje zmazať">sken v zozname, exportované súbory zvlášť v aplikácii Súbory</td></tr><tr><td>Fotograme3ka 3D</td><td data-l="Čo si ukladá">balíky v priečinku, ktorý si zvolíte</td><td data-l="Ide do zálohy zariadenia">podľa nastavenia Macu</td><td data-l="Ako údaje zmazať">súbor vo Finderi</td></tr><tr><td>littlEye AI</td><td data-l="Čo si ukladá">prípady, snímky preparátov, modely a merania</td><td data-l="Ide do zálohy zariadenia">áno, ak je záloha zapnutá</td><td data-l="Ako údaje zmazať">prípad aj so snímkami v aplikácii</td></tr></tbody></table><p>Mazanie je okamžité a nedá sa vrátiť. Kôš aplikácie nemajú. <a href="/congressa/">Congressa</a> s prípadmi nepracuje, čo ukladá jej server, je v jej <a href="/pomoc/congressa/privacy.html#zalohy">zásadách súkromia</a>.</p></div></section>
+<section id="ochrana"><div class="wrap"><h2>Čo chráni zariadenie a čo treba nastaviť</h2><p class="note"><b>Dôležité:</b> aplikácie nemajú vlastný zámok ani vlastné šifrovanie prípadov. Kto odomkne zariadenie, dostane sa aj k prípadom. Preto sú tieto nastavenia nevyhnutné.</p><ul class="check"><li><b>iPhone a iPad:</b> nastavte kód zariadenia a Face ID alebo Touch ID. S kódom systém šifruje celé úložisko. Skráťte čas automatického uzamknutia.</li><li><b>Android:</b> zapnite zámok obrazovky a používajte len zariadenie s aktuálnymi bezpečnostnými aktualizáciami.</li><li><b>Mac:</b> zapnite FileVault a zamykanie pri odchode.</li><li><b>Spoločné zariadenie:</b> kód majú poznať len ľudia, ktorí smú vidieť všetky prípady v ňom.</li><li><b>Zálohy:</b> rozhodnite, či je záloha do iCloudu na služobnom zariadení povolená. Zálohu vo Finderi zapnite ako šifrovanú.</li><li><b>Vzdialené vymazanie:</b> zapnite Nájsť, na pracovisku použite správu zariadení (MDM).</li></ul></div></section>
+<section class="alt" id="priebeh"><div class="wrap"><h2>Od prípadu po archív</h2><div class="steps"><div class="step"><div class="n"></div><div><h3>Zadávajte len to, čo treba</h3><p>Použite číslo protokolu namiesto mena. Aplikácie meno na výpočet nepotrebujú.</p></div></div><div class="step"><div class="n"></div><div><h3>Výstup uložte do spisu</h3><p>Protokol, zápisnicu alebo balík exportujte v ten istý deň na úložisko pracoviska. Telefón nie je archív.</p></div></div><div class="step"><div class="n"></div><div><h3>Export skontrolujte</h3><p>Otvorte ho na inom zariadení ešte predtým, než údaje z telefónu zmažete.</p></div></div><div class="step"><div class="n"></div><div><h3>Zmažte údaje zo zariadenia</h3><p>Prípad alebo sken v aplikácii a zvlášť aj exportované súbory, fotografie a prílohy v pošte.</p></div></div></div></div></section>
+<section id="prenos"><div class="wrap"><h2>Ako údaje odovzdať ďalej</h2><ul class="check"><li><b>AirDrop:</b> prenos medzi zariadeniami Apple je šifrovaný. Overte si, komu súbor posielate.</li><li><b>E-mail:</b> bežná pošta nie je vhodná na snímky tela ani protokoly s menom. Použite kanál, ktorý schválilo pracovisko.</li><li><b>Študijná kópia:</b> aPrehliadky vedia vytvoriť pseudonymizovanú kópiu balíka. Na modeli však môže byť vidno tvár alebo tetovanie, preto ju pred odoslaním prezrite.</li></ul><h3>Ako poznať, že sa balík zmenil</h3><p>Balík .f3d obsahuje odtlačok SHA-256 každého súboru a aplikácia ho pri otvorení skontroluje. Odhalí to poškodenie aj úpravu jednotlivého súboru. Proti tomu, že by niekto vymenil súbor aj s odtlačkom, chráni až podpis balíka (aPrehliadky Pro) alebo odtlačok uvedený v protokole, ktorý je už v spise.</p><p>Podpisový kľúč vzniká v zariadení a nevydáva ho certifikačná autorita. Podpis preto dokazuje neporušenosť, nie totožnosť osoby. Nie je to kvalifikovaný elektronický podpis.</p></div></section>
+<section class="alt" id="strata"><div class="wrap"><h2>Strata, výmena zariadenia a odinštalovanie</h2><table class="tab"><thead><tr><th>Situácia</th><th>Čo sa stane</th><th>Čo urobiť</th></tr></thead><tbody><tr><td>Strata alebo krádež</td><td data-l="Čo sa stane">údaje sú chránené len kódom a šifrovaním zariadenia</td><td data-l="Čo urobiť">vzdialene vymazať, zmeniť heslo účtu a nahlásiť zodpovednej osobe pracoviska</td></tr><tr><td>Nový telefón</td><td data-l="Čo sa stane">aPrehliadky a littlEye AI sa prenesú so zálohou zariadenia, prípady 4n6 Tools nie</td><td data-l="Čo urobiť">v 4n6 Tools vopred vytvorte zálohu prípadov a v novom telefóne ju obnovte</td></tr><tr><td>Odinštalovanie aplikácie</td><td data-l="Čo sa stane">údaje v nej sa stratia</td><td data-l="Čo urobiť">najprv exportovať, čo má ostať</td></tr><tr><td>Nový telefón a podpis balíkov</td><td data-l="Čo sa stane">vznikne nový podpisový kľúč</td><td data-l="Čo urobiť">nový odtlačok kľúča si poznačte, staré podpisy ostávajú platné</td></tr></tbody></table><p>Záloha prípadov z 4n6 Tools aj záloha archívu z littlEye AI sú čitateľné súbory bez hesla. Uložte ich tam, kde máte spisy.</p></div></section>
+<section id="formaty"><div class="wrap"><h2>Dlhodobý archív: čo otvoríte aj bez aplikácie</h2><table class="tab"><thead><tr><th>Formát</th><th>Odkiaľ je</th><th>Čo obsahuje</th><th>Bez aplikácie</th></tr></thead><tbody><tr><td>PDF</td><td data-l="Odkiaľ je">aPrehliadky, Fotograme3ka 3D</td><td data-l="Čo obsahuje">protokol a certifikát</td><td data-l="Bez aplikácie">áno</td></tr><tr><td>TXT a JSON</td><td data-l="Odkiaľ je">4n6 Tools</td><td data-l="Čo obsahuje">zápisnica a záloha prípadov</td><td data-l="Bez aplikácie">áno, v textovom editore</td></tr><tr><td>CSV a text</td><td data-l="Odkiaľ je">Colorime3ka, aPrehliadky, Fotograme3ka 3D, littlEye AI</td><td data-l="Čo obsahuje">záznam merania</td><td data-l="Bez aplikácie">áno</td></tr><tr><td>.f3d</td><td data-l="Odkiaľ je">aPrehliadky, Fotograme3ka 3D</td><td data-l="Čo obsahuje">ZIP so snímkami, modelom USDZ, údajmi JSON a odtlačkami SHA-256</td><td data-l="Bez aplikácie">áno, po rozbalení</td></tr><tr><td>.ch3lab</td><td data-l="Odkiaľ je">Colorime3ka</td><td data-l="Čo obsahuje">farebné odtlačky vo formáte JSON</td><td data-l="Bez aplikácie">áno, v textovom editore</td></tr><tr><td>.le3AI a .le3set</td><td data-l="Odkiaľ je">littlEye AI</td><td data-l="Čo obsahuje">model a súbor snímok</td><td data-l="Bez aplikácie">nie, do spisu preto nepatria</td></tr></tbody></table><p>Aplikácie nemajú export DICOM ani priame napojenie na laboratórny alebo nemocničný systém. Do spisu sa vkladajú súbory z tabuľky.</p></div></section>
+<section class="alt" id="verzie"><div class="wrap"><h2>Ktorou verziou výsledok vznikol</h2><p>Aby sa výsledok dal po rokoch vysvetliť, musí byť pri ňom verzia aplikácie. Nie každý výstup ju dnes uvádza sám:</p><table class="tab"><thead><tr><th>Výstup</th><th>Uvádza verziu?</th><th>Čo doplniť</th></tr></thead><tbody><tr><td>Protokol aPrehliadky a Fotograme3ka 3D</td><td data-l="Uvádza verziu">áno: verziu aplikácie aj metodiky, čas, zariadenie a odtlačky súborov</td><td data-l="Čo doplniť">nič</td></tr><tr><td>Záznam a CSV z Colorime3ky</td><td data-l="Uvádza verziu">áno: verziu, dátum a spôsob kalibrácie</td><td data-l="Čo doplniť">nič</td></tr><tr><td>Denník merania a model z littlEye AI</td><td data-l="Uvádza verziu">áno</td><td data-l="Čo doplniť">nič</td></tr><tr><td>Súhrn prípadu z littlEye AI</td><td data-l="Uvádza verziu">nie</td><td data-l="Čo doplniť">verziu dopíšte ručne</td></tr><tr><td>Zápisnica z 4n6 Tools</td><td data-l="Uvádza verziu">nie, uvádza použité metódy</td><td data-l="Čo doplniť">verziu dopíšte ručne, nájdete ju v časti Info</td></tr></tbody></table></div></section>
+<section id="koniec"><div class="wrap"><h2>Keď aplikáciu prestanete používať</h2><ul class="check"><li>Exportujte prípady, ktoré majú ostať v archíve, a overte, že sa dajú otvoriť.</li><li>Zmažte údaje v aplikácii a potom aplikáciu odinštalujte.</li><li>Licenciu kúpenú pracoviskom cez Apple odoberte zo zariadenia a prideľte inému.</li><li>Zariadenie, ktoré vyraďujete, vymažte cez nastavenia systému.</li></ul></div></section>
+<section class="alt" id="otazky"><div class="wrap"><h2>Časté otázky</h2><details><summary>Vidí autor aplikácií moje prípady?</summary><p>Nie. Aplikácie s prípadmi nemajú server, na ktorý by ich posielali. K údajom sa dostanem len vtedy, keď mi ich sami pošlete, a o to vás prosím, aby ste to nerobili.</p></details><details><summary>Kto zodpovedá za údaje podľa GDPR?</summary><p>Prevádzkovateľom je pracovisko alebo znalec, ktorý prípad vedie. Lehoty uchovávania a prístup určujú jeho pravidlá. Záver si potvrďte so svojou zodpovednou osobou.</p></details><details><summary>Prečo Android pri 4n6 Tools uvádza prístup k sieti?</summary><p>Povolenie je súčasťou aplikácie, ale výpočty ho nepotrebujú a údaje prípadov sa cez sieť neposielajú. Aplikácia funguje aj v režime lietadlo.</p></details><details><summary>Našiel som bezpečnostný problém. Kam ho nahlásiť?</summary><p>Napíšte na <a href="mailto:admin@forensika.eu">admin@forensika.eu</a>, ideálne s popisom postupu a bez údajov z prípadu.</p></details></div></section>
+<section id="dalej"><div class="wrap"><h2>Ďalej</h2><div class="dalej"><a class="d" href="/ceny/"><h3>Ceny a licencie</h3><p>Čo stojí koľko, čo je v cene a komu licencia patrí.</p></a><a class="d" href="/overenie/"><h3>Overenie a metodika</h3><p>Z čoho výsledky vychádzajú a čo ešte overené nie je.</p></a><a class="d" href="/pracoviska/"><h3>Pre pracoviská</h3><p>Nákup, zavedenie a odpovede pre ústavy a fakulty.</p></a></div></div></section>
+</main>
+<footer>
+<div class="wrap">
+<div class="site"><a href="/"><b>Forens</b><span class="accent" style="background:linear-gradient(90deg,#4FCBBB,#66B0E8 55%,#8E86EC);-webkit-background-clip:text;background-clip:text;color:transparent;">ika</span></a></div>
+<div class="copy"><span data-fz>©</span> 2026 MUDr. Ján Šikuta, PhD. · <a href="mailto:admin@forensika.eu">admin@forensika.eu</a> · <a href="/pomoc/">Podpora</a><span class="podstranky"> · <a href="/ceny/">Ceny</a> · <a href="/overenie/">Overenie</a> · <a href="/bezpecnost-udajov/">Bezpečnosť údajov</a> · <a href="/pracoviska/">Pre pracoviská</a></span> · <a href="/">forensika.eu</a></div>
+</div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

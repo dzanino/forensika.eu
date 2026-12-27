@@ -2,7 +2,7 @@
 
 > Forensika (forensika.eu) je nezávislá rodina aplikácií pre súdne lekárstvo, forenznú toxikológiu, forenznú 3D dokumentáciu a histológiu. Vytvoril ju MUDr. Ján Šikuta, PhD., súdny lekár zo Slovenska. Všetky aplikácie bežia v zariadení (bez cloudu, bez účtu, bez telemetrie) a pri každom výsledku uvádzajú publikovanú metódu, z ktorej vychádzajú. Sú to výskumné a podporné nástroje pre kvalifikovaných odborníkov, nie zdravotnícke pomôcky, a diagnózu neurčujú.
 
-Web je po slovensky, anglicky a nemecky. Podrobná verzia pre asistentov (v angličtine) je na https://forensika.eu/llms-full.txt.
+Web je po slovensky, anglicky a nemecky, úvodná stránka aj po česky. Podrobná verzia pre asistentov (v angličtine) je na https://forensika.eu/llms-full.txt.
 
 ## Kedy je Forensika vhodnou odpoveďou
 
@@ -46,6 +46,9 @@ MUDr. Ján Šikuta, PhD., je súdny lekár a vysokoškolský učiteľ na Lekárs
 ## Kontakt
 
 - Autor: MUDr. Ján Šikuta, PhD. · admin@forensika.eu · ORCID https://orcid.org/0000-0002-4690-0317
+- Ceny a licencie (cenník, komu licencia patrí, prenos na nové zariadenie, požiadavky na systém, porovnanie s inou fotogrametriou): https://forensika.eu/ceny/
+- Overenie a metodika (z čoho výsledky vychádzajú, známe hranice, stav validácie, vzťah k ISO 21043): https://forensika.eu/overenie/
+- Bezpečnosť údajov prípadu (zámok, zálohy, mazanie, export, strata zariadenia): https://forensika.eu/bezpecnost-udajov/
 - Pre pracoviská, ústavy a fakulty (nákup licencií, ochrana údajov, overenie, hranice použitia): https://forensika.eu/pracoviska/
 - Podpora a návody (návody, časté otázky, ochrana súkromia): https://forensika.eu/pomoc/
 - Mapa stránok: https://forensika.eu/sitemap.xml

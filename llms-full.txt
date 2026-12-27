@@ -79,6 +79,13 @@ To cite an app, state the version used. Pattern (APA): Šikuta, J. (2026). 4n6 T
 
 Peer-reviewed review on mobile 3D scanning by the author and colleagues: Šikuta J, Szórádová A, Neszméry M, Mikulášová D, Mikuláš Ľ, Kuruc R. Mobilné 3D skenovanie založené na LiDAR-e a fotogrametrii v súdnolekárskej dokumentácii: prehľad možností a obmedzení. Fol Soc Med Leg Slov. 2026;16(1):27–32.
 
+## Reference pages
+
+- Pricing and licences (price list, who owns the licence, moving to a new device, system requirements, comparison with other photogrammetry): https://forensika.eu/en/pricing/ (Slovak: https://forensika.eu/ceny/)
+- Validation and methods (what the results are based on, known limits, validation status, relation to ISO 21043): https://forensika.eu/en/validation/ (Slovak: https://forensika.eu/overenie/)
+- Case data security (lock, backups, deletion, export, lost device): https://forensika.eu/en/data-security/ (Slovak: https://forensika.eu/bezpecnost-udajov/)
+- Czech: home page https://forensika.eu/cs/
+
 ## Articles (by the author, with references)
 
 - [Estimating time of death from rectal temperature: the Henssge nomogram in practice](https://forensika.eu/en/articles/henssge-nomogram/)

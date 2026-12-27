@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://forensika.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Overenie a metodika: presnosť, neistota, hranice · Forensika</title>
+<meta name="description" content="Z čoho vychádzajú výsledky aplikácií Forensika, ako sa kontrolujú, aká je ich neistota, čo ešte overené nie je a aký majú vzťah k ISO 21043.">
+<link rel="canonical" href="https://forensika.eu/overenie/">
+<link rel="alternate" hreflang="sk" href="https://forensika.eu/overenie/">
+<link rel="alternate" hreflang="en" href="https://forensika.eu/en/validation/">
+<link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/validation/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Overenie a metodika: presnosť, neistota, hranice · Forensika">
+<meta property="og:description" content="Z čoho vychádzajú výsledky aplikácií Forensika, ako sa kontrolujú, aká je ich neistota, čo ešte overené nie je a aký majú vzťah k ISO 21043.">
+<meta property="og:url" content="https://forensika.eu/overenie/">
+<meta property="og:image" content="https://forensika.eu/img/og/forensika.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:site_name" content="Forensika">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://forensika.eu/img/og/forensika.png">
+<style>
+  :root{--ink:#274863;--ink-2:#22415C;--ink-3:#132A3D;--muted:#6b7f93;--paper:#f5f8fc;--paper-2:#eaf1f8;--card:#ffffff;--line:#e2eaf2;--teal:#4FCBBB;--blue:#66B0E8;--violet:#8E86EC;--lila:#C79BE2;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.6;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+  header{position:sticky;top:0;z-index:50;background:rgba(245,248,252,.88);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:.3px;}
+  .brand b{font-weight:600;color:var(--ink);}
+  .brand .accent{background:linear-gradient(90deg,var(--teal),var(--blue) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .navwrap{display:flex;gap:10px;align-items:center;}
+  .nav a.cta{font-size:14px;font-weight:600;color:var(--ink);border:1px solid var(--line);padding:9px 16px;border-radius:999px;background:#fff;transition:.2s;}
+  .nav a.cta:hover{border-color:var(--blue);color:var(--blue);}
+  .crumbs{font-size:13px;color:var(--muted);padding:14px 0 0;}
+  .crumbs a{color:var(--blue);}
+  .hero{padding:26px 0 30px;}
+  .kicker{font-size:12px;letter-spacing:2.5px;font-weight:700;color:var(--blue);text-transform:uppercase;margin-bottom:10px;}
+  h1{font-size:clamp(28px,4.6vw,42px);font-weight:700;line-height:1.15;margin-bottom:16px;color:var(--ink);}
+  h1 .accent{background:linear-gradient(90deg,var(--teal),var(--blue) 55%,var(--lila));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .lede{font-size:18px;color:var(--muted);max-width:66ch;margin-bottom:22px;}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
+  .btn-primary{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--teal),var(--blue));padding:13px 24px;border-radius:999px;box-shadow:0 10px 26px rgba(79,203,187,.32);}
+  .btn-ghost{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:#fff;padding:12px 22px;border-radius:999px;}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+  .pill{font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line);padding:6px 12px;border-radius:999px;}
+  section{padding:38px 0;}
+  section.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  h2{font-size:clamp(23px,3.4vw,30px);font-weight:700;color:var(--ink);margin-bottom:16px;}
+  h3{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+  p{color:var(--muted);font-size:15.5px;margin-bottom:14px;max-width:74ch;}
+  ul.check{list-style:none;margin:14px 0;}
+  ul.check li{position:relative;padding-left:26px;margin-bottom:10px;color:var(--muted);font-size:15.5px;}
+  ul.check li::before{content:"✓";position:absolute;left:0;top:0;color:var(--teal);font-weight:700;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:8px;}
+  .d{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;}
+  .d h3{margin-bottom:7px;}
+  .d p{margin:0;font-size:14.5px;}
+  .steps{counter-reset:s;margin-top:8px;}
+  .step{display:flex;gap:16px;margin-bottom:18px;}
+  .step .n{counter-increment:s;flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;}
+  .step .n::before{content:counter(s);}
+  table.specs{width:100%;border-collapse:collapse;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  table.specs td{padding:10px 14px;font-size:14.5px;border-bottom:1px solid var(--line);color:var(--ink);}
+  table.specs td:first-child{color:var(--muted);width:42%;}
+  table.specs tr:last-child td{border-bottom:none;}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;}
+  details summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:15.5px;}
+  details p{margin:10px 0 0;}
+  .note{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:14px;color:var(--ink-2);}
+  footer{margin-top:20px;padding:34px 0 40px;background:#fff;border-top:1px solid var(--line);text-align:center;}
+  footer .site{font-size:15px;font-weight:700;}
+  footer .copy{margin-top:8px;font-size:13.5px;color:var(--muted);}
+  footer .copy a{color:var(--blue);font-weight:600;}
+</style>
+<style>article h1,article h2{hyphens:manual;-webkit-hyphens:manual} article .body h2{margin-top:30px} article .body p{max-width:72ch} .meta{color:var(--muted);font-size:14px;margin:6px 0 18px} ol.refs li{font-size:14px;color:var(--muted);margin-bottom:8px;overflow-wrap:anywhere}</style>
+<link rel="stylesheet" href="/glam.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://forensika.eu/overenie/#stranka",
+      "name": "Overenie a metodika",
+      "url": "https://forensika.eu/overenie/",
+      "inLanguage": "sk",
+      "description": "Z čoho vychádzajú výsledky aplikácií Forensika, ako sa kontrolujú, aká je ich neistota, čo ešte overené nie je a aký majú vzťah k ISO 21043.",
+      "isPartOf": {
+        "@id": "https://forensika.eu/#web"
+      },
+      "author": {
+        "@id": "https://forensika.eu/#autor"
+      },
+      "dateModified": "2026-12-27"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "sk",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Môžem výsledok použiť v znaleckom posudku?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Áno, ako podporný údaj. Uveďte názov a verziu aplikácie, pôvodnú metódu, neistotu a okolnosti merania. Za záver zodpovedá znalec."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ako si mám aplikáciu overiť na pracovisku?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pri výpočtoch prepočítajte modelový príklad, ktorého výsledok poznáte. Pri 3D naskenujte predmet so známymi rozmermi na vlastnom telefóne, s terčom aj bez neho, a výsledok si uložte."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Prečo zverejňujete aj slabé výsledky?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lebo bez nich sa neistota nedá posúdiť. Znalec musí vedieť, kedy metóda zlyháva, skôr než sa ho na to opýta súd."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kde nájdem verziu, ktorou výsledok vznikol?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prehľad podľa výstupu je na stránke Bezpečnosť údajov prípadu."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forensika",
+          "item": "https://forensika.eu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Overenie a metodika",
+          "item": "https://forensika.eu/overenie/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+.obsah{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.obsah a{font-size:13.5px;font-weight:500;color:#d5e1ee!important;padding:8px 14px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.04)}.obsah a:hover{color:#fff!important;border-color:rgba(255,255,255,.32)}
+main section{scroll-margin-top:70px}
+table.tab{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.025);margin:4px 0 18px}
+table.tab th{text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:bottom}
+table.tab td{padding:13px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:14.5px;line-height:1.5;vertical-align:top}
+table.tab td:first-child{color:#fff;font-weight:600}table.tab td b{color:#fff}table.tab td.cena{color:#fff;font-weight:600;white-space:nowrap}table.tab tr:last-child td{border-bottom:0}
+.step h3{margin-bottom:4px}.step p{margin:0}.step .n{margin-top:2px}
+ul.check li b{color:#fff}.pozn{font-size:14px}.note{max-width:none}.note+p,.note+h3,ul.check+h3,table.tab+h3{margin-top:22px}main h3{margin-top:22px}.step h3,.d h3{margin-top:0}
+.dalej{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+@media (max-width:760px){table.tab thead{display:none}table.tab,table.tab tbody,table.tab tr,table.tab td{display:block;width:100%}table.tab tr{padding:14px 16px;border-bottom:1px solid var(--line)}table.tab tr:last-child{border-bottom:0}table.tab td{border:0;padding:2px 0}table.tab td:first-child{font-size:16px;padding-bottom:4px}table.tab td[data-l]::before{content:attr(data-l) ": ";color:var(--gold);font-weight:500;font-size:13px}table.tab td.cena{white-space:normal}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#2A4E70"/><stop offset="1" stop-color="#132A3D"/></linearGradient>
+<radialGradient id="glassI" cx="36%" cy="26%" r="85%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.52" stop-color="#EDF2F8"/><stop offset="1" stop-color="#C9D7E5"/></radialGradient>
+<linearGradient id="pc" gradientUnits="userSpaceOnUse" x1="-80" y1="0" x2="6" y2="0"><stop offset="0" stop-color="#3FB4AC"/><stop offset="1" stop-color="#4C8CCF"/></linearGradient>
+<filter id="blurC" x="-40%" y="-70%" width="180%" height="240%"><feGaussianBlur stdDeviation="3.4"/></filter>
+<clipPath id="lensI"><circle cx="0" cy="0" r="92"/></clipPath>
+<symbol id="forensika-icon" viewBox="0 0 512 512">
+<rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bg)"/>
+<g transform="translate(256,248)">
+<circle cx="0" cy="6" r="118" fill="#0C1E2E" opacity="0.28"/>
+<circle cx="0" cy="0" r="92" fill="url(#glassI)"/>
+<circle cx="0" cy="0" r="90" fill="none" stroke="#16324A" stroke-width="2.5" opacity="0.10"/>
+<g clip-path="url(#lensI)">
+<ellipse cx="-40" cy="-46" rx="44" ry="25" fill="#FFFFFF" opacity="0.5" transform="rotate(-28 -40 -46)"/>
+<path d="M -84 18 L -68 18 L -61 5 L -54 18 L -42 18 L -35 31 L -26 -56 L -17 41 L -9 18 L 2 18" fill="none" stroke="url(#pc)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#blurC)"/>
+<path d="M 8 18 H 86" fill="none" stroke="#5C7EA3" stroke-width="11" stroke-linecap="round" stroke-dasharray="0.5 20"/>
+</g>
+<circle cx="0" cy="0" r="118" fill="none" stroke="#F4F8FC" stroke-width="15"/>
+<rect x="80" y="80" width="64" height="21" rx="10.5" transform="rotate(45 80 80)" fill="#F4F8FC"/>
+</g>
+</symbol>
+</defs>
+</svg>
+<header>
+<div class="wrap nav">
+<a class="brand" href="/"><svg width="34" height="34"><use href="#forensika-icon"/></svg><span><b>Forens</b><span class="accent">ika</span></span></a>
+<div class="navwrap">
+<a class="cta" href="/clanky/">Odborné články</a>
+<span class="langs"><a class="on" href="/overenie/" hreflang="sk">SK</a><a href="/en/validation/" hreflang="en">EN</a></span>
+</div>
+</div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">Forensika</a> › Overenie a metodika</p>
+<section class="hero"><div class="kicker">Stav k 27. decembru 2026</div><h1>Overenie a metodika</h1><p class="lede">Z čoho výsledky vychádzajú, ako ich kontrolujeme a čo ešte overené nie je. Aplikácie sú podporné nástroje, nie zdravotnícke pomôcky ani certifikované meradlá.</p>
+<div class="btns"><a class="btn-primary" href="#stav">Stav overenia</a><a class="btn-ghost" href="#triedy">Čo znamená trieda A až D</a></div>
+<nav class="obsah" aria-label="Overenie a metodika"><a href="#stav">Stav overenia</a><a href="#presnost">Zverejnené čísla</a><a href="#triedy">Triedy A až D</a><a href="#studia">Validačná štúdia</a><a href="#limity">Kedy neveriť</a><a href="#iso">ISO 21043</a><a href="#recenzia">Externá recenzia</a><a href="#otazky">Otázky</a></nav></section>
+</div>
+<section class="alt" id="stav"><div class="wrap"><h2>Stav overenia podľa aplikácie</h2><table class="tab"><thead><tr><th>Aplikácia</th><th>Z čoho výsledok vychádza</th><th>Ako ho kontrolujeme</th><th>Čo overené nie je</th></tr></thead><tbody><tr><td>4n6 Tools</td><td data-l="Z čoho výsledok vychádza">publikované metódy, pri každej je citácia</td><td data-l="Ako ho kontrolujeme">tri kontroly vzorcov a prahov proti literatúre, kontrolné príklady prepočítané nezávisle mimo aplikácie</td><td data-l="Čo overené nie je">nezávislá externá recenzia; presnosť určuje sama metóda, nie aplikácia</td></tr><tr><td>Colorime3ka</td><td data-l="Z čoho výsledok vychádza">CIELAB, rozdiel farieb CIEDE2000 a pevné pravidlá, bez neurónovej siete</td><td data-l="Ako ho kontrolujeme">CIEDE2000 na všetkých 34 pároch referenčnej tabuľky (Sharma 2005), vyše 480 automatických testov, voľne licencované klinické fotografie</td><td data-l="Čo overené nie je">klinická štúdia; niektoré nálezy, napríklad cyanóza, hnilobné zmeny a elektrická značka, neboli overené na skutočnom náleze</td></tr><tr><td>aPrehliadky a Fotograme3ka 3D</td><td data-l="Z čoho výsledok vychádza">fotogrametria Apple s hĺbkou z LiDARu, neistota U (k = 2) podľa GUM, <a href="/pomoc/aprehliadky/aPrehliadky_metodika_certifikacie_SK.pdf" target="_blank" rel="noopener">metodika, verzia 7</a></td><td data-l="Ako ho kontrolujeme">okolo 350 automatických testov, porovnanie s kalibračným terčom a so známymi rozmermi</td><td data-l="Čo overené nie je">validačná štúdia sa pripravuje; mokré, lesklé a veľmi tmavé povrchy a telá s hnilobnými zmenami</td></tr><tr><td>littlEye AI</td><td data-l="Z čoho výsledok vychádza">model, ktorý si používateľ natrénuje na vlastných preparátoch</td><td data-l="Ako ho kontrolujeme">vyše 480 automatických testov, zhoda hodnotiteľov ICC(2,1) na publikovanom príklade (Shrout a Fleiss 1979)</td><td data-l="Čo overené nie je">výsledky na cudzom materiáli a inom skeneri; hotový diagnostický model aplikácia neobsahuje</td></tr></tbody></table><p>Automatické testy strážia, aby sa výpočet pri novej verzii nezmenil omylom. Nenahrádzajú validačnú štúdiu ani externú recenziu.</p></div></section>
+<section id="presnost"><div class="wrap"><h2>Čísla, ktoré už sú zverejnené</h2><table class="tab"><thead><tr><th>Meranie</th><th>Hodnota</th><th>Čo si z nej odniesť</th></tr></thead><tbody><tr><td>Čas smrti z teploty, <a href="/clanky/henssgeho-nomogram/">Henssgeho nomogram</a></td><td data-l="Hodnota">podľa podmienok ± 2,8 až ± 7 hodín</td><td data-l="Čo si z nej odniesť">v nezávislej štúdii (Heinrich a spol. 2025, 76 prípadov) ležal skutočný čas v 95 % intervale len v 37 % prípadov, preto metódy kombinujte</td></tr><tr><td><a href="/clanky/draslik-v-sklovci/">Draslík v sklovci</a></td><td data-l="Hodnota">± 34 hodín do 120 hodín po smrti, pri nízkej močovine ± 22 hodín (Madea a spol. 1989)</td><td data-l="Čo si z nej odniesť">stanovte spolu s močovinou</td></tr><tr><td>3D: vzdialenosť na <a href="/clanky/fotograme3ka-3d/">kalibračnom terči</a></td><td data-l="Hodnota">248,3 mm ± 11,6 mm, skutočnosť 247,0 mm</td><td data-l="Čo si z nej odniesť">kontrola súdržnosti, nie nezávislé overenie: terč pomáhal určiť mierku</td></tr><tr><td>3D: malý zaoblený detail, výška 18 mm</td><td data-l="Hodnota">z Macu o 5 % menej, z iPhonu o 15 % menej</td><td data-l="Čo si z nej odniesť">pri malých detailoch použite posuvné meradlo alebo jemnejší model</td></tr><tr><td>3D: mierka len z dráhy kamery</td><td data-l="Hodnota">2 až 5 % mimo</td><td data-l="Čo si z nej odniesť">bez LiDARu a terča je dokumentácia len orientačná</td></tr><tr><td>Colorime3ka: štyri opakované merania</td><td data-l="Hodnota">rozdiel ΔE do 6 je stabilný, od 12 nestabilný</td><td data-l="Čo si z nej odniesť">pri nestabilnom meraní zvoľte iné miesto</td></tr></tbody></table><p>Hodnoty pri 3D pochádzajú z jednotlivých skenov, nie zo štúdie. Sú to príklady, nie zaručená presnosť.</p></div></section>
+<section class="alt" id="triedy"><div class="wrap"><h2>Triedy A až D: kto ich určil a čo znamenajú</h2><p>Triedy definoval autor aplikácií vo <a href="/pomoc/aprehliadky/aPrehliadky_metodika_certifikacie_SK.pdf" target="_blank" rel="noopener">zverejnenej metodike (verzia 7 z 25. novembra 2026)</a>. Hovoria, koľkými nezávislými cestami je mierka modelu doložená a s akým výsledkom. Nezávislú externú recenziu metodika zatiaľ nemá.</p><table class="tab"><thead><tr><th>Trieda</th><th>Čím je mierka doložená</th><th>Na čo sa hodí</th></tr></thead><tbody><tr><td>A</td><td data-l="Čím je mierka doložená">LiDAR a fyzické overenie dĺžkou aspoň 290 mm alebo terčom, chyba najviac 1 %</td><td data-l="Na čo sa hodí">meranie do spisu s uvedenou neistotou</td></tr><tr><td>B</td><td data-l="Čím je mierka doložená">presvedčivý LiDAR alebo kalibračný terč, bez fyzického overenia alebo s chybou do 2 %</td><td data-l="Na čo sa hodí">meranie s väčšou neistotou, dôležitý rozmer zmerajte aj meradlom</td></tr><tr><td>C</td><td data-l="Čím je mierka doložená">mierka známa len približne</td><td data-l="Na čo sa hodí">orientačné rozmery</td></tr><tr><td>D</td><td data-l="Čím je mierka doložená">mierka neznáma alebo overenie nesúhlasí o viac než 5 %</td><td data-l="Na čo sa hodí">len názorná dokumentácia, nemerať</td></tr></tbody></table><h3>Certifikát dokumentácie a akreditované meranie nie sú to isté</h3><table class="tab"><thead><tr><th></th><th>Certifikát v aPrehliadkach</th><th>Akreditovaná kalibrácia</th></tr></thead><tbody><tr><td>Kto ho vydáva</td><td data-l="Certifikát v aPrehliadkach">aplikácia podľa metodiky autora</td><td data-l="Akreditovaná kalibrácia">akreditované laboratórium</td></tr><tr><td>Čo hovorí</td><td data-l="Certifikát v aPrehliadkach">ako vznikol tento model a čím je doložená jeho mierka</td><td data-l="Akreditovaná kalibrácia">aká je odchýlka meradla voči etalónu</td></tr><tr><td>Na čo slúži</td><td data-l="Certifikát v aPrehliadkach">aby sa dal model v spise posúdiť a skontrolovať</td><td data-l="Akreditovaná kalibrácia">aby meradlo malo nadväznosť na etalóny</td></tr></tbody></table><p class="note">Označenie „metrologicky overená“ pri triede A znamená kontrolu fyzickou dĺžkou podľa tejto metodiky. Neznamená úradné overenie meradla ani akreditáciu.</p></div></section>
+<section id="studia"><div class="wrap"><h2>Validačná štúdia 3D merania</h2><p>Presnosť treba zmerať, nie tvrdiť. Štúdia sa pripravuje a jej čísla zverejníme až spolu s ňou.</p><ul class="check"><li><b>Postup je verejný:</b> <a href="/pomoc/aprehliadky/aPrehliadky_validacny_protokol_v2.pdf" target="_blank" rel="noopener">validačný protokol v2</a> predpisuje päť rozmerov zmeraných posuvným meradlom ešte pred skenom a tri skeny toho istého predmetu: s terčom, bez terča a opakovanie.</li><li><b>Zariadenia:</b> iPhone 17 Pro a iPhone 17 Pro Max, porovnáva sa model z iPhonu s modelom z Macu.</li><li><b>Hodnotitelia:</b> dvaja, nezávisle od seba. Štúdiu opisujeme podľa odporúčaní GRRAS pre spoľahlivosť a zhodu.</li><li><b>Prečo je potrebná:</b> pravidlá metodiky zatiaľ stoja na malom počte skenov a pre telefóny bez LiDARu sú odhadom, nie meraním.</li></ul><p>Recenzovaná prehľadová práca k téme už vyšla: Šikuta J a spol., <a href="/aprehliadky/">Fol Soc Med Leg Slov. 2026;16(1):27–32</a>. Je to prehľad možností a obmedzení, nie validácia aplikácie.</p></div></section>
+<section class="alt" id="limity"><div class="wrap"><h2>Kedy výsledku neveriť</h2><ul class="check"><li><b>Čas smrti z teploty:</b> teplota okolia sa menila, telo bolo vo vode, zomrelý mal horúčku alebo bol podchladený.</li><li><b>Draslík v sklovci:</b> hodnota mimo rozsahu metódy alebo dlhá agónia a poruchy elektrolytov pred smrťou.</li><li><b>Farba nálezu:</b> teplé alebo farebné svetlo bez kalibrácie, náter na koži (jód, masť). Vek podliatiny z farby neurčujeme.</li><li><b>3D model:</b> lesklé, mokré a veľmi tmavé povrchy, pohyb, slabé svetlo a málo snímok. Terč vytlačený v inej mierke posunie všetky rozmery.</li><li><b>AI model:</b> vždy vyberie niektorú z naučených tried, aj keď je na snímke niečo iné. Povedať „neviem“ nedokáže.</li></ul></div></section>
+<section id="iso"><div class="wrap"><h2>Vzťah k norme ISO 21043</h2><p>ISO 21043 je medzinárodná norma pre forenzné vedy, od zaistenia stopy po správu. Norma hodnotí postup pracoviska, nie mobilnú aplikáciu.</p><p class="note"><b>Forensika nie je podľa ISO 21043 certifikovaná ani posúdená</b> a žiadnu zhodu s normou neuvádza. Tabuľka ukazuje len to, čím môžu aplikácie pracovisku pomôcť.</p><table class="tab"><thead><tr><th>Časť normy</th><th>Čím môžu aplikácie pomôcť</th><th>Čo ostáva na pracovisku</th></tr></thead><tbody><tr><td><a href="https://www.iso.org/standard/72041.html" target="_blank" rel="noopener">Časť 2: zaistenie, záznam a uchovanie</a></td><td data-l="Čím môžu aplikácie pomôcť">3D záznam miesta a nálezu, čas, zariadenie, odtlačok SHA-256</td><td data-l="Čo ostáva na pracovisku">zaistenie stôp, evidencia, uloženie, kto mal prístup</td></tr><tr><td><a href="https://www.iso.org/standard/72040.html" target="_blank" rel="noopener">Časť 3: analýza</a></td><td data-l="Čím môžu aplikácie pomôcť">metóda s citáciou, neistota a kontrola terčom</td><td data-l="Čo ostáva na pracovisku">výber metódy, overenie na vlastnom zariadení, školenie</td></tr><tr><td><a href="https://www.iso.org/standard/72039.html" target="_blank" rel="noopener">Časť 4: interpretácia</a></td><td data-l="Čím môžu aplikácie pomôcť">rozptyl, výhrady a hranice pri výsledku</td><td data-l="Čo ostáva na pracovisku">úsudok znalca a zváženie iných vysvetlení</td></tr><tr><td><a href="https://www.iso.org/standard/73896.html" target="_blank" rel="noopener">Časť 5: správa</a></td><td data-l="Čím môžu aplikácie pomôcť">protokol s verziou metodiky, citácia aplikácie</td><td data-l="Čo ostáva na pracovisku">znenie posudku, jeho kontrola a obhajoba</td></tr></tbody></table></div></section>
+<section class="alt" id="recenzia"><div class="wrap"><h2>Externá recenzia: čo je a čo chýba</h2><ul class="check"><li><b>Je:</b> zverejnená metodika, validačný protokol, literatúra pri metódach a recenzovaná prehľadová práca.</li><li><b>Chýba:</b> nezávislá recenzia metodiky a výpočtov a dokončená validačná štúdia.</li></ul><p>Ak by ste metodiku alebo niektorý výpočet chceli odborne posúdiť, napíšte na <a href="mailto:admin@forensika.eu?subject=Recenzia%20metodiky">admin@forensika.eu</a>. Uvítam aj kritické pripomienky a chyby, ktoré nájdete.</p></div></section>
+<section id="otazky"><div class="wrap"><h2>Časté otázky</h2><details><summary>Môžem výsledok použiť v znaleckom posudku?</summary><p>Áno, ako podporný údaj. Uveďte názov a verziu aplikácie, pôvodnú metódu, neistotu a okolnosti merania. Za záver zodpovedá znalec.</p></details><details><summary>Ako si mám aplikáciu overiť na pracovisku?</summary><p>Pri výpočtoch prepočítajte modelový príklad, ktorého výsledok poznáte. Pri 3D naskenujte predmet so známymi rozmermi na vlastnom telefóne, s terčom aj bez neho, a výsledok si uložte.</p></details><details><summary>Prečo zverejňujete aj slabé výsledky?</summary><p>Lebo bez nich sa neistota nedá posúdiť. Znalec musí vedieť, kedy metóda zlyháva, skôr než sa ho na to opýta súd.</p></details><details><summary>Kde nájdem verziu, ktorou výsledok vznikol?</summary><p>Prehľad podľa výstupu je na stránke <a href="/bezpecnost-udajov/#verzie">Bezpečnosť údajov prípadu</a>.</p></details></div></section>
+<section class="alt" id="dalej"><div class="wrap"><h2>Ďalej</h2><div class="dalej"><a class="d" href="/ceny/"><h3>Ceny a licencie</h3><p>Čo stojí koľko, čo je v cene a komu licencia patrí.</p></a><a class="d" href="/bezpecnost-udajov/"><h3>Bezpečnosť údajov</h3><p>Zámok, zálohy, mazanie, export a strata zariadenia.</p></a><a class="d" href="/pracoviska/"><h3>Pre pracoviská</h3><p>Nákup, zavedenie a odpovede pre ústavy a fakulty.</p></a></div></div></section>
+</main>
+<footer>
+<div class="wrap">
+<div class="site"><a href="/"><b>Forens</b><span class="accent" style="background:linear-gradient(90deg,#4FCBBB,#66B0E8 55%,#8E86EC);-webkit-background-clip:text;background-clip:text;color:transparent;">ika</span></a></div>
+<div class="copy"><span data-fz>©</span> 2026 MUDr. Ján Šikuta, PhD. · <a href="mailto:admin@forensika.eu">admin@forensika.eu</a> · <a href="/pomoc/">Podpora</a><span class="podstranky"> · <a href="/ceny/">Ceny</a> · <a href="/overenie/">Overenie</a> · <a href="/bezpecnost-udajov/">Bezpečnosť údajov</a> · <a href="/pracoviska/">Pre pracoviská</a></span> · <a href="/">forensika.eu</a></div>
+</div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

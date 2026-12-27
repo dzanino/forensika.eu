@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://forensika.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Case data security: backups, deletion, export · Forensika</title>
+<meta name="description" content="Where the Forensika apps store case data, what goes into the phone backup, how to delete it, hand it over safely and what to do if a device is lost.">
+<link rel="canonical" href="https://forensika.eu/en/data-security/">
+<link rel="alternate" hreflang="sk" href="https://forensika.eu/bezpecnost-udajov/">
+<link rel="alternate" hreflang="en" href="https://forensika.eu/en/data-security/">
+<link rel="alternate" hreflang="x-default" href="https://forensika.eu/en/data-security/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Case data security: backups, deletion, export · Forensika">
+<meta property="og:description" content="Where the Forensika apps store case data, what goes into the phone backup, how to delete it, hand it over safely and what to do if a device is lost.">
+<meta property="og:url" content="https://forensika.eu/en/data-security/">
+<meta property="og:image" content="https://forensika.eu/img/og/forensika.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Forensika">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://forensika.eu/img/og/forensika.png">
+<style>
+  :root{--ink:#274863;--ink-2:#22415C;--ink-3:#132A3D;--muted:#6b7f93;--paper:#f5f8fc;--paper-2:#eaf1f8;--card:#ffffff;--line:#e2eaf2;--teal:#4FCBBB;--blue:#66B0E8;--violet:#8E86EC;--lila:#C79BE2;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.6;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+  header{position:sticky;top:0;z-index:50;background:rgba(245,248,252,.88);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:.3px;}
+  .brand b{font-weight:600;color:var(--ink);}
+  .brand .accent{background:linear-gradient(90deg,var(--teal),var(--blue) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .navwrap{display:flex;gap:10px;align-items:center;}
+  .nav a.cta{font-size:14px;font-weight:600;color:var(--ink);border:1px solid var(--line);padding:9px 16px;border-radius:999px;background:#fff;transition:.2s;}
+  .nav a.cta:hover{border-color:var(--blue);color:var(--blue);}
+  .crumbs{font-size:13px;color:var(--muted);padding:14px 0 0;}
+  .crumbs a{color:var(--blue);}
+  .hero{padding:26px 0 30px;}
+  .kicker{font-size:12px;letter-spacing:2.5px;font-weight:700;color:var(--blue);text-transform:uppercase;margin-bottom:10px;}
+  h1{font-size:clamp(28px,4.6vw,42px);font-weight:700;line-height:1.15;margin-bottom:16px;color:var(--ink);}
+  h1 .accent{background:linear-gradient(90deg,var(--teal),var(--blue) 55%,var(--lila));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .lede{font-size:18px;color:var(--muted);max-width:66ch;margin-bottom:22px;}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
+  .btn-primary{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--teal),var(--blue));padding:13px 24px;border-radius:999px;box-shadow:0 10px 26px rgba(79,203,187,.32);}
+  .btn-ghost{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:#fff;padding:12px 22px;border-radius:999px;}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+  .pill{font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line);padding:6px 12px;border-radius:999px;}
+  section{padding:38px 0;}
+  section.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  h2{font-size:clamp(23px,3.4vw,30px);font-weight:700;color:var(--ink);margin-bottom:16px;}
+  h3{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+  p{color:var(--muted);font-size:15.5px;margin-bottom:14px;max-width:74ch;}
+  ul.check{list-style:none;margin:14px 0;}
+  ul.check li{position:relative;padding-left:26px;margin-bottom:10px;color:var(--muted);font-size:15.5px;}
+  ul.check li::before{content:"✓";position:absolute;left:0;top:0;color:var(--teal);font-weight:700;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:8px;}
+  .d{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;}
+  .d h3{margin-bottom:7px;}
+  .d p{margin:0;font-size:14.5px;}
+  .steps{counter-reset:s;margin-top:8px;}
+  .step{display:flex;gap:16px;margin-bottom:18px;}
+  .step .n{counter-increment:s;flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;}
+  .step .n::before{content:counter(s);}
+  table.specs{width:100%;border-collapse:collapse;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  table.specs td{padding:10px 14px;font-size:14.5px;border-bottom:1px solid var(--line);color:var(--ink);}
+  table.specs td:first-child{color:var(--muted);width:42%;}
+  table.specs tr:last-child td{border-bottom:none;}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;}
+  details summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:15.5px;}
+  details p{margin:10px 0 0;}
+  .note{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:14px;color:var(--ink-2);}
+  footer{margin-top:20px;padding:34px 0 40px;background:#fff;border-top:1px solid var(--line);text-align:center;}
+  footer .site{font-size:15px;font-weight:700;}
+  footer .copy{margin-top:8px;font-size:13.5px;color:var(--muted);}
+  footer .copy a{color:var(--blue);font-weight:600;}
+</style>
+<style>article h1,article h2{hyphens:manual;-webkit-hyphens:manual} article .body h2{margin-top:30px} article .body p{max-width:72ch} .meta{color:var(--muted);font-size:14px;margin:6px 0 18px} ol.refs li{font-size:14px;color:var(--muted);margin-bottom:8px;overflow-wrap:anywhere}</style>
+<link rel="stylesheet" href="/glam.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://forensika.eu/en/data-security/#stranka",
+      "name": "Case data security",
+      "url": "https://forensika.eu/en/data-security/",
+      "inLanguage": "en",
+      "description": "Where the Forensika apps store case data, what goes into the phone backup, how to delete it, hand it over safely and what to do if a device is lost.",
+      "isPartOf": {
+        "@id": "https://forensika.eu/#web"
+      },
+      "author": {
+        "@id": "https://forensika.eu/#autor"
+      },
+      "dateModified": "2026-12-27"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can the author of the apps see my cases?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The apps that hold cases have no server to send them to. I can see the data only if you send it to me yourself, and I ask you not to."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is responsible for the data under the GDPR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The controller is the institution or the expert in charge of the case. Retention periods and access follow their rules. Please confirm this with your data protection officer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Android list network access for 4n6 Tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The permission is part of the app, but the calculations do not need it and no case data is sent over the network. The app also works in flight mode."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I found a security problem. Where do I report it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Write to admin@forensika.eu, ideally with the steps to reproduce it and without any case data."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forensika",
+          "item": "https://forensika.eu/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Case data security",
+          "item": "https://forensika.eu/en/data-security/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+.obsah{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.obsah a{font-size:13.5px;font-weight:500;color:#d5e1ee!important;padding:8px 14px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.04)}.obsah a:hover{color:#fff!important;border-color:rgba(255,255,255,.32)}
+main section{scroll-margin-top:70px}
+table.tab{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.025);margin:4px 0 18px}
+table.tab th{text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:bottom}
+table.tab td{padding:13px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:14.5px;line-height:1.5;vertical-align:top}
+table.tab td:first-child{color:#fff;font-weight:600}table.tab td b{color:#fff}table.tab td.cena{color:#fff;font-weight:600;white-space:nowrap}table.tab tr:last-child td{border-bottom:0}
+.step h3{margin-bottom:4px}.step p{margin:0}.step .n{margin-top:2px}
+ul.check li b{color:#fff}.pozn{font-size:14px}.note{max-width:none}.note+p,.note+h3,ul.check+h3,table.tab+h3{margin-top:22px}main h3{margin-top:22px}.step h3,.d h3{margin-top:0}
+.dalej{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+@media (max-width:760px){table.tab thead{display:none}table.tab,table.tab tbody,table.tab tr,table.tab td{display:block;width:100%}table.tab tr{padding:14px 16px;border-bottom:1px solid var(--line)}table.tab tr:last-child{border-bottom:0}table.tab td{border:0;padding:2px 0}table.tab td:first-child{font-size:16px;padding-bottom:4px}table.tab td[data-l]::before{content:attr(data-l) ": ";color:var(--gold);font-weight:500;font-size:13px}table.tab td.cena{white-space:normal}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#2A4E70"/><stop offset="1" stop-color="#132A3D"/></linearGradient>
+<radialGradient id="glassI" cx="36%" cy="26%" r="85%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.52" stop-color="#EDF2F8"/><stop offset="1" stop-color="#C9D7E5"/></radialGradient>
+<linearGradient id="pc" gradientUnits="userSpaceOnUse" x1="-80" y1="0" x2="6" y2="0"><stop offset="0" stop-color="#3FB4AC"/><stop offset="1" stop-color="#4C8CCF"/></linearGradient>
+<filter id="blurC" x="-40%" y="-70%" width="180%" height="240%"><feGaussianBlur stdDeviation="3.4"/></filter>
+<clipPath id="lensI"><circle cx="0" cy="0" r="92"/></clipPath>
+<symbol id="forensika-icon" viewBox="0 0 512 512">
+<rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bg)"/>
+<g transform="translate(256,248)">
+<circle cx="0" cy="6" r="118" fill="#0C1E2E" opacity="0.28"/>
+<circle cx="0" cy="0" r="92" fill="url(#glassI)"/>
+<circle cx="0" cy="0" r="90" fill="none" stroke="#16324A" stroke-width="2.5" opacity="0.10"/>
+<g clip-path="url(#lensI)">
+<ellipse cx="-40" cy="-46" rx="44" ry="25" fill="#FFFFFF" opacity="0.5" transform="rotate(-28 -40 -46)"/>
+<path d="M -84 18 L -68 18 L -61 5 L -54 18 L -42 18 L -35 31 L -26 -56 L -17 41 L -9 18 L 2 18" fill="none" stroke="url(#pc)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#blurC)"/>
+<path d="M 8 18 H 86" fill="none" stroke="#5C7EA3" stroke-width="11" stroke-linecap="round" stroke-dasharray="0.5 20"/>
+</g>
+<circle cx="0" cy="0" r="118" fill="none" stroke="#F4F8FC" stroke-width="15"/>
+<rect x="80" y="80" width="64" height="21" rx="10.5" transform="rotate(45 80 80)" fill="#F4F8FC"/>
+</g>
+</symbol>
+</defs>
+</svg>
+<header>
+<div class="wrap nav">
+<a class="brand" href="/en/"><svg width="34" height="34"><use href="#forensika-icon"/></svg><span><b>Forens</b><span class="accent">ika</span></span></a>
+<div class="navwrap">
+<a class="cta" href="/en/articles/">Articles</a>
+<span class="langs"><a href="/bezpecnost-udajov/" hreflang="sk">SK</a><a class="on" href="/en/data-security/" hreflang="en">EN</a></span>
+</div>
+</div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/en/">Forensika</a> › Case data security</p>
+<section class="hero"><div class="kicker">For physicians, experts and institutions</div><h1>Case data security</h1><p class="lede">Case data stays on the device. This page explains exactly where it is, what the device itself protects and what your institution has to arrange.</p>
+<div class="btns"><a class="btn-primary" href="#kde">Where the data is</a><a class="btn-ghost" href="#strata">Lost device</a></div>
+<nav class="obsah" aria-label="Case data security"><a href="#kde">Where the data is</a><a href="#ochrana">Device protection</a><a href="#priebeh">From case to archive</a><a href="#prenos">Transfer</a><a href="#strata">Loss and replacement</a><a href="#formaty">Archive</a><a href="#verzie">Version used</a><a href="#koniec">Ending use</a><a href="#otazky">Questions</a></nav></section>
+</div>
+<section class="alt" id="kde"><div class="wrap"><h2>Where the data is and how to delete it</h2><p>Calculations and analyses run directly on the device. The apps in the table have no account, no server of their own and no analytics, and the author has no access to the data.</p><table class="tab"><thead><tr><th>App</th><th>What it stores</th><th>In the device backup?</th><th>How to delete it</th></tr></thead><tbody><tr><td>4n6 Tools Pro</td><td data-l="What it stores">cases and reports; on Android also, temporarily, the last photo taken and the last report shared</td><td data-l="In the device backup">no (since version 5.9, on Android since build 28)</td><td data-l="How to delete it">Delete case in the app</td></tr><tr><td>Colorime3ka</td><td data-l="What it stores">no cases, only colour fingerprints you choose to save, without photographs</td><td data-l="In the device backup">fingerprints yes</td><td data-l="How to delete it">the fingerprint in the app, a captured photo in Photos</td></tr><tr><td>aPrehliadky</td><td data-l="What it stores">scans, frames, models and reports</td><td data-l="In the device backup">yes, if backup is on</td><td data-l="How to delete it">the scan in the list, exported files separately in the Files app</td></tr><tr><td>Fotograme3ka 3D</td><td data-l="What it stores">packages in a folder you choose</td><td data-l="In the device backup">depends on your Mac settings</td><td data-l="How to delete it">the file in Finder</td></tr><tr><td>littlEye AI</td><td data-l="What it stores">cases, slide images, models and measurements</td><td data-l="In the device backup">yes, if backup is on</td><td data-l="How to delete it">the case with its images in the app</td></tr></tbody></table><p>Deletion is immediate and cannot be undone. The apps have no trash. <a href="/en/congressa/">Congressa</a> does not handle cases; what its server stores is described in its <a href="/pomoc/congressa/privacy.html#backups">privacy policy</a>.</p></div></section>
+<section id="ochrana"><div class="wrap"><h2>What the device protects and what to set up</h2><p class="note"><b>Important:</b> the apps have no lock of their own and do not encrypt cases themselves. Anyone who unlocks the device can open the cases. These settings are therefore essential.</p><ul class="check"><li><b>iPhone and iPad:</b> set a device passcode and Face ID or Touch ID. With a passcode, the system encrypts the whole storage. Shorten the auto-lock time.</li><li><b>Android:</b> turn on the screen lock and use only a device with current security updates.</li><li><b>Mac:</b> turn on FileVault and lock the screen when you leave.</li><li><b>Shared device:</b> only people allowed to see every case on it should know the passcode.</li><li><b>Backups:</b> decide whether iCloud backup is allowed on work devices. Turn on encryption for Finder backups.</li><li><b>Remote erase:</b> turn on Find My; in an institution use device management (MDM).</li></ul></div></section>
+<section class="alt" id="priebeh"><div class="wrap"><h2>From case to archive</h2><div class="steps"><div class="step"><div class="n"></div><div><h3>Enter only what is needed</h3><p>Use the case number instead of a name. The apps do not need a name for any calculation.</p></div></div><div class="step"><div class="n"></div><div><h3>Save the output to the case file</h3><p>Export the report or package to your institution’s storage on the same day. A phone is not an archive.</p></div></div><div class="step"><div class="n"></div><div><h3>Check the export</h3><p>Open it on another device before you delete the data from the phone.</p></div></div><div class="step"><div class="n"></div><div><h3>Delete the data from the device</h3><p>Delete the case or scan in the app, and separately the exported files, photographs and e-mail attachments.</p></div></div></div></div></section>
+<section id="prenos"><div class="wrap"><h2>How to hand data over</h2><ul class="check"><li><b>AirDrop:</b> transfer between Apple devices is encrypted. Check who you are sending the file to.</li><li><b>E-mail:</b> ordinary e-mail is not suitable for images of a body or for reports with a name. Use a channel approved by your institution.</li><li><b>Study copy:</b> aPrehliadky can create a pseudonymised copy of a package. The model may still show a face or a tattoo, so look at it before sending.</li></ul><h3>How to tell whether a package was changed</h3><p>An .f3d package contains the SHA-256 hash of every file and the app checks it on opening. This reveals damage as well as a change to a single file. Protection against someone replacing both the file and its hash comes only from the package signature (aPrehliadky Pro) or from the hash printed in a report that is already in the case file.</p><p>The signing key is created on the device and is not issued by a certification authority. The signature therefore proves integrity, not a person’s identity. It is not a qualified electronic signature.</p></div></section>
+<section class="alt" id="strata"><div class="wrap"><h2>Lost device, new device, uninstalling</h2><table class="tab"><thead><tr><th>Situation</th><th>What happens</th><th>What to do</th></tr></thead><tbody><tr><td>Loss or theft</td><td data-l="What happens">the data is protected only by the device passcode and encryption</td><td data-l="What to do">erase remotely, change the account password and report it to the responsible person</td></tr><tr><td>A new phone</td><td data-l="What happens">aPrehliadky and littlEye AI move with the device backup, 4n6 Tools cases do not</td><td data-l="What to do">create a case backup in 4n6 Tools beforehand and restore it on the new phone</td></tr><tr><td>Uninstalling an app</td><td data-l="What happens">the data in it is lost</td><td data-l="What to do">export what should be kept first</td></tr><tr><td>A new phone and signed packages</td><td data-l="What happens">a new signing key is created</td><td data-l="What to do">record the new key fingerprint; earlier signatures remain valid</td></tr></tbody></table><p>The 4n6 Tools case backup and the littlEye AI archive backup are readable files without a password. Store them where you keep your case files.</p></div></section>
+<section id="formaty"><div class="wrap"><h2>Long-term archive: what opens without the app</h2><table class="tab"><thead><tr><th>Format</th><th>Source</th><th>Contents</th><th>Without the app</th></tr></thead><tbody><tr><td>PDF</td><td data-l="Source">aPrehliadky, Fotograme3ka 3D</td><td data-l="Contents">report and certificate</td><td data-l="Without the app">yes</td></tr><tr><td>TXT and JSON</td><td data-l="Source">4n6 Tools</td><td data-l="Contents">report and case backup</td><td data-l="Without the app">yes, in a text editor</td></tr><tr><td>CSV and text</td><td data-l="Source">Colorime3ka, aPrehliadky, Fotograme3ka 3D, littlEye AI</td><td data-l="Contents">measurement record</td><td data-l="Without the app">yes</td></tr><tr><td>.f3d</td><td data-l="Source">aPrehliadky, Fotograme3ka 3D</td><td data-l="Contents">a ZIP with frames, a USDZ model, JSON data and SHA-256 hashes</td><td data-l="Without the app">yes, after unzipping</td></tr><tr><td>.ch3lab</td><td data-l="Source">Colorime3ka</td><td data-l="Contents">colour fingerprints as JSON</td><td data-l="Without the app">yes, in a text editor</td></tr><tr><td>.le3AI and .le3set</td><td data-l="Source">littlEye AI</td><td data-l="Contents">a model and an image set</td><td data-l="Without the app">no, so they do not belong in a case file</td></tr></tbody></table><p>The apps have no DICOM export and no direct link to a laboratory or hospital system. The files in the table are added to the case file.</p></div></section>
+<section class="alt" id="verzie"><div class="wrap"><h2>Which version produced the result</h2><p>To explain a result years later, the app version must be recorded with it. Not every output states it today:</p><table class="tab"><thead><tr><th>Output</th><th>Does it state the version?</th><th>What to add</th></tr></thead><tbody><tr><td>aPrehliadky and Fotograme3ka 3D report</td><td data-l="Does it state the version">yes: the app and methodology versions, time, device and file hashes</td><td data-l="What to add">nothing</td></tr><tr><td>Colorime3ka record and CSV</td><td data-l="Does it state the version">yes: version, date and calibration method</td><td data-l="What to add">nothing</td></tr><tr><td>littlEye AI measurement log and model</td><td data-l="Does it state the version">yes</td><td data-l="What to add">nothing</td></tr><tr><td>littlEye AI case summary</td><td data-l="Does it state the version">no</td><td data-l="What to add">write the version in by hand</td></tr><tr><td>4n6 Tools report</td><td data-l="Does it state the version">no, it states the methods used</td><td data-l="What to add">write the version in by hand, you will find it under Info</td></tr></tbody></table></div></section>
+<section id="koniec"><div class="wrap"><h2>When you stop using an app</h2><ul class="check"><li>Export the cases that must stay in the archive and check that they open.</li><li>Delete the data in the app, then uninstall it.</li><li>Revoke a licence bought by your institution through Apple and assign it to another device.</li><li>Erase a device you are retiring through the system settings.</li></ul></div></section>
+<section class="alt" id="otazky"><div class="wrap"><h2>Frequently asked questions</h2><details><summary>Can the author of the apps see my cases?</summary><p>No. The apps that hold cases have no server to send them to. I can see the data only if you send it to me yourself, and I ask you not to.</p></details><details><summary>Who is responsible for the data under the GDPR?</summary><p>The controller is the institution or the expert in charge of the case. Retention periods and access follow their rules. Please confirm this with your data protection officer.</p></details><details><summary>Why does Android list network access for 4n6 Tools?</summary><p>The permission is part of the app, but the calculations do not need it and no case data is sent over the network. The app also works in flight mode.</p></details><details><summary>I found a security problem. Where do I report it?</summary><p>Write to <a href="mailto:admin@forensika.eu">admin@forensika.eu</a>, ideally with the steps to reproduce it and without any case data.</p></details></div></section>
+<section id="dalej"><div class="wrap"><h2>Next</h2><div class="dalej"><a class="d" href="/en/pricing/"><h3>Pricing and licences</h3><p>What it costs, what is included and who owns the licence.</p></a><a class="d" href="/en/validation/"><h3>Validation and methods</h3><p>What the results are based on and what is not yet validated.</p></a><a class="d" href="/en/institutions/"><h3>For institutions</h3><p>Buying, getting started and answers for institutes and faculties.</p></a></div></div></section>
+</main>
+<footer>
+<div class="wrap">
+<div class="site"><a href="/en/"><b>Forens</b><span class="accent" style="background:linear-gradient(90deg,#4FCBBB,#66B0E8 55%,#8E86EC);-webkit-background-clip:text;background-clip:text;color:transparent;">ika</span></a></div>
+<div class="copy"><span data-fz>©</span> 2026 Ján Šikuta, MD, PhD. · <a href="mailto:admin@forensika.eu">admin@forensika.eu</a> · <a href="/en/help/">Support</a><span class="podstranky"> · <a href="/en/pricing/">Pricing</a> · <a href="/en/validation/">Validation</a> · <a href="/en/data-security/">Data security</a> · <a href="/en/institutions/">For institutions</a></span> · <a href="/en/">forensika.eu</a></div>
+</div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
