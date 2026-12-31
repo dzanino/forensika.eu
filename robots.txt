@@ -58,3 +58,4 @@ Allow: /
 
 # Prehľad pre AI asistentov: https://forensika.eu/llms.txt (podrobne llms-full.txt, po slovensky llms-sk.txt)
 Sitemap: https://forensika.eu/sitemap.xml
+Sitemap: https://forensika.eu/sitemap.txt
