@@ -107,6 +107,8 @@ header{background:rgba(6,11,20,.62)!important;border-bottom:1px solid var(--g-li
 .brand,.brand b{color:#fff!important;}
 .accent{background:var(--g-grad)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;}
 .nav a,.lang a{color:#dbe4f0!important;}
+.lang a{background:rgba(255,255,255,.05)!important;border-color:var(--g-line2)!important;}
+.lang a:hover{background:rgba(255,255,255,.12)!important;color:#fff!important;}
 .links a{background:rgba(255,255,255,.05)!important;border:1px solid var(--g-line2)!important;color:#fff!important;}
 .links a:hover{background:rgba(255,255,255,.12)!important;}
 .nav a.on,.lang a.on,.lang .on{background:var(--g-grad)!important;color:var(--g-btn-ink)!important;border-color:transparent!important;}
